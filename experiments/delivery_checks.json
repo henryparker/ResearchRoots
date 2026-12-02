@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "week12_toyserve.py": true,
+    "week12_shop.py": true,
+    "week12_selfcheck.py": true,
+    "week12_loadtest_results.json": true,
+    "functions_A_C_unchanged": true,
+    "config_unchanged": true,
+    "frozen_evaluation_unchanged": true,
+    "tool_schemas_unchanged": true
+  },
+  "all_passed": true
+}

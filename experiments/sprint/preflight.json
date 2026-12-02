@@ -1,0 +1,18 @@
+{
+  "started_at_utc": "2026-12-02T22:57:51+00:00",
+  "deadline_utc": "2026-12-02T23:57:51+00:00",
+  "gemini_key_present_in_process": false,
+  "gemini_key_present_in_project_env": false,
+  "quota_evidence_present": false,
+  "free_tier_eligibility_verified": false,
+  "account_specific_quotas_verified": false,
+  "gemini_http_generation_requests": 0,
+  "api_spend_usd": 0,
+  "sources_checked": "2026-12-02",
+  "rate_limits_source": "https://aistudio.google.com/docs/rate-limits",
+  "pricing_source": "https://aistudio.google.com/docs/pricing",
+  "reason": "No usable credential or account-specific quota evidence; public free availability is not proof of project eligibility.",
+  "interactive_login_shell_key_present": false,
+  "final_key_present": false,
+  "final_quota_file_present": false
+}

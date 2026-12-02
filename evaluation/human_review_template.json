@@ -1,0 +1,14 @@
+{
+  "status":"not reviewed",
+  "reviewer":null,
+  "reviewed_at":null,
+  "case_id":null,
+  "run_directory":null,
+  "contribution_category_correct":null,
+  "novelty_reasoning_supported":null,
+  "foundational_reasoning_supported":null,
+  "unsupported_factual_claim_count":null,
+  "relationship_labeling_correct":null,
+  "abstention_appropriate":null,
+  "notes":null
+}

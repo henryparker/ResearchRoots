@@ -1,0 +1,44 @@
+{
+  "answer": {
+    "query": "Use get_citation_history for https://openalex.org/W2805762288. Distinguish annual citation incidence from cumulative citations/age.",
+    "answer": "Reported counts_by_year are annual citation incidence. Cumulative citations divided by paper age are annualized impact, not measured citation growth. Missing years remain unknown.",
+    "assessments": [],
+    "relationships": [],
+    "limitations": [
+      "Frozen 200-paper topic sample; no verified originality or causal influence.",
+      "Semantic judgments are unverified and require human review."
+    ],
+    "abstained": true
+  },
+  "metrics": {
+    "run_id": "3ea0eac4-f9a9-4315-acfb-fd75ed4783cf",
+    "status": "ok",
+    "failure": null,
+    "provider": "local-compact-pipeline",
+    "model": "qwen3:1.7b",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 0,
+    "tool_calls": 2,
+    "valid_tool_calls": 2,
+    "tool_errors": 0,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "pending human review",
+    "terminal_output_attempts": 0,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 1.707109708993812,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_per_call": [],
+    "provider_events": [],
+    "workflow": "deterministic MCP pipeline; tool validity is workflow validity, not LLM-selected tool capability",
+    "degraded_numerical_only": false,
+    "inference_settings": "compact mode 2048 context/512 output; deliberately different from baseline, not a controlled model-only comparison"
+  },
+  "degraded_result": null
+}

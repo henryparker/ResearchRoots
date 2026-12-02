@@ -1,0 +1,14 @@
+{
+  "started_at_utc": "2026-12-02T22:57:51+00:00",
+  "completed_validation_at_utc": "2026-12-02T23:21:22.656551+00:00",
+  "elapsed_minutes": 23.527609183333333,
+  "within_60_minute_limit": true,
+  "gemini_key_present": false,
+  "gemini_quotas_verified": false,
+  "gemini_generation_requests": 0,
+  "actual_api_spend_usd": 0,
+  "final_selfcheck": "53/55",
+  "recommended_zip": "ResearchRoots_Week12_Improved_20261202.zip",
+  "reason": "Preserved primary/baseline, better independently measured compact fallback, successful operational Docker workflow, updated honest rubric evidence.",
+  "submission_performed": false
+}

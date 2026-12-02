@@ -1,0 +1,6 @@
+{"run_id": "2c7bef5a-90dd-46b5-a814-3d9dd41bf0a9", "time": "2026-12-02T03:12:04.092973+00:00", "event": "start", "query": "Find established candidates with evidence.", "provider": "gemini->local", "model": "gemini-3.5-flash-lite->qwen3:1.7b", "mock_software_test": false}
+{"run_id": "2c7bef5a-90dd-46b5-a814-3d9dd41bf0a9", "time": "2026-12-02T03:12:04.476558+00:00", "event": "mcp_discovery", "tools": ["search_papers", "get_paper_details", "get_references", "get_citation_graph", "rank_candidates", "get_citation_history"]}
+{"run_id": "2c7bef5a-90dd-46b5-a814-3d9dd41bf0a9", "time": "2026-12-02T03:12:04.486025+00:00", "event": "provider_error", "kind": "network", "message": "provider unreachable"}
+{"run_id": "2c7bef5a-90dd-46b5-a814-3d9dd41bf0a9", "time": "2026-12-02T03:12:04.549035+00:00", "event": "provider_event", "details": {"event": "fallback_switch", "from": "gemini", "to": "local", "reason": "credentials"}}
+{"run_id": "2c7bef5a-90dd-46b5-a814-3d9dd41bf0a9", "time": "2026-12-02T03:12:04.549269+00:00", "event": "provider_event", "details": {"event": "network_error", "attempt": 1, "component": "local"}}
+{"run_id": "2c7bef5a-90dd-46b5-a814-3d9dd41bf0a9", "time": "2026-12-02T03:12:04.549624+00:00", "event": "provider_event", "details": {"event": "network_error", "attempt": 2, "component": "local"}}

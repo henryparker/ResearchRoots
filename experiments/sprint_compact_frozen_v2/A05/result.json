@@ -1,0 +1,52 @@
+{
+  "answer": {
+    "query": "Use get_citation_graph for https://openalex.org/W2805762288. Report at least one verified directed citation relationship.",
+    "answer": "A directed edge A→B means A cites B. This is a recorded citation, not proof of influence.",
+    "assessments": [],
+    "relationships": [
+      {
+        "source_id": "https://openalex.org/W2805762288",
+        "target_id": "https://openalex.org/W1524725166",
+        "kind": "verified_citation",
+        "explanation": "The delivered snapshot records this citing-to-cited edge.",
+        "limitation": "Recorded citation does not establish technical derivation or causal influence."
+      }
+    ],
+    "limitations": [
+      "Frozen 200-paper topic sample; no verified originality or causal influence.",
+      "Semantic judgments are unverified and require human review."
+    ],
+    "abstained": false
+  },
+  "metrics": {
+    "run_id": "c117ccbe-57bb-4d38-b528-c24ca15ef1ec",
+    "status": "ok",
+    "failure": null,
+    "provider": "local-compact-pipeline",
+    "model": "qwen3:1.7b",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 0,
+    "tool_calls": 2,
+    "valid_tool_calls": 2,
+    "tool_errors": 0,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "pending human review",
+    "terminal_output_attempts": 0,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 1.4717366249969928,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_per_call": [],
+    "provider_events": [],
+    "workflow": "deterministic MCP pipeline; tool validity is workflow validity, not LLM-selected tool capability",
+    "degraded_numerical_only": false,
+    "inference_settings": "compact mode 2048 context/512 output; deliberately different from baseline, not a controlled model-only comparison"
+  },
+  "degraded_result": null
+}

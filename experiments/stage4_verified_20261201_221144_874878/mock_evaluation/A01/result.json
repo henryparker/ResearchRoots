@@ -1,0 +1,72 @@
+{
+  "answer": {
+    "query": "Use search_papers to find probabilistic dynamics papers, then inspect one and discuss its contribution.",
+    "answer": "Software fixture: evidence transport completed; semantic conclusions withheld.",
+    "assessments": [
+      {
+        "paper_id": "https://openalex.org/W3098696050",
+        "title": "The Value Equivalence Principle for Model-Based Reinforcement Learning",
+        "contribution_summary": "Software fixture abstains from semantic judgment.",
+        "contribution_category": "unknown",
+        "methodological_novelty_assessment": "Not evaluated by a real model.",
+        "foundational_contribution_assessment": "Not evaluated by a real model.",
+        "supporting_evidence": [
+          {
+            "paper_id": "https://openalex.org/W3098696050",
+            "field": "abstract",
+            "quote": "Learning models of the environment from data is often viewed as an essential component to building intelligent reinforcement learning (RL) agents. The common practice is to separate the learning of the model from its use, by constructing a "
+          }
+        ],
+        "evidence_limitations": [
+          "Mock software fixture; not scientific analysis."
+        ],
+        "uncertainty": "high",
+        "abstained": true,
+        "judgments_unverified": true
+      }
+    ],
+    "relationships": [],
+    "limitations": [
+      "Mock provider output is software-test evidence only."
+    ],
+    "abstained": true
+  },
+  "metrics": {
+    "run_id": "19fe06bd-ec68-49d6-8306-159930b706e5",
+    "status": "ok",
+    "failure": null,
+    "provider": "mock",
+    "model": "deterministic-software-fixture-v1",
+    "providers_used": [
+      "mock"
+    ],
+    "mock_software_test": true,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "valid_tool_calls": 2,
+    "tool_errors": 0,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "human review required; automated quote checks do not verify novelty",
+    "terminal_output_attempts": 1,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 0.9451045000023441,
+    "provider_latencies_s": [
+      null,
+      null,
+      null
+    ],
+    "ttft_s": null,
+    "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_per_call": [
+      {},
+      {},
+      {}
+    ],
+    "provider_events": []
+  }
+}

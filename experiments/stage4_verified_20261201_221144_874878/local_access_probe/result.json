@@ -1,0 +1,40 @@
+{
+  "answer": null,
+  "metrics": {
+    "run_id": "b4066a12-e2f1-4a37-9a45-bab2b7966522",
+    "status": "failed",
+    "failure": "network",
+    "provider": "local",
+    "model": "qwen3:1.7b",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 1,
+    "tool_calls": 0,
+    "valid_tool_calls": 0,
+    "tool_errors": 0,
+    "structured_output_valid": false,
+    "evidence_checks_pass": false,
+    "unsupported_factual_claims": null,
+    "semantic_review": "human review required; automated quote checks do not verify novelty",
+    "terminal_output_attempts": 0,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 0.6438181660050759,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_per_call": [],
+    "provider_events": [
+      {
+        "event": "network_error",
+        "attempt": 1
+      },
+      {
+        "event": "network_error",
+        "attempt": 2
+      }
+    ]
+  }
+}

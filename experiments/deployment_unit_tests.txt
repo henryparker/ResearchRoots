@@ -1,0 +1,5 @@
+Executing <Task pending name='Task-17' coro=<ProtocolAgentTests.test_real_mcp_protocol() running at /private/tmp/researchroots_delivery/tests/test_stage4.py:123> cb=[_run_until_complete_cb() at /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:181] created at /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py:110> took 0.388 seconds
+----------------------------------------------------------------------
+Ran 56 tests in 2.888s
+
+OK

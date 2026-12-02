@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-01T22:12:04.550236-05:00",
+  "directory": "experiments/stage4_verified_20261201_221144_874878",
+  "baseline_integrity": {
+    "stage3_files_checked": 101,
+    "changed": [],
+    "archive_sha256": "fb0634918a6be8c7c0ac22c47546405a628345ae03fe6d0cbef93786a013149d",
+    "git_state_before": "unborn repository; original untracked state preserved in manifest"
+  },
+  "test_exit_code": 0,
+  "versions": {
+    "mcp": "1.26.0",
+    "pydantic": "2.12.5",
+    "pydantic-settings": "2.12.0",
+    "networkx": "3.6.1",
+    "httpx": "0.29.0"
+  },
+  "protocol_passed": 12,
+  "protocol_total": 12,
+  "mock_agent_passed": 5,
+  "mock_agent_total": 12,
+  "mock_valid_tool_call_rate": 1.0,
+  "mock_structured_validity": 1.0,
+  "mock_mean_task_latency_s": 0.9055609480007357,
+  "real_model_quality_evaluations": 0,
+  "model_evaluation_note": "No confirmed free Gemini access or installed local model; only blocked-access probes and software tests.",
+  "gemini_probe": {
+    "run_id": "478c61df-839e-4ad6-9bb9-23bc724007b0",
+    "status": "failed",
+    "failure": "credentials",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 1,
+    "tool_calls": 0,
+    "valid_tool_calls": 0,
+    "tool_errors": 0,
+    "structured_output_valid": false,
+    "evidence_checks_pass": false,
+    "unsupported_factual_claims": null,
+    "semantic_review": "human review required; automated quote checks do not verify novelty",
+    "terminal_output_attempts": 0,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 0.665530915997806,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_per_call": [],
+    "provider_events": []
+  },
+  "local_probe": {
+    "run_id": "b4066a12-e2f1-4a37-9a45-bab2b7966522",
+    "status": "failed",
+    "failure": "network",
+    "provider": "local",
+    "model": "qwen3:1.7b",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 1,
+    "tool_calls": 0,
+    "valid_tool_calls": 0,
+    "tool_errors": 0,
+    "structured_output_valid": false,
+    "evidence_checks_pass": false,
+    "unsupported_factual_claims": null,
+    "semantic_review": "human review required; automated quote checks do not verify novelty",
+    "terminal_output_attempts": 0,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 0.6438181660050759,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_per_call": [],
+    "provider_events": [
+      {
+        "event": "network_error",
+        "attempt": 1
+      },
+      {
+        "event": "network_error",
+        "attempt": 2
+      }
+    ]
+  },
+  "fallback_probe": {
+    "run_id": "2c7bef5a-90dd-46b5-a814-3d9dd41bf0a9",
+    "status": "failed",
+    "failure": "network",
+    "provider": "gemini->local",
+    "model": "gemini-3.5-flash-lite->qwen3:1.7b",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 1,
+    "tool_calls": 0,
+    "valid_tool_calls": 0,
+    "tool_errors": 0,
+    "structured_output_valid": false,
+    "evidence_checks_pass": false,
+    "unsupported_factual_claims": null,
+    "semantic_review": "human review required; automated quote checks do not verify novelty",
+    "terminal_output_attempts": 0,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 0.456871875008801,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_per_call": [],
+    "provider_events": [
+      {
+        "event": "fallback_switch",
+        "from": "gemini",
+        "to": "local",
+        "reason": "credentials"
+      },
+      {
+        "event": "network_error",
+        "attempt": 1,
+        "component": "local"
+      },
+      {
+        "event": "network_error",
+        "attempt": 2,
+        "component": "local"
+      }
+    ]
+  },
+  "paid_services_used": false,
+  "ttft": null,
+  "real_model_token_usage": null,
+  "unsupported_factual_claims": null,
+  "semantic_review": "pending humans; never replaced by mock scores",
+  "health": {
+    "status": "ok",
+    "mcp_protocol": "actual stdio initialization, discovery and tool invocation",
+    "mcp_initialization": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": {
+        "experimental": {},
+        "prompts": {
+          "listChanged": false
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": false
+        },
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "serverInfo": {
+        "name": "ResearchRoots",
+        "version": "1.26.0"
+      },
+      "instructions": "Read-only frozen academic evidence, not verified originality. Citation direction is citing to cited."
+    },
+    "tool_count": 6,
+    "offline_engine": {
+      "source": "genuine frozen Stage 3 OpenAlex snapshot",
+      "as_of_utc": "2026-12-02",
+      "offline": true,
+      "network_requests": 0,
+      "paper_count": 200,
+      "snapshot_hashes": {
+        "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+        "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+        "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+      },
+      "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+    },
+    "hardware": {
+      "recorded_hardware_observation": {
+        "observed_on": "2026-12-01 America/New_York",
+        "method": "system_profiler SPHardwareDataType; safe fields only",
+        "model": "MacBook Neo",
+        "chip": "Apple A18 Pro",
+        "total_memory_gb": 8,
+        "runtime_paths": {
+          "ollama": null,
+          "llama-server": null,
+          "docker": null
+        },
+        "caveat": "Physical hardware observation, not an inference benchmark or a guarantee of available memory."
+      },
+      "free_bytes": 158892032,
+      "reclaimable_estimate_bytes": 1353056256,
+      "memory_note": "free+inactive+speculative is only an estimate, not a guaranteed model allocation"
+    },
+    "providers": {
+      "gemini": {
+        "credentials_present": false,
+        "access_verified": false,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "local": {
+        "runtime_path": null,
+        "access_verified": false,
+        "proposed_model": "qwen3:1.7b",
+        "quantization": "Q4_K_M proposed; actual artifact/digest not yet verified"
+      },
+      "mock": {
+        "available": true,
+        "software_test_only": true
+      }
+    }
+  }
+}

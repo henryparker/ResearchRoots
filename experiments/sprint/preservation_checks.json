@@ -1,0 +1,31 @@
+{
+  "agent.py": true,
+  "providers.py": true,
+  "evaluation.py": true,
+  "assessments.py": true,
+  "engine.py": true,
+  "ranking.py": true,
+  "graph.py": true,
+  "client.py": true,
+  "models.py": true,
+  "evaluation/cases.json": true,
+  "evaluation/cases.sha256": true,
+  "evaluation/mcp_tool_schemas.json": true,
+  "evaluation/agent_answer_schema.json": true,
+  "original_qwen_evaluation": true,
+  "toyserve.py": true,
+  "shop.py": true,
+  "selfcheck.py": true,
+  "loadtest_results.json": true,
+  "deploy_lab.py": true,
+  "primary_service_ready_unchanged": true,
+  "primary_service_analyze_unchanged": true,
+  "primary_service_main_unchanged": true,
+  "stage3_integrity": {
+    "stage3_files_checked": 101,
+    "changed": [],
+    "archive_sha256": "fb0634918a6be8c7c0ac22c47546405a628345ae03fe6d0cbef93786a013149d",
+    "git_state_before": "unborn repository; original untracked state preserved in manifest"
+  },
+  "all_original_qwen_files_unchanged": true
+}

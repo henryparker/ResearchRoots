@@ -1,0 +1,42 @@
+{
+  "started_at_utc": "2026-12-02T22:57:51+00:00",
+  "report_generated_at_utc": "2026-12-02T23:10:33.673229+00:00",
+  "time_limit_minutes": 60,
+  "baseline": {
+    "task_passed": 2,
+    "task_total": 12,
+    "structured_outputs": 4,
+    "accepted_abstentions": 4,
+    "mean_seconds": 63.89290444791792,
+    "input_tokens": 92822,
+    "output_tokens": 14347,
+    "model_calls": 36,
+    "semantic_passed": 0
+  },
+  "compact": {
+    "task_passed": 11,
+    "task_total": 12,
+    "semantic_passed": 5,
+    "semantic_total": 6,
+    "structured_outputs": 12,
+    "accepted_abstentions": 5,
+    "mean_seconds": 5.663879680669197,
+    "p95_seconds": 13.474782125005731,
+    "input_tokens": 1751,
+    "output_tokens": 788,
+    "model_calls": 5,
+    "valid_workflow_calls": 25,
+    "workflow_calls": 25
+  },
+  "recovery": {
+    "service_ready_seconds": 7.5479211659985594,
+    "switch_plus_first_cold_task_s": 8.286485707998509,
+    "first_usable_under_60_seconds": true,
+    "three_task_workflow_complete": true,
+    "total_from_services_stopped_seconds": 20.938889832992572
+  },
+  "gemini_generation_requests": 0,
+  "actual_api_spend_usd": 0,
+  "category_review": "Assistant inspection flags application labels for an abstract proposing a new algorithm; human adjudication remains pending.",
+  "comparison_scope": "Whole-system experiment: policy/prompt/context/output schema changed; same model artifact, source data and frozen criteria."
+}

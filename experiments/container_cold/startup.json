@@ -1,0 +1,16 @@
+{
+  "started_at_utc": "2026-12-02T03:47:00.008754+00:00",
+  "command": "sh scripts/compose.sh up -d --no-build",
+  "conditions": "Both application services stopped; Colima VM and prebuilt images retained; not a clean-machine installation. Model state measured separately.",
+  "startup_returncode": 0,
+  "seconds_until_ready": 7.711702041997341,
+  "health": {
+    "status": "ok",
+    "tools": 6,
+    "engine_ready": true,
+    "model_ready": "separate inference probe required",
+    "transport": "streamable HTTP"
+  },
+  "last_error_type": "RemoteDisconnected",
+  "cloud_deployed": false
+}

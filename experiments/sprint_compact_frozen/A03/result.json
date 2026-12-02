@@ -1,0 +1,67 @@
+{
+  "answer": {
+    "query": "Use get_paper_details for https://openalex.org/W2580909119. Distinguish a survey from original methodological contributions; quote evidence.",
+    "answer": "Abstract evidence is missing; no semantic contribution judgment can be supported.",
+    "assessments": [
+      {
+        "paper_id": "https://openalex.org/W2580909119",
+        "title": "Survey of Model-Based Reinforcement Learning: Applications on Robotics",
+        "contribution_summary": "Abstract evidence is missing; no semantic contribution judgment can be supported.",
+        "contribution_category": "unknown",
+        "methodological_novelty_assessment": "Unknown without abstract evidence.",
+        "foundational_contribution_assessment": "Unknown without evidence; citation counts alone are insufficient.",
+        "supporting_evidence": [
+          {
+            "paper_id": "https://openalex.org/W2580909119",
+            "field": "title",
+            "quote": "Survey of Model-Based Reinforcement Learning: Applications on Robotics"
+          }
+        ],
+        "evidence_limitations": [
+          "Frozen 200-paper topic sample; no verified originality or causal influence.",
+          "Semantic judgments are unverified and require human review."
+        ],
+        "uncertainty": "high",
+        "abstained": true,
+        "judgments_unverified": true
+      }
+    ],
+    "relationships": [],
+    "limitations": [
+      "Frozen 200-paper topic sample; no verified originality or causal influence.",
+      "Semantic judgments are unverified and require human review."
+    ],
+    "abstained": true
+  },
+  "metrics": {
+    "run_id": "7db5ecc1-1948-4a79-9299-d4c007d8c407",
+    "status": "ok",
+    "failure": null,
+    "provider": "local-compact-pipeline",
+    "model": "qwen3:1.7b",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 0,
+    "tool_calls": 2,
+    "valid_tool_calls": 2,
+    "tool_errors": 0,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "pending human review",
+    "terminal_output_attempts": 0,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 1.6120799580094172,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_per_call": [],
+    "provider_events": [],
+    "workflow": "deterministic MCP pipeline; tool validity is workflow validity, not LLM-selected tool capability",
+    "degraded_numerical_only": false,
+    "inference_settings": "compact mode 2048 context/512 output; deliberately different from baseline, not a controlled model-only comparison"
+  },
+  "degraded_result": null
+}

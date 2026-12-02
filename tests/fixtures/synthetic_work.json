@@ -1,0 +1,13 @@
+{
+  "_fixture_label":"SYNTHETIC UNIT TEST ONLY. Not academic evidence.",
+  "id":"https://openalex.org/W90000000001",
+  "doi":"https://doi.org/10.9999/synthetic-unit-test",
+  "title":"SYNTHETIC test document A",
+  "authorships":[{"author":{"id":null,"display_name":"Synthetic Author"}}],
+  "publication_date":"2024-01-01",
+  "cited_by_count":12,
+  "abstract_inverted_index":{"Synthetic":[0],"abstract":[1]},
+  "referenced_works":["https://openalex.org/W90000000002"],
+  "counts_by_year":[{"year":2023,"cited_by_count":3},{"year":2024,"cited_by_count":6}],
+  "updated_date":"2025-01-01T00:00:00Z"
+}

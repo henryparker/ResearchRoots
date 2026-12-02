@@ -1,0 +1,72 @@
+{
+  "answer": {
+    "query": "Use rank_candidates for emerging candidates, inspect one and explain evidence limitations.",
+    "answer": "Software fixture: evidence transport completed; semantic conclusions withheld.",
+    "assessments": [
+      {
+        "paper_id": "https://openalex.org/W4387964172",
+        "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+        "contribution_summary": "Software fixture abstains from semantic judgment.",
+        "contribution_category": "unknown",
+        "methodological_novelty_assessment": "Not evaluated by a real model.",
+        "foundational_contribution_assessment": "Not evaluated by a real model.",
+        "supporting_evidence": [
+          {
+            "paper_id": "https://openalex.org/W4387964172",
+            "field": "abstract",
+            "quote": "TD-MPC is a model-based reinforcement learning (RL) algorithm that performs local trajectory optimization in the latent space of a learned implicit (decoder-free) world model. In this work, we present TD-MPC2: a series of improvements upon "
+          }
+        ],
+        "evidence_limitations": [
+          "Mock software fixture; not scientific analysis."
+        ],
+        "uncertainty": "high",
+        "abstained": true,
+        "judgments_unverified": true
+      }
+    ],
+    "relationships": [],
+    "limitations": [
+      "Mock provider output is software-test evidence only."
+    ],
+    "abstained": true
+  },
+  "metrics": {
+    "run_id": "d17232eb-198f-410c-8862-845c0f261dac",
+    "status": "ok",
+    "failure": null,
+    "provider": "mock",
+    "model": "deterministic-software-fixture-v1",
+    "providers_used": [
+      "mock"
+    ],
+    "mock_software_test": true,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "valid_tool_calls": 2,
+    "tool_errors": 0,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "human review required; automated quote checks do not verify novelty",
+    "terminal_output_attempts": 1,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 0.9576044170098612,
+    "provider_latencies_s": [
+      null,
+      null,
+      null
+    ],
+    "ttft_s": null,
+    "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_per_call": [
+      {},
+      {},
+      {}
+    ],
+    "provider_events": []
+  }
+}

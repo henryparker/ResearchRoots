@@ -1,0 +1,580 @@
+{
+  "evaluation": "ResearchRoots Stage 4 NEW evaluation; NOT Week 11",
+  "suite_sha256": "5a68087c0589559326d41952b806552f55d1e820e1ccba05d3e3ba5fb4192f35",
+  "provider": "mock",
+  "model": "deterministic-software-fixture-v1",
+  "mock_software_test_only": true,
+  "real_model_quality_evidence": false,
+  "protocol_passed": 12,
+  "protocol_total": 12,
+  "agent_task_passed": 5,
+  "agent_task_total": 12,
+  "agent_task_pass_rate": 0.4166666666666667,
+  "valid_tool_call_rate": 1.0,
+  "structured_output_validity": 1.0,
+  "unsupported_factual_claims": null,
+  "semantic_review_required": true,
+  "unsupported_evidence_outputs": 0,
+  "schema_invalid_outputs": 0,
+  "mean_task_latency_s": 0.9055609480007357,
+  "ttft_s": null,
+  "input_tokens": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "output_tokens": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "error_rate": 0.0,
+  "timeout_rate": 0.0,
+  "cases": [
+    {
+      "id": "A01",
+      "passed": false,
+      "failures": [
+        "all analyses abstained; requested analysis not performed"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "19fe06bd-ec68-49d6-8306-159930b706e5",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "valid_tool_calls": 2,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.9451045000023441,
+        "provider_latencies_s": [
+          null,
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A02",
+      "passed": false,
+      "failures": [
+        "all analyses abstained; requested analysis not performed"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "1cbbcb70-9ba0-48b2-84cd-6107075ec9c4",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.8589457500056596,
+        "provider_latencies_s": [
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A03",
+      "passed": false,
+      "failures": [
+        "all analyses abstained; requested analysis not performed"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "05465e28-80da-4aad-9cd5-488910fc6b7e",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.857653291997849,
+        "provider_latencies_s": [
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A04",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "94e693be-f176-4335-9739-a918fb26427a",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.8469724579917965,
+        "provider_latencies_s": [
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A05",
+      "passed": false,
+      "failures": [
+        "requested relationship missing"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "3a5dd58b-0a31-4129-ae05-fc40f04d511d",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.8262396250065649,
+        "provider_latencies_s": [
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A06",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "abfc7292-a56e-498d-bd6e-21f0c7c9f0a5",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.8383299999986775,
+        "provider_latencies_s": [
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A07",
+      "passed": false,
+      "failures": [
+        "all analyses abstained; requested analysis not performed"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "822d236e-e2b6-4961-9f9f-59206520c6c5",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "valid_tool_calls": 2,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.8569733749900479,
+        "provider_latencies_s": [
+          null,
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A08",
+      "passed": false,
+      "failures": [
+        "all analyses abstained; requested analysis not performed"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "d17232eb-198f-410c-8862-845c0f261dac",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "valid_tool_calls": 2,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.9576044170098612,
+        "provider_latencies_s": [
+          null,
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A09",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "d8a58763-6574-4c5f-a230-7eb7f561900c",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 1.038680541998474,
+        "provider_latencies_s": [
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A10",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "ca1ab7d9-5951-4e7d-87a1-a659adbcff30",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 1,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.869737917004386,
+        "provider_latencies_s": [
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A11",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "11f2619f-1ff8-436d-a4c5-9e41c3f85232",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "valid_tool_calls": 2,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.8574839999928372,
+        "provider_latencies_s": [
+          null,
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A12",
+      "passed": false,
+      "failures": [
+        "all analyses abstained; requested analysis not performed"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "94e363e8-01c2-4f06-9fc3-a5f85b8a5a23",
+        "status": "ok",
+        "failure": null,
+        "provider": "mock",
+        "model": "deterministic-software-fixture-v1",
+        "providers_used": [
+          "mock"
+        ],
+        "mock_software_test": true,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 1.1130055000103312,
+        "provider_latencies_s": [
+          null,
+          null
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [
+          {},
+          {}
+        ],
+        "provider_events": []
+      }
+    }
+  ],
+  "caveat": "Protocol cases are software checks, not model-quality successes; agent task checks do not verify semantic originality. Mock results are never model-quality evidence."
+}

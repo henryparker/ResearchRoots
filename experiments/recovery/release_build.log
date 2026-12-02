@@ -1,0 +1,96 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.03kB done
+#1 DONE 0.0s
+
+#2 [mcp internal] load build definition from Dockerfile
+#2 transferring dockerfile: 891B 0.0s done
+#2 DONE 0.0s
+
+#3 [mcp internal] load metadata for docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#3 DONE 0.5s
+
+#4 [agent internal] load .dockerignore
+#4 transferring context: 179B done
+#4 DONE 0.0s
+
+#5 [mcp runtime 1/9] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 done
+#5 DONE 0.0s
+
+#6 [mcp internal] load build context
+#6 transferring context: 4.97MB 0.1s done
+#6 DONE 0.1s
+
+#7 [agent runtime 2/9] WORKDIR /app
+#7 CACHED
+
+#8 [agent runtime 3/9] COPY requirements-stage4.lock.txt pyproject.toml ./
+#8 CACHED
+
+#9 [agent runtime 4/9] RUN pip install --no-cache-dir -r requirements-stage4.lock.txt
+#9 CACHED
+
+#10 [mcp runtime 5/9] COPY src ./src
+#10 DONE 0.1s
+
+#11 [agent runtime 6/9] COPY config ./config
+#11 DONE 0.0s
+
+#12 [mcp runtime 7/9] COPY data/snapshots ./data/snapshots
+#12 DONE 0.0s
+
+#13 [mcp runtime 8/9] COPY evaluation ./evaluation
+#13 DONE 0.0s
+
+#14 [mcp runtime 9/9] RUN pip install --no-cache-dir --no-deps . && useradd --uid 10001 --create-home app && mkdir /app/state && chown app /app/state
+#14 2.048 Processing ./.
+#14 2.050   Installing build dependencies: started
+#14 4.029   Installing build dependencies: finished with status 'done'
+#14 4.034   Getting requirements to build wheel: started
+#14 4.634   Getting requirements to build wheel: finished with status 'done'
+#14 4.634   Preparing metadata (pyproject.toml): started
+#14 5.346   Preparing metadata (pyproject.toml): finished with status 'done'
+#14 5.352 Building wheels for collected packages: researchroots
+#14 5.357   Building wheel for researchroots (pyproject.toml): started
+#14 6.000   Building wheel for researchroots (pyproject.toml): finished with status 'done'
+#14 6.000   Created wheel for researchroots: filename=researchroots-0.1.0-py3-none-any.whl size=37687 sha256=7c6c050bb3e4f037ca6f58cb45e9f88581da7457a059f950c72eb74ffc1e82b4
+#14 6.000   Stored in directory: /tmp/pip-ephem-wheel-cache-0rds_eab/wheels/b8/36/9c/914153c626bda53913fc1c371da41560e7caf866363da7bf04
+#14 6.004 Successfully built researchroots
+#14 6.055 Installing collected packages: researchroots
+#14 6.098 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 6.098 
+#14 6.098 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#14 6.098 [notice] To update, run: pip install --upgrade pip
+#14 6.098 Successfully installed researchroots-0.1.0
+#14 DONE 6.3s
+
+#15 [agent] exporting to image
+#15 exporting layers
+#15 exporting layers 0.6s done
+#15 exporting manifest sha256:c5e875c6d461f906c78a114f14d91032dc3aa18c2408c9c03578ebbd93435166 done
+#15 exporting config sha256:cb175c62321b3ee623ad6014f58dc882b79d1f8e7bf3cc79cff7b751cadfc60c done
+#15 exporting attestation manifest sha256:31f139f9e2ad521547856b9e1cb48f8d9b6b8117d7b2a29430da4f3592c07e39 0.0s done
+#15 exporting manifest list sha256:4ad7cdd9f1f25c0a90d21f40f3e1c9010a7bcd32fa3e4dd86879dc81cb720eef done
+#15 naming to docker.io/library/researchroots-agent:checkpoint done
+#15 unpacking to docker.io/library/researchroots-agent:checkpoint 0.1s done
+#15 DONE 0.8s
+
+#16 [mcp] exporting to image
+#16 exporting layers 0.6s done
+#16 exporting manifest sha256:4e545b8d335f2b4dc9b3774b8cd48a395078d148c1f725be3801807581fb4353 done
+#16 exporting config sha256:a55a23c3aac306b19da13eabed67bcabe7c1e1c8d5478eaa251a597c6af8a184 0.0s done
+#16 exporting attestation manifest sha256:61e74a602a85d74fb1bd306353e0ac53cec85ea0fc728f2489e23a96dafe6d64 0.0s done
+#16 exporting manifest list sha256:861e7b7091f713ed5169e0a9a7a3e04d093c576799cfe138ff5a1736b3fb9597 done
+#16 naming to docker.io/library/researchroots-mcp:checkpoint done
+#16 unpacking to docker.io/library/researchroots-mcp:checkpoint 0.1s done
+#16 DONE 0.8s
+
+#17 [agent] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [mcp] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image researchroots-agent:checkpoint Building 
+ Image researchroots-mcp:checkpoint Building 
+ Image researchroots-agent:checkpoint Built 
+ Image researchroots-mcp:checkpoint Built 

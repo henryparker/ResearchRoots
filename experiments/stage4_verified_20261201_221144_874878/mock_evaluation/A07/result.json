@@ -1,0 +1,72 @@
+{
+  "answer": {
+    "query": "Use rank_candidates to identify established candidates, inspect one and assess its contribution without changing the numerical score.",
+    "answer": "Software fixture: evidence transport completed; semantic conclusions withheld.",
+    "assessments": [
+      {
+        "paper_id": "https://openalex.org/W2805762288",
+        "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+        "contribution_summary": "Software fixture abstains from semantic judgment.",
+        "contribution_category": "unknown",
+        "methodological_novelty_assessment": "Not evaluated by a real model.",
+        "foundational_contribution_assessment": "Not evaluated by a real model.",
+        "supporting_evidence": [
+          {
+            "paper_id": "https://openalex.org/W2805762288",
+            "field": "abstract",
+            "quote": "Model-based reinforcement learning (RL) algorithms can attain excellent sample efficiency, but often lag behind the best model-free algorithms in terms of asymptotic performance. This is especially true with high-capacity parametric functio"
+          }
+        ],
+        "evidence_limitations": [
+          "Mock software fixture; not scientific analysis."
+        ],
+        "uncertainty": "high",
+        "abstained": true,
+        "judgments_unverified": true
+      }
+    ],
+    "relationships": [],
+    "limitations": [
+      "Mock provider output is software-test evidence only."
+    ],
+    "abstained": true
+  },
+  "metrics": {
+    "run_id": "822d236e-e2b6-4961-9f9f-59206520c6c5",
+    "status": "ok",
+    "failure": null,
+    "provider": "mock",
+    "model": "deterministic-software-fixture-v1",
+    "providers_used": [
+      "mock"
+    ],
+    "mock_software_test": true,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "valid_tool_calls": 2,
+    "tool_errors": 0,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "human review required; automated quote checks do not verify novelty",
+    "terminal_output_attempts": 1,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 0.8569733749900479,
+    "provider_latencies_s": [
+      null,
+      null,
+      null
+    ],
+    "ttft_s": null,
+    "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_per_call": [
+      {},
+      {},
+      {}
+    ],
+    "provider_events": []
+  }
+}

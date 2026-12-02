@@ -1,0 +1,17 @@
+"""Mechanical trace diagnosis; no human review or truncation claim invented."""
+from collections import Counter
+import json
+from pathlib import Path
+from researchroots.evaluation import frozen_suite
+ROOT=Path(__file__).resolve().parents[1];out=ROOT/'experiments/sprint';out.mkdir(exist_ok=True)
+suite,_=frozen_suite();criteria={c['id']:c for c in suite['cases'] if c['kind']=='agent'}
+rows=[]
+for cid,case in criteria.items():
+ path=ROOT/'experiments/stage41_qwen_frozen'/cid
+ result=json.loads((path/'result.json').read_text());trace=[json.loads(l) for l in (path/'trace.jsonl').read_text().splitlines()]
+ replies=[r for r in trace if r['event']=='model_reply'];tools=[r for r in trace if r['event']=='tool_result'];errors=[r.get('error','') for r in trace if r['event']=='validation_rejected']
+ names=[r['name'] for r in tools];a=result['answer']
+ rows.append({'id':cid,'required_tool':case['required_tool'],'tools_used':names,'required_tool_missing':case['required_tool'] not in names,'details_missing_for_requested_analysis':case['requires_nonabstained_analysis'] and 'get_paper_details' not in names,'max_context_chars':max((r.get('context_chars',0) for r in replies),default=0),'prompt_eval_counts':[r.get('usage',{}).get('input_tokens') for r in replies],'output_counts':[r.get('usage',{}).get('output_tokens') for r in replies],
+ 'context_truncation':'not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens','schema_rejections':result['metrics']['schema_invalid_outputs'],'evidence_rejections':result['metrics']['unsupported_evidence_outputs'],'rejection_messages':errors,'accepted_abstention':a['abstained'] if a else None,'repair_instruction_answered':bool(a and (a['query'].startswith('Repair once') or 'required JSON' in a['answer'])),'semantic_reasoning':'unreviewed; rejected/nonresponsive output is not evidence of valid reasoning','terminal_failure':result['metrics']['failure']})
+report={'evidence':'original immutable Qwen baseline traces','cases':rows,'summary':{'wrong_required_tool_selection_cases':sum(r['required_tool_missing'] for r in rows),'missing_details_in_semantic_tasks':sum(r['details_missing_for_requested_analysis'] for r in rows),'schema_rejections':sum(r['schema_rejections'] for r in rows),'evidence_rejections':sum(r['evidence_rejections'] for r in rows),'accepted_abstentions':sum(r['accepted_abstention'] is True for r in rows),'repair_instruction_answered_cases':[r['id'] for r in rows if r['repair_instruction_answered']]},'interpretation':['All 12 first tools had valid argument schemas; valid selection does not imply completion.','The primary orchestration lets the model finish after ranking/search without enforcing a details read. The evidence validator rejects unsupported assessments.','Repair removed rejected candidate text but added another latest user instruction; accepted nonresponsive repair answers expose an orchestration/prompt interaction.','Large schema/tool/provenance context and verbose outputs increase cost/latency. Excessive context is a plausible burden, not a proved context-window overflow.','No evidence establishes actual context truncation; per-call prompt counts must not be confused with summed task input tokens.','Every accepted baseline output abstained. Semantic originality and unsupported free-text claims remain human-review work.']}
+(out/'baseline_diagnosis.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report['summary'],indent=2))

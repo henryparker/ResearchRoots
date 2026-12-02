@@ -1,0 +1,189 @@
+{
+  "external_gemini_generation_http_requests": 0,
+  "external_gemini_input_tokens": 0,
+  "external_gemini_output_tokens": 0,
+  "local_completed_generation_replies": 52,
+  "local_reported_input_tokens": 134904,
+  "local_reported_output_tokens": 21595,
+  "note": "Deduplicated run IDs; includes original/fixed smoke attempts, frozen eval, cold/fallback tasks, and separate cold stream probe. Counts completed inference replies, not metadata GETs or unobserved transport attempts. All localhost/unpaid.",
+  "runs": [
+    {
+      "run_id": "d86c89ba-2a6e-4bbe-b3d8-3f2f4cf63841",
+      "scope": "experiments/stage41_qwen_frozen/A05/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 7867,
+      "output_tokens": 2498,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "086e32db-b066-4ce4-8ccf-7d4d762e08bd",
+      "scope": "experiments/stage41_qwen_frozen/A02/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 7681,
+      "output_tokens": 1269,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "1a9bbd6f-4888-4025-aadf-6493d697bcc3",
+      "scope": "experiments/stage41_qwen_frozen/A03/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 7300,
+      "output_tokens": 720,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "9a07b267-e63f-4246-ba80-a306c3ca7ee0",
+      "scope": "experiments/stage41_qwen_frozen/A04/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 8157,
+      "output_tokens": 2400,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "209ccdc3-8c18-44bd-8640-a5cc732477fc",
+      "scope": "experiments/stage41_qwen_frozen/A10/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 5844,
+      "output_tokens": 564,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "ed55501a-1e6e-4651-ad5e-be3efcda45c0",
+      "scope": "experiments/stage41_qwen_frozen/A11/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 6726,
+      "output_tokens": 469,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "1550f1f6-e013-4088-b7fc-84b1a86b18aa",
+      "scope": "experiments/stage41_qwen_frozen/A01/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 7479,
+      "output_tokens": 706,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "0565a105-0917-4746-ad6a-340c3468a851",
+      "scope": "experiments/stage41_qwen_frozen/A06/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 7685,
+      "output_tokens": 1056,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "140cc7b8-91cc-40e6-97d0-75757244f506",
+      "scope": "experiments/stage41_qwen_frozen/A08/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 9527,
+      "output_tokens": 1344,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "daee8ff6-385c-458f-a2d6-e4cb968040dc",
+      "scope": "experiments/stage41_qwen_frozen/A09/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 7279,
+      "output_tokens": 779,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "3d719c11-ec51-431f-b34f-19088c4e4a58",
+      "scope": "experiments/stage41_qwen_frozen/A07/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 9556,
+      "output_tokens": 1092,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "48bd371f-34b5-4d6f-bd02-87422004ee8e",
+      "scope": "experiments/stage41_qwen_frozen/A12/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 7721,
+      "output_tokens": 1450,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "178dadd8-e15a-4c63-b081-cceb3bf17533",
+      "scope": "experiments/stage41_local_smoke_repair/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 8450,
+      "output_tokens": 1667,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "38908288-1a59-46ce-869b-9dc7f9389aaa",
+      "scope": "experiments/stage41_local_smoke_regenerate/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 7700,
+      "output_tokens": 1352,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "6b864ce1-e279-4b90-879b-e9644e78b7ad",
+      "scope": "/Users/735079360qq.com/Desktop/Course/CSC 9010 /ResearchRoots/experiments/stage41_local_smoke_original/result.json",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 9869,
+      "output_tokens": 3062,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "bed7e5cb-f61a-487d-8b80-607097f229ca",
+      "scope": "cold_first_task",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 8015,
+      "output_tokens": 568,
+      "completed_calls": 3
+    },
+    {
+      "run_id": "1fb51d07-a8e3-4fea-9011-912fcd8d4d1c",
+      "scope": "recovery_a",
+      "providers_used": [],
+      "input_tokens": null,
+      "output_tokens": null,
+      "completed_calls": 0
+    },
+    {
+      "run_id": "09486cc3-f1b6-4fee-8d09-c8b9d992d3f7",
+      "scope": "recovery_b",
+      "providers_used": [
+        "local"
+      ],
+      "input_tokens": 8015,
+      "output_tokens": 568,
+      "completed_calls": 3
+    }
+  ]
+}

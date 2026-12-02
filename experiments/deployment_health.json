@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "mcp_protocol": "actual stdio initialization, discovery and tool invocation",
+  "mcp_initialization": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "subscribe": false,
+        "listChanged": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "serverInfo": {
+      "name": "ResearchRoots",
+      "version": "1.26.0"
+    },
+    "instructions": "Read-only frozen academic evidence, not verified originality. Citation direction is citing to cited."
+  },
+  "tool_count": 6,
+  "offline_engine": {
+    "source": "genuine frozen Stage 3 OpenAlex snapshot",
+    "as_of_utc": "2026-12-02",
+    "offline": true,
+    "network_requests": 0,
+    "paper_count": 200,
+    "snapshot_hashes": {
+      "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+      "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+      "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+    },
+    "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+  },
+  "hardware": {
+    "recorded_hardware_observation": {
+      "observed_on": "2026-12-01 America/New_York",
+      "method": "system_profiler SPHardwareDataType; safe fields only",
+      "model": "MacBook Neo",
+      "chip": "Apple A18 Pro",
+      "total_memory_gb": 8,
+      "runtime_paths": {
+        "ollama": null,
+        "llama-server": null,
+        "docker": null
+      },
+      "caveat": "Physical hardware observation, not an inference benchmark or a guarantee of available memory."
+    },
+    "free_bytes": 167952384,
+    "reclaimable_estimate_bytes": 2425176064,
+    "memory_note": "free+inactive+speculative is only an estimate, not a guaranteed model allocation"
+  },
+  "providers": {
+    "gemini": {
+      "credentials_present": false,
+      "access_verified": false,
+      "model": "gemini-3.5-flash-lite"
+    },
+    "local": {
+      "runtime_path": "/opt/homebrew/bin/ollama",
+      "access_verified": false,
+      "inference_probe": "not performed by health; see measured evaluation",
+      "model": "qwen3:1.7b",
+      "endpoint_reachable": true,
+      "installed_artifact": {
+        "name": "qwen3:1.7b",
+        "model": "qwen3:1.7b",
+        "modified_at": "2026-12-01T22:37:56.854907788-05:00",
+        "size": 1359293444,
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "2.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2048,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    },
+    "mock": {
+      "available": true,
+      "software_test_only": true
+    }
+  }
+}

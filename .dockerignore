@@ -1,0 +1,15 @@
+.git
+.venv
+.env
+.env.*
+__pycache__
+*.egg-info
+experiments
+checkpoints
+instructor
+data/cache
+state
+*.zip
+*.docx
+
+config/gemini_quota.json

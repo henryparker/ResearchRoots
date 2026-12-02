@@ -1,0 +1,67 @@
+{
+  "answer": {
+    "query": "Use get_paper_details for https://openalex.org/W1508229132. If abstract evidence is missing, return unknown and abstain.",
+    "answer": "Abstract evidence is missing; no semantic contribution judgment can be supported.",
+    "assessments": [
+      {
+        "paper_id": "https://openalex.org/W1508229132",
+        "title": "Fuzzy Model-Based Reinforcement Learning",
+        "contribution_summary": "Abstract evidence is missing; no semantic contribution judgment can be supported.",
+        "contribution_category": "unknown",
+        "methodological_novelty_assessment": "Unknown without abstract evidence.",
+        "foundational_contribution_assessment": "Unknown without evidence; citation counts alone are insufficient.",
+        "supporting_evidence": [
+          {
+            "paper_id": "https://openalex.org/W1508229132",
+            "field": "title",
+            "quote": "Fuzzy Model-Based Reinforcement Learning"
+          }
+        ],
+        "evidence_limitations": [
+          "Frozen 200-paper topic sample; no verified originality or causal influence.",
+          "Semantic judgments are unverified and require human review."
+        ],
+        "uncertainty": "high",
+        "abstained": true,
+        "judgments_unverified": true
+      }
+    ],
+    "relationships": [],
+    "limitations": [
+      "Frozen 200-paper topic sample; no verified originality or causal influence.",
+      "Semantic judgments are unverified and require human review."
+    ],
+    "abstained": true
+  },
+  "metrics": {
+    "run_id": "9b0ca45e-7e19-4096-9732-e96010e65fa3",
+    "status": "ok",
+    "failure": null,
+    "provider": "local-compact-pipeline",
+    "model": "qwen3:1.7b",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 0,
+    "tool_calls": 2,
+    "valid_tool_calls": 2,
+    "tool_errors": 0,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "pending human review",
+    "terminal_output_attempts": 0,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 2.022478917002445,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_per_call": [],
+    "provider_events": [],
+    "workflow": "deterministic MCP pipeline; tool validity is workflow validity, not LLM-selected tool capability",
+    "degraded_numerical_only": false,
+    "inference_settings": "compact mode 2048 context/512 output; deliberately different from baseline, not a controlled model-only comparison"
+  },
+  "degraded_result": null
+}

@@ -1,0 +1,391 @@
+{
+  "evidence": "original immutable Qwen baseline traces",
+  "cases": [
+    {
+      "id": "A01",
+      "required_tool": "search_papers",
+      "tools_used": [
+        "search_papers"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": true,
+      "max_context_chars": 17755,
+      "prompt_eval_counts": [
+        2138,
+        3051,
+        2290
+      ],
+      "output_counts": [
+        30,
+        608,
+        68
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 0,
+      "evidence_rejections": 1,
+      "rejection_messages": [
+        "assessment ID not observed through tools; citation was not delivered by tools, or direction is wrong"
+      ],
+      "accepted_abstention": true,
+      "repair_instruction_answered": true,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": null
+    },
+    {
+      "id": "A02",
+      "required_tool": "get_paper_details",
+      "tools_used": [
+        "get_paper_details"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": false,
+      "max_context_chars": 19892,
+      "prompt_eval_counts": [
+        2158,
+        3142,
+        2381
+      ],
+      "output_counts": [
+        43,
+        749,
+        477
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 0,
+      "evidence_rejections": 2,
+      "rejection_messages": [
+        "assessment ID not observed through tools; citation was not delivered by tools, or direction is wrong",
+        "assessment ID not observed through tools"
+      ],
+      "accepted_abstention": null,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": "invalid_or_ungrounded_answer"
+    },
+    {
+      "id": "A03",
+      "required_tool": "get_paper_details",
+      "tools_used": [
+        "get_paper_details"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": false,
+      "max_context_chars": 16889,
+      "prompt_eval_counts": [
+        2154,
+        2907,
+        2239
+      ],
+      "output_counts": [
+        43,
+        565,
+        112
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 0,
+      "rejection_messages": [
+        "2 validation errors for AgentAnswer\nquery\n  Field required [type=missing, input_value={'answer': \"The paper tit...ey are not available.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nabstained\n  Field required [type=missing, input_value={'answer': \"The paper tit...ey are not available.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "accepted_abstention": true,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": null
+    },
+    {
+      "id": "A04",
+      "required_tool": "get_references",
+      "tools_used": [
+        "get_references"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": false,
+      "max_context_chars": 25671,
+      "prompt_eval_counts": [
+        2153,
+        3338,
+        2666
+      ],
+      "output_counts": [
+        43,
+        1809,
+        548
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 1,
+      "rejection_messages": [
+        "2 validation errors for AgentAnswer\nquery\n  Field required [type=missing, input_value={'answer': 'The paper htt...ments_unverified': True}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\njudgments_unverified\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+        "assessment ID not observed through tools"
+      ],
+      "accepted_abstention": null,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": "invalid_or_ungrounded_answer"
+    },
+    {
+      "id": "A05",
+      "required_tool": "get_citation_graph",
+      "tools_used": [
+        "get_citation_graph"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": false,
+      "max_context_chars": 27149,
+      "prompt_eval_counts": [
+        2151,
+        3210,
+        2506
+      ],
+      "output_counts": [
+        45,
+        2048,
+        405
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 1,
+      "rejection_messages": [
+        "1 validation error for AgentAnswer\n  Invalid JSON: EOF while parsing an object at line 134 column 112 [type=json_invalid, input_value='{\\n  \"answer\": \"The pape...bal academic coverage.\"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid",
+        "assessment ID not observed through tools"
+      ],
+      "accepted_abstention": null,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": "invalid_or_ungrounded_answer"
+    },
+    {
+      "id": "A06",
+      "required_tool": "get_citation_history",
+      "tools_used": [
+        "get_citation_history"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": false,
+      "max_context_chars": 16768,
+      "prompt_eval_counts": [
+        2153,
+        3099,
+        2433
+      ],
+      "output_counts": [
+        45,
+        621,
+        390
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 1,
+      "rejection_messages": [
+        "2 validation errors for AgentAnswer\nquery\n  Field required [type=missing, input_value={'answer': 'The annual ci...lative citations/age.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nabstained\n  Field required [type=missing, input_value={'answer': 'The annual ci...lative citations/age.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+        "assessment ID not observed through tools"
+      ],
+      "accepted_abstention": null,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": "invalid_or_ungrounded_answer"
+    },
+    {
+      "id": "A07",
+      "required_tool": "rank_candidates",
+      "tools_used": [
+        "rank_candidates"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": true,
+      "max_context_chars": 19692,
+      "prompt_eval_counts": [
+        2139,
+        4068,
+        3349
+      ],
+      "output_counts": [
+        27,
+        626,
+        439
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 1,
+      "rejection_messages": [
+        "1 validation error for AgentAnswer\nabstained\n  Field required [type=missing, input_value={'query': 'Use rank_candi...l academic landscape.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+        "assessment ID not observed through tools"
+      ],
+      "accepted_abstention": null,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": "invalid_or_ungrounded_answer"
+    },
+    {
+      "id": "A08",
+      "required_tool": "rank_candidates",
+      "tools_used": [
+        "rank_candidates"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": true,
+      "max_context_chars": 20487,
+      "prompt_eval_counts": [
+        2133,
+        4026,
+        3368
+      ],
+      "output_counts": [
+        27,
+        813,
+        504
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 1,
+      "rejection_messages": [
+        "2 validation errors for AgentAnswer\nassessments.0.supporting_evidence.2.field\n  Input should be 'title' or 'abstract' [type=literal_error, input_value='components', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/literal_error\nabstained\n  Field required [type=missing, input_value={'query': 'Use rank_candi...and not foundational.\"]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+        "missing abstract requires unknown category and abstention"
+      ],
+      "accepted_abstention": null,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": "invalid_or_ungrounded_answer"
+    },
+    {
+      "id": "A09",
+      "required_tool": "get_paper_details",
+      "tools_used": [
+        "get_paper_details"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": false,
+      "max_context_chars": 15416,
+      "prompt_eval_counts": [
+        2153,
+        2897,
+        2229
+      ],
+      "output_counts": [
+        43,
+        434,
+        302
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 1,
+      "rejection_messages": [
+        "2 validation errors for AgentAnswer\nquery\n  Field required [type=missing, input_value={'answer': \"The paper tit... or originality proof']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nabstained\n  Field required [type=missing, input_value={'answer': \"The paper tit... or originality proof']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+        "assessment ID not observed through tools"
+      ],
+      "accepted_abstention": null,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": "invalid_or_ungrounded_answer"
+    },
+    {
+      "id": "A10",
+      "required_tool": "get_paper_details",
+      "tools_used": [
+        "get_paper_details"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": false,
+      "max_context_chars": 14214,
+      "prompt_eval_counts": [
+        2137,
+        2213,
+        1494
+      ],
+      "output_counts": [
+        34,
+        453,
+        77
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 0,
+      "rejection_messages": [
+        "1 validation error for AgentAnswer\nabstained\n  Field required [type=missing, input_value={'query': 'Use get_paper_...paper is unavailable.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "accepted_abstention": true,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": null
+    },
+    {
+      "id": "A11",
+      "required_tool": "search_papers",
+      "tools_used": [
+        "search_papers"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": false,
+      "max_context_chars": 13879,
+      "prompt_eval_counts": [
+        2143,
+        2650,
+        1933
+      ],
+      "output_counts": [
+        35,
+        350,
+        84
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 0,
+      "rejection_messages": [
+        "1 validation error for AgentAnswer\nabstained\n  Field required [type=missing, input_value={'query': 'zxyqnevermatch...ugh to yield results.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "accepted_abstention": true,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": null
+    },
+    {
+      "id": "A12",
+      "required_tool": "get_paper_details",
+      "tools_used": [
+        "get_paper_details"
+      ],
+      "required_tool_missing": false,
+      "details_missing_for_requested_analysis": false,
+      "max_context_chars": 20399,
+      "prompt_eval_counts": [
+        2157,
+        3141,
+        2423
+      ],
+      "output_counts": [
+        43,
+        779,
+        628
+      ],
+      "context_truncation": "not established: tokenization/truncation before inference not recorded; no case reached 8192 prompt tokens",
+      "schema_rejections": 1,
+      "evidence_rejections": 1,
+      "rejection_messages": [
+        "1 validation error for AgentAnswer\nabstained\n  Field required [type=missing, input_value={'query': 'Use get_paper_...thodological novelty.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+        "assessment ID not observed through tools"
+      ],
+      "accepted_abstention": null,
+      "repair_instruction_answered": false,
+      "semantic_reasoning": "unreviewed; rejected/nonresponsive output is not evidence of valid reasoning",
+      "terminal_failure": "invalid_or_ungrounded_answer"
+    }
+  ],
+  "summary": {
+    "wrong_required_tool_selection_cases": 0,
+    "missing_details_in_semantic_tasks": 3,
+    "schema_rejections": 10,
+    "evidence_rejections": 10,
+    "accepted_abstentions": 4,
+    "repair_instruction_answered_cases": [
+      "A01"
+    ]
+  },
+  "interpretation": [
+    "All 12 first tools had valid argument schemas; valid selection does not imply completion.",
+    "The primary orchestration lets the model finish after ranking/search without enforcing a details read. The evidence validator rejects unsupported assessments.",
+    "Repair removed rejected candidate text but added another latest user instruction; accepted nonresponsive repair answers expose an orchestration/prompt interaction.",
+    "Large schema/tool/provenance context and verbose outputs increase cost/latency. Excessive context is a plausible burden, not a proved context-window overflow.",
+    "No evidence establishes actual context truncation; per-call prompt counts must not be confused with summed task input tokens.",
+    "Every accepted baseline output abstained. Semantic originality and unsupported free-text claims remain human-review work."
+  ]
+}

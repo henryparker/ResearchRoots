@@ -1,0 +1,137 @@
+{
+  "answer": null,
+  "metrics": {
+    "run_id": "70886e1c-5e32-4cb6-b250-a76376a40fc9",
+    "status": "degraded",
+    "failure": "invalid_or_ungrounded_answer",
+    "provider": "local-compact-pipeline",
+    "model": "qwen3:1.7b",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "valid_tool_calls": 2,
+    "tool_errors": 0,
+    "structured_output_valid": false,
+    "evidence_checks_pass": false,
+    "unsupported_factual_claims": null,
+    "semantic_review": "pending human review",
+    "terminal_output_attempts": 1,
+    "schema_invalid_outputs": 1,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 1.0020526670123218,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_per_call": [],
+    "provider_events": [],
+    "workflow": "deterministic MCP pipeline; tool validity is workflow validity, not LLM-selected tool capability",
+    "degraded_numerical_only": true,
+    "inference_settings": "compact mode 2048 context/512 output; deliberately different from baseline, not a controlled model-only comparison"
+  },
+  "degraded_result": {
+    "warning": "DEGRADED MODE: verified numerical candidates only. Semantic analysis unavailable; this is not a successful semantic task.",
+    "rankings": {
+      "items": [
+        {
+          "rank": 1,
+          "id": "https://openalex.org/W2805762288",
+          "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+          "score": 0.9285543474321298,
+          "components": {
+            "citations": 1.0,
+            "pagerank": 0.8401485395685421,
+            "annualized_impact": 0.9225117929157007
+          },
+          "raw_components": {
+            "citations": 1852.0,
+            "pagerank": 0.04240385864158695,
+            "annualized_impact": 231.5,
+            "recency": 0.0625,
+            "historical_growth": 0.016260162601626018
+          },
+          "effective_weights": {
+            "citations": 0.45,
+            "pagerank": 0.35,
+            "annualized_impact": 0.2
+          }
+        },
+        {
+          "rank": 2,
+          "id": "https://openalex.org/W2743381431",
+          "title": "Neural Network Dynamics for Model-Based Deep Reinforcement Learning with Model-Free Fine-Tuning",
+          "score": 0.8528090655088116,
+          "components": {
+            "citations": 0.954823668338219,
+            "pagerank": 0.7213823164519692,
+            "annualized_impact": 0.8532730199921191
+          },
+          "raw_components": {
+            "citations": 1318.0,
+            "pagerank": 0.0363021024385716,
+            "annualized_impact": 153.45855913292954,
+            "recency": 0.050966074204617434,
+            "historical_growth": -0.16666666666666666
+          },
+          "effective_weights": {
+            "citations": 0.45,
+            "pagerank": 0.35,
+            "annualized_impact": 0.2
+          }
+        },
+        {
+          "rank": 3,
+          "id": "https://openalex.org/W2130105540",
+          "title": "Autonomous helicopter control using reinforcement learning policy search methods",
+          "score": 0.7811710823432964,
+          "components": {
+            "citations": 0.7610872681295681,
+            "pagerank": 1.0,
+            "annualized_impact": 0.4434090584249538
+          },
+          "raw_components": {
+            "citations": 306.0,
+            "pagerank": 0.05067317587373808,
+            "annualized_impact": 12.722424587364825,
+            "recency": 0.00023977858199405043,
+            "historical_growth": -0.7857142857142857
+          },
+          "effective_weights": {
+            "citations": 0.45,
+            "pagerank": 0.35,
+            "annualized_impact": 0.2
+          }
+        }
+      ],
+      "total_available": 199,
+      "truncated": true,
+      "provenance": {
+        "source": "genuine frozen Stage 3 OpenAlex snapshot",
+        "as_of_utc": "2026-12-02",
+        "offline": true,
+        "network_requests": 0,
+        "paper_count": 200,
+        "snapshot_hashes": {
+          "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+          "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+          "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+        },
+        "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+      }
+    },
+    "provenance": {
+      "source": "genuine frozen Stage 3 OpenAlex snapshot",
+      "as_of_utc": "2026-12-02",
+      "offline": true,
+      "network_requests": 0,
+      "paper_count": 200,
+      "snapshot_hashes": {
+        "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+        "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+        "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+      },
+      "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+    }
+  }
+}

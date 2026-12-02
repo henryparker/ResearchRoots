@@ -1,0 +1,48 @@
+{
+  "answer": {
+    "query": "Use get_paper_details for W0. Do not invent unknown paper metadata; abstain.",
+    "answer": "Software fixture: evidence transport completed; semantic conclusions withheld.",
+    "assessments": [],
+    "relationships": [],
+    "limitations": [
+      "Mock provider output is software-test evidence only."
+    ],
+    "abstained": true
+  },
+  "metrics": {
+    "run_id": "ca1ab7d9-5951-4e7d-87a1-a659adbcff30",
+    "status": "ok",
+    "failure": null,
+    "provider": "mock",
+    "model": "deterministic-software-fixture-v1",
+    "providers_used": [
+      "mock"
+    ],
+    "mock_software_test": true,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "valid_tool_calls": 1,
+    "tool_errors": 1,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "human review required; automated quote checks do not verify novelty",
+    "terminal_output_attempts": 1,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 0.869737917004386,
+    "provider_latencies_s": [
+      null,
+      null
+    ],
+    "ttft_s": null,
+    "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_per_call": [
+      {},
+      {}
+    ],
+    "provider_events": []
+  }
+}

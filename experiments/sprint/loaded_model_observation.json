@@ -1,0 +1,27 @@
+{
+  "scope": "Current loaded allocation reported by Ollama after ZIP reproduction, not sampled peak memory.",
+  "response": {
+    "models": [
+      {
+        "name": "qwen3:1.7b",
+        "model": "qwen3:1.7b",
+        "size": 1469809949,
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "2.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-02T18:21:19.676369-05:00",
+        "size_vram": 1469809949,
+        "context_length": 2048,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}

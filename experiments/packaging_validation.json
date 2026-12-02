@@ -1,0 +1,8 @@
+{
+  "archive_under_test": "ResearchRoots_Week12_Submission_20261201.zip",
+  "validation": "Extracted ZIP into an independent /tmp directory; ran sh deploy/start.sh using bundled app only; actual /ready returned status=ok, tools=6, engine_ready=true.",
+  "clean_machine_install": false,
+  "model_quality_probe_in_this_packaging_test": false,
+  "provided_grader_files_in_zip": false,
+  "note": "Final archive adds this evidence record and report clarifications; runtime source/image definitions unchanged by those documentation additions."
+}

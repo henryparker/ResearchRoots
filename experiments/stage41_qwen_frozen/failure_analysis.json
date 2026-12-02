@@ -1,0 +1,164 @@
+[
+  {
+    "case": "A01",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "requested paper assessment missing",
+      "all analyses abstained; requested analysis not performed"
+    ],
+    "validator_rejections": [
+      "assessment ID not observed through tools; citation was not delivered by tools, or direction is wrong"
+    ],
+    "tool_errors": 0,
+    "status": "ok",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A02",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "agent failed: invalid_or_ungrounded_answer"
+    ],
+    "validator_rejections": [
+      "assessment ID not observed through tools; citation was not delivered by tools, or direction is wrong",
+      "assessment ID not observed through tools"
+    ],
+    "tool_errors": 0,
+    "status": "failed",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A03",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "requested paper assessment missing",
+      "all analyses abstained; requested analysis not performed"
+    ],
+    "validator_rejections": [
+      "2 validation errors for AgentAnswer\nquery\n  Field required [type=missing, input_value={'answer': \"The paper tit...ey are not available.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nabstained\n  Field required [type=missing, input_value={'answer': \"The paper tit...ey are not available.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+    ],
+    "tool_errors": 0,
+    "status": "ok",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A04",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "agent failed: invalid_or_ungrounded_answer"
+    ],
+    "validator_rejections": [
+      "2 validation errors for AgentAnswer\nquery\n  Field required [type=missing, input_value={'answer': 'The paper htt...ments_unverified': True}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\njudgments_unverified\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+      "assessment ID not observed through tools"
+    ],
+    "tool_errors": 0,
+    "status": "failed",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A05",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "agent failed: invalid_or_ungrounded_answer"
+    ],
+    "validator_rejections": [
+      "1 validation error for AgentAnswer\n  Invalid JSON: EOF while parsing an object at line 134 column 112 [type=json_invalid, input_value='{\\n  \"answer\": \"The pape...bal academic coverage.\"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid",
+      "assessment ID not observed through tools"
+    ],
+    "tool_errors": 0,
+    "status": "failed",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A06",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "agent failed: invalid_or_ungrounded_answer"
+    ],
+    "validator_rejections": [
+      "2 validation errors for AgentAnswer\nquery\n  Field required [type=missing, input_value={'answer': 'The annual ci...lative citations/age.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nabstained\n  Field required [type=missing, input_value={'answer': 'The annual ci...lative citations/age.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+      "assessment ID not observed through tools"
+    ],
+    "tool_errors": 0,
+    "status": "failed",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A07",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "agent failed: invalid_or_ungrounded_answer"
+    ],
+    "validator_rejections": [
+      "1 validation error for AgentAnswer\nabstained\n  Field required [type=missing, input_value={'query': 'Use rank_candi...l academic landscape.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+      "assessment ID not observed through tools"
+    ],
+    "tool_errors": 0,
+    "status": "failed",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A08",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "agent failed: invalid_or_ungrounded_answer"
+    ],
+    "validator_rejections": [
+      "2 validation errors for AgentAnswer\nassessments.0.supporting_evidence.2.field\n  Input should be 'title' or 'abstract' [type=literal_error, input_value='components', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/literal_error\nabstained\n  Field required [type=missing, input_value={'query': 'Use rank_candi...and not foundational.\"]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+      "missing abstract requires unknown category and abstention"
+    ],
+    "tool_errors": 0,
+    "status": "failed",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A09",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "agent failed: invalid_or_ungrounded_answer"
+    ],
+    "validator_rejections": [
+      "2 validation errors for AgentAnswer\nquery\n  Field required [type=missing, input_value={'answer': \"The paper tit... or originality proof']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nabstained\n  Field required [type=missing, input_value={'answer': \"The paper tit... or originality proof']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+      "assessment ID not observed through tools"
+    ],
+    "tool_errors": 0,
+    "status": "failed",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A10",
+    "task_passed": true,
+    "frozen_task_failures": [],
+    "validator_rejections": [
+      "1 validation error for AgentAnswer\nabstained\n  Field required [type=missing, input_value={'query': 'Use get_paper_...paper is unavailable.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+    ],
+    "tool_errors": 1,
+    "status": "ok",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A11",
+    "task_passed": true,
+    "frozen_task_failures": [],
+    "validator_rejections": [
+      "1 validation error for AgentAnswer\nabstained\n  Field required [type=missing, input_value={'query': 'zxyqnevermatch...ugh to yield results.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+    ],
+    "tool_errors": 0,
+    "status": "ok",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  },
+  {
+    "case": "A12",
+    "task_passed": false,
+    "frozen_task_failures": [
+      "agent failed: invalid_or_ungrounded_answer"
+    ],
+    "validator_rejections": [
+      "1 validation error for AgentAnswer\nabstained\n  Field required [type=missing, input_value={'query': 'Use get_paper_...thodological novelty.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+      "assessment ID not observed through tools"
+    ],
+    "tool_errors": 0,
+    "status": "failed",
+    "review_scope": "Mechanical failure extraction by coding assistant; no human semantic review completed."
+  }
+]

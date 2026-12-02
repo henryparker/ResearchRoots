@@ -1,0 +1,60 @@
+{
+  "time_utc": "2026-12-02T04:02:19.878247+00:00",
+  "experiment": "Simulated unavailable cloud-agent URL; actual local container endpoint. No cloud was deployed.",
+  "primary_probe": {
+    "status": null,
+    "error_type": "URLError",
+    "seconds": 0.0007960420043673366
+  },
+  "local_ready": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "tools": 6,
+      "engine_ready": true,
+      "model_ready": "separate inference probe required",
+      "transport": "streamable HTTP"
+    },
+    "seconds": 0.31339262500114273
+  },
+  "infrastructure_switch_s": 0.3150383329921169,
+  "same_api_task": {
+    "status": 503,
+    "body": {
+      "run_id": "cb110290-2d3f-41f8-b7f7-ca043bbb69ec",
+      "answer": null,
+      "metrics": {
+        "run_id": "1fb51d07-a8e3-4fea-9011-912fcd8d4d1c",
+        "status": "failed",
+        "failure": "credentials",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "providers_used": [],
+        "mock_software_test": false,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "valid_tool_calls": 0,
+        "tool_errors": 0,
+        "structured_output_valid": false,
+        "evidence_checks_pass": false,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 0,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 0.12622012900010304,
+        "provider_latencies_s": [],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_per_call": [],
+        "provider_events": []
+      }
+    },
+    "seconds": 0.14572791699902155
+  },
+  "complete_recovery_s": 0.4611933330015745,
+  "recovery_success": false,
+  "blocker": "Gemini credentials and free-quota evidence unavailable; infrastructure switch is not complete task recovery."
+}

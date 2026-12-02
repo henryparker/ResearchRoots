@@ -1,0 +1,164 @@
+{
+  "broad": {
+    "status": "ok",
+    "error": null,
+    "data_kind": "OpenAlex API records (not synthetic)",
+    "software_version": "0.1.0",
+    "python_version": "3.14.6",
+    "networkx_version": "3.6.1",
+    "topic": "model-based reinforcement learning",
+    "sampling": "mixed",
+    "requested_max_papers": 200,
+    "retrieved_unique_papers": 200,
+    "raw_records_consumed": 200,
+    "duplicates_collapsed": 0,
+    "rejected_records": [],
+    "offline": false,
+    "network_requests": 3,
+    "cache_hits": 0,
+    "as_of": "2026-12-02",
+    "snapshot_latest_date": "2026-12-02",
+    "config": {
+      "established_weights": {
+        "citations": 0.45,
+        "pagerank": 0.35,
+        "annualized_impact": 0.2
+      },
+      "emerging_weights": {
+        "recency": 0.35,
+        "annualized_impact": 0.5,
+        "historical_growth": 0.15
+      },
+      "emerging_max_age_years": 5.0,
+      "emerging_min_citations": 3,
+      "age_floor_years": 1.0,
+      "recency_half_life_years": 2.0,
+      "pagerank_alpha": 0.85
+    },
+    "provenance": [
+      {
+        "url": "https://api.openalex.org/works?page=1&per_page=100&search=model-based+reinforcement+learning&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_date%2Ccited_by_count%2Cabstract_inverted_index%2Creferenced_works%2Ccounts_by_year%2Cupdated_date",
+        "fetched_at": "2026-12-02T02:31:56.519391+00:00",
+        "response_sha256": "d6b1bf56b35890cfc81cb261ce0a6b028f201ae8e1603409e999e325d3e912ff",
+        "cache_hit": false,
+        "cache_file": "e9a66072cebb4f93b2544969396637c3eb88e40f0cd200d65e3c8bb30bba2174.json"
+      },
+      {
+        "url": "https://api.openalex.org/works?page=1&per_page=100&search=model-based+reinforcement+learning&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_date%2Ccited_by_count%2Cabstract_inverted_index%2Creferenced_works%2Ccounts_by_year%2Cupdated_date&sort=cited_by_count%3Adesc",
+        "fetched_at": "2026-12-02T02:31:58.554440+00:00",
+        "response_sha256": "e2943d86e10c1a276085dc1d4c3e4e9421c7e32ad4395487865a63de8f6bd6b0",
+        "cache_hit": false,
+        "cache_file": "fa3c9ca44ef242e65bb2cfb8721fc8c7d56093b2b2eeeb21b8e23edc92af6722.json"
+      },
+      {
+        "url": "https://api.openalex.org/works?page=1&per_page=100&search=model-based+reinforcement+learning&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_date%2Ccited_by_count%2Cabstract_inverted_index%2Creferenced_works%2Ccounts_by_year%2Cupdated_date&sort=publication_date%3Adesc",
+        "fetched_at": "2026-12-02T02:32:00.184551+00:00",
+        "response_sha256": "e770ab64dc2387c02346f7bfdb8c2652515a0cf87a4db00466881b242fce70c1",
+        "cache_hit": false,
+        "cache_file": "1ae138a8c147d99b5c1e333406e47384f95e91d419ac9f250cd2a893c676256a.json"
+      }
+    ],
+    "wall_seconds": 6.400239,
+    "metadata_sha256": "988e00316e1ed0cdd2b1943210b30e524e79c6748af24514d87b8552677c372c",
+    "ranked_established": 134,
+    "ranked_emerging": 26,
+    "missing_abstracts": 29,
+    "missing_dates": 0,
+    "missing_citation_counts": 0,
+    "growth_available_emerging": 25,
+    "warnings": [
+      "Heuristic candidate rankings, not proof of originality or future influence.",
+      "Retrieved sample is topic-search-dependent, not a complete field census.",
+      "Mixed sampling round-robins relevance/citation/date streams and may favor reviews or off-topic terms.",
+      "PageRank covers retrieved internal citations only; external reference metadata is unknown.",
+      "Missing components have zero effective weight; remaining weights renormalize per paper.",
+      "Historical annual counts are retrospective source data, not archived contemporaneous snapshots.",
+      "Anonymous live retrieval is limited to first pages; verified free key required for cursor continuation."
+    ]
+  },
+  "scoped": {
+    "status": "ok",
+    "error": null,
+    "data_kind": "OpenAlex API records (not synthetic)",
+    "software_version": "0.1.0",
+    "python_version": "3.14.6",
+    "networkx_version": "3.6.1",
+    "topic": "model-based reinforcement learning",
+    "sampling": "mixed",
+    "search_scope": "title_abstract",
+    "match": "phrase",
+    "requested_max_papers": 200,
+    "retrieved_unique_papers": 200,
+    "raw_records_consumed": 230,
+    "duplicates_collapsed": 30,
+    "rejected_records": [],
+    "offline": false,
+    "network_requests": 3,
+    "cache_hits": 0,
+    "as_of": "2026-12-02",
+    "snapshot_latest_date": "2026-12-02",
+    "config": {
+      "established_weights": {
+        "citations": 0.45,
+        "pagerank": 0.35,
+        "annualized_impact": 0.2
+      },
+      "emerging_weights": {
+        "recency": 0.35,
+        "annualized_impact": 0.5,
+        "historical_growth": 0.15
+      },
+      "emerging_max_age_years": 5.0,
+      "emerging_min_citations": 3,
+      "age_floor_years": 1.0,
+      "recency_half_life_years": 2.0,
+      "pagerank_alpha": 0.85
+    },
+    "provenance": [
+      {
+        "url": "https://api.openalex.org/works?page=1&per_page=100&search.title_and_abstract=%22model-based+reinforcement+learning%22&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_date%2Ccited_by_count%2Cabstract_inverted_index%2Creferenced_works%2Ccounts_by_year%2Cupdated_date",
+        "fetched_at": "2026-12-02T02:35:06.766529+00:00",
+        "cursor_access": false,
+        "source_timed_out": false,
+        "response_sha256": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+        "cache_hit": false,
+        "cache_file": "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json"
+      },
+      {
+        "url": "https://api.openalex.org/works?page=1&per_page=100&search.title_and_abstract=%22model-based+reinforcement+learning%22&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_date%2Ccited_by_count%2Cabstract_inverted_index%2Creferenced_works%2Ccounts_by_year%2Cupdated_date&sort=cited_by_count%3Adesc",
+        "fetched_at": "2026-12-02T02:35:08.298255+00:00",
+        "cursor_access": false,
+        "source_timed_out": false,
+        "response_sha256": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+        "cache_hit": false,
+        "cache_file": "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json"
+      },
+      {
+        "url": "https://api.openalex.org/works?page=1&per_page=100&search.title_and_abstract=%22model-based+reinforcement+learning%22&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_date%2Ccited_by_count%2Cabstract_inverted_index%2Creferenced_works%2Ccounts_by_year%2Cupdated_date&sort=publication_date%3Adesc",
+        "fetched_at": "2026-12-02T02:35:09.825883+00:00",
+        "cursor_access": false,
+        "source_timed_out": false,
+        "response_sha256": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36",
+        "cache_hit": false,
+        "cache_file": "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json"
+      }
+    ],
+    "wall_seconds": 5.485673,
+    "metadata_sha256": "14158b9aca63096534770ea25e4c9938976e16079a61f5ee17abc557e079c1e6",
+    "ranked_established": 199,
+    "ranked_emerging": 36,
+    "missing_abstracts": 31,
+    "missing_dates": 0,
+    "missing_citation_counts": 0,
+    "growth_available_emerging": 23,
+    "warnings": [
+      "Heuristic candidate rankings, not proof of originality or future influence.",
+      "Retrieved sample is topic-search-dependent, not a complete field census.",
+      "Mixed sampling round-robins relevance/citation/date streams and may favor reviews or off-topic terms.",
+      "PageRank covers retrieved internal citations only; external reference metadata is unknown.",
+      "Missing components have zero effective weight; remaining weights renormalize per paper.",
+      "Historical annual counts are retrospective source data, not archived contemporaneous snapshots.",
+      "Anonymous live retrieval is limited to first pages; verified free key required for cursor continuation."
+    ]
+  }
+}

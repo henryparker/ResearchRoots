@@ -1,0 +1,18 @@
+{
+  "started_at_utc": "2026-12-02T04:01:32.789069+00:00",
+  "command": "sh scripts/compose.sh up -d --no-build",
+  "conditions": "Both application services stopped, model unloaded; VM and prebuilt images retained. Not clean-machine installation.",
+  "healthy_seconds": 7.4173846669873456,
+  "returncode": 0,
+  "probe": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "tools": 6,
+      "engine_ready": true,
+      "model_ready": "separate inference probe required",
+      "transport": "streamable HTTP"
+    },
+    "seconds": 0.47805666699423455
+  }
+}

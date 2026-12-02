@@ -1,0 +1,113 @@
+# Local Python environments, build products and developer caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+build/
+dist/
+.DS_Store
+*.tmp
+*.swp
+*.bak
+*.log
+
+# Model runtimes/weights and downloaded binary artifacts
+.ollama/
+.cache/
+models/
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.bin
+*.zip
+*.tar
+*.tar.gz
+# Required immutable original baseline archive (audited before upload)
+!/checkpoints/stage3.tar.gz
+
+# Live collection cache and persistent runtime state
+/data/cache/*
+!/data/cache/.gitkeep
+/state/
+
+# Duplicate exploratory graphs/cache copies remain local.
+# Keep the canonical genuine snapshots under data/snapshots/.
+/experiments/*/
+!/experiments/stage41_qwen_frozen/
+!/experiments/stage41_qwen_frozen/**
+!/experiments/stage41_local_smoke_original/
+!/experiments/stage41_local_smoke_original/**
+!/experiments/stage41_local_smoke_repair/
+!/experiments/stage41_local_smoke_repair/**
+!/experiments/stage41_local_smoke_regenerate/
+!/experiments/stage41_local_smoke_regenerate/**
+!/experiments/stage4_verified_20261201_221144_874878/
+!/experiments/stage4_verified_20261201_221144_874878/**
+!/experiments/http_protocol/
+!/experiments/http_protocol/**
+!/experiments/container_cold/
+!/experiments/container_cold/**
+!/experiments/recovery/
+!/experiments/recovery/**
+!/experiments/sprint/
+!/experiments/sprint/**
+!/experiments/sprint_compact_frozen/
+!/experiments/sprint_compact_frozen/**
+!/experiments/sprint_compact_frozen_v2/
+!/experiments/sprint_compact_frozen_v2/**
+!/experiments/sprint_compact_smoke/
+!/experiments/sprint_compact_smoke/**
+!/experiments/sprint_compact_smoke_v2/
+!/experiments/sprint_compact_smoke_v2/**
+!/experiments/sprint_compact_smoke_v3/
+!/experiments/sprint_compact_smoke_v3/**
+!/experiments/sprint_real_unavailable_model/
+!/experiments/sprint_real_unavailable_model/**
+
+# Original instructor handouts stay local; project-authored reports are tracked.
+/Week12_Deployment_Checkpoint_Assignment_Spec.docx
+/Week12_Free_Stack_Guide.docx
+
+# Never upload the adjacent course submission, even if copied here.
+Week12_Student_Package/
+
+# Secret exclusions come LAST so experiment allowlists cannot re-include them.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.kdbx
+*.token
+id_rsa*
+id_ed25519*
+.aws/
+.ssh/
+secrets/
+credentials.json
+credentials-*.json
+*service-account*.json
+/config/gemini_quota.json
+
+# Other common credential stores/configuration copied into a workspace
+.netrc
+.pypirc
+.npmrc
+.config/gh/
+.credentials
+secrets.*
+credentials.*
+service_account*.json
+auth.json
+token.json

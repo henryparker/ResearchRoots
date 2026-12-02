@@ -1,0 +1,9 @@
+{
+  "evaluation/cases.json": "5a68087c0589559326d41952b806552f55d1e820e1ccba05d3e3ba5fb4192f35",
+  "evaluation/mcp_tool_schemas.json": "a11604026e3c55f16c0e2ba6cb1911218b59822d7da4f96dd31ee35a4107c1e4",
+  "evaluation/agent_answer_schema.json": "63edd85ceb456bf3ea1443c8da2e71250797f863f4c819c25e7b2bd959278cbc",
+  "src/researchroots/providers.py": "c8b8d0adf8ea76756f38bc8a33b0f72f95dcf70380484197b2f1b986a804148b",
+  "src/researchroots/agent.py": "d440afdc0fe398f38d9345dcc9df0fcfd2084bf41e92fa90cf77eec95441307e",
+  "src/researchroots/assessments.py": "93fd367e4d80f278fc7cc7b19c00dca508120017cebc508063a739a900a9d37d",
+  "src/researchroots/evaluation.py": "a0bbe471fc4793d01c97504eddae4012442f391519b22fdaa784d1900fc07629"
+}

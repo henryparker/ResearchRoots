@@ -1,0 +1,218 @@
+"""Provider-neutral native tool calling. No inference SDK or paid fallback."""
+import asyncio
+from dataclasses import dataclass,field
+import json
+import os
+import re
+import time
+from datetime import datetime,timezone
+from email.utils import parsedate_to_datetime
+from typing import Protocol
+from urllib.parse import urlparse
+import httpx
+
+
+class ProviderError(RuntimeError):
+    def __init__(self,kind,message):
+        super().__init__(message);self.kind=kind
+
+
+@dataclass
+class Reply:
+    text:str=""
+    calls:list=field(default_factory=list)
+    usage:dict=field(default_factory=dict)
+    native:dict|None=None
+    latency_s:float|None=None
+    ttft_s:float|None=None  # Nonstreaming adapters cannot honestly measure TTFT.
+    provider:str=""
+
+
+class Provider(Protocol):
+    name:str
+    model:str
+    async def generate(self,messages,tools)->Reply:...
+
+
+class HTTPProvider:
+    def __init__(self,timeout=30,retries=1):
+        self.timeout,self.retries=timeout,retries
+        self.events=[]
+
+    async def request(self,url,body,headers=None,method="POST"):
+        for attempt in range(self.retries+1):
+            hook=getattr(self,"before_request",None)
+            if hook:await hook(body)
+            start=time.monotonic()
+            try:
+                async with httpx.AsyncClient(timeout=self.timeout) as client:
+                    request=client.get(url,headers=headers) if method=="GET" else client.post(url,json=body,headers=headers)
+                    response=await asyncio.wait_for(request,self.timeout)
+                if response.status_code in (429,500,502,503,504) and attempt<self.retries:
+                    retry_after=response.headers.get("Retry-After")
+                    try:delay=float(retry_after) if retry_after else 2**attempt
+                    except ValueError:
+                        try:delay=max(0,(parsedate_to_datetime(retry_after)-datetime.now(timezone.utc)).total_seconds())
+                        except (ValueError,TypeError):delay=2**attempt
+                    if not 0<=delay<=10:
+                        raise ProviderError("rate_limit","retry wait exceeds local 10-second budget; resume later")
+                    self.events.append({"event":"retry","http_status":response.status_code,"attempt":attempt+1,"delay_s":delay})
+                    await asyncio.sleep(delay);continue
+                if response.status_code>=400:
+                    kind="rate_limit" if response.status_code==429 else "authentication" if response.status_code in (401,403) else "http_error"
+                    raise ProviderError(kind,f"provider HTTP {response.status_code}; response body and credentials omitted")
+                return response.json(),time.monotonic()-start
+            except (asyncio.TimeoutError,httpx.TimeoutException):
+                self.events.append({"event":"timeout","attempt":attempt+1})
+                if attempt==self.retries:raise ProviderError("timeout","provider deadline exceeded") from None
+            except httpx.RequestError:
+                self.events.append({"event":"network_error","attempt":attempt+1})
+                if attempt==self.retries:raise ProviderError("network","provider unreachable") from None
+            except ValueError:
+                raise ProviderError("invalid_response","provider returned invalid JSON") from None
+        raise ProviderError("unavailable","provider unavailable")
+
+
+class GeminiProvider(HTTPProvider):
+    name="gemini"
+    def __init__(self,model="gemini-3.5-flash-lite",free_tier_confirmed=False,**kwargs):
+        super().__init__(**kwargs);self.model=model
+        self.key=os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+        self.confirmed=free_tier_confirmed
+        if not re.fullmatch(r"[a-zA-Z0-9._-]+",model):raise ValueError("invalid model identifier")
+
+    async def before_request(self,body):
+        from .quota import GeminiQuota,QuotaBlocked
+        try:await GeminiQuota(self.model).reserve(body)
+        except QuotaBlocked as exc:raise ProviderError("quota_unverified",str(exc)) from None
+
+    async def generate(self,messages,tools):
+        if not self.key:raise ProviderError("credentials","GEMINI_API_KEY missing; no request made")
+        if not self.confirmed:raise ProviderError("free_tier_unconfirmed","confirm eligible free-only project before API calls; no request made")
+        contents=[];systems=[]
+        for m in messages:
+            if m["role"]=="system":systems.append(m["content"]);continue
+            if m["role"]=="tool":
+                part={"functionResponse":{"name":m["name"],"response":{"result":json.loads(m["content"])}}}
+                if m.get("call_id"):part["functionResponse"]["id"]=m["call_id"]
+                contents.append({"role":"user","parts":[part]})
+            elif m["role"]=="assistant":
+                if m.get("native_provider")==self.name and m.get("native"):
+                    contents.append(m["native"])  # preserve native thought signatures
+                else:
+                    parts=([{"text":m["content"]}] if m["content"] else [])
+                    parts += [{"functionCall":{"name":c["name"],"args":c["arguments"]}} for c in m.get("calls",[])]
+                    contents.append({"role":"model","parts":parts or [{"text":"Continue."}]})
+            else:contents.append({"role":"user","parts":[{"text":m["content"]}]})
+        body={"contents":contents,"systemInstruction":{"parts":[{"text":"\n".join(systems)}]},
+              "generationConfig":{"temperature":0,"maxOutputTokens":2048}}
+        if tools:
+            # Gemini supports a subset of JSON Schema. Remove SDK-only labels,
+            # leaving the primitive types, enums and properties of our six tools.
+            def clean(x):
+                if isinstance(x,dict):return {k:clean(v) for k,v in x.items() if k not in ("title","additionalProperties","$schema")}
+                return [clean(y) for y in x] if isinstance(x,list) else x
+            body["tools"]=[{"functionDeclarations":[{"name":t["name"],"description":t["description"],"parameters":clean(t["inputSchema"])} for t in tools]}]
+        payload,elapsed=await self.request(f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",body,{"x-goog-api-key":self.key})
+        candidate=(payload.get("candidates") or [{}])[0].get("content",{})
+        parts=candidate.get("parts",[])
+        calls=[{"id":p["functionCall"].get("id",""),"name":p["functionCall"]["name"],"arguments":p["functionCall"].get("args",{})} for i,p in enumerate(parts) if "functionCall" in p]
+        text="".join(p.get("text","") for p in parts if not p.get("thought"))
+        usage=payload.get("usageMetadata",{})
+        return Reply(text,calls,{"input_tokens":usage.get("promptTokenCount"),"output_tokens":usage.get("candidatesTokenCount"),"thinking_tokens":usage.get("thoughtsTokenCount"),"total_tokens":usage.get("totalTokenCount"),"raw":usage,"model_version":payload.get("modelVersion"),"settings":body["generationConfig"]},candidate,elapsed,None,self.name)
+
+
+class OllamaProvider(HTTPProvider):
+    name="local"
+    def __init__(self,model="qwen3:1.7b",base_url="http://127.0.0.1:11434",**kwargs):
+        super().__init__(**kwargs);self.model=model;self.base_url=base_url.rstrip("/")
+        self.artifact=None
+        if urlparse(self.base_url).hostname not in ("127.0.0.1","localhost","::1","host.docker.internal","host.lima.internal"):
+            raise ValueError("local provider restricted to loopback; no paid remote backend")
+
+    async def generate(self,messages,tools):
+        if self.artifact is None:
+            shown,_=await self.request(self.base_url+"/api/show",{"model":self.model})
+            tags,_=await self.request(self.base_url+"/api/tags",None,method="GET")
+            artifact=next((m for m in tags.get("models",[]) if m.get("name")==self.model or m.get("model")==self.model),{})
+            self.artifact={"tag":self.model,"digest":artifact.get("digest"),"details":shown.get("details",{}),"model_info":shown.get("model_info",{})}
+        repairing=bool(messages and messages[-1]["role"]=="user" and messages[-1]["content"].startswith("Repair once."))
+        native=[]
+        for index,m in enumerate(messages):
+            # A rejected final candidate is not evidence. Preserve tool observations,
+            # but remove its text on the single allowed regeneration to avoid anchoring.
+            if repairing and index==len(messages)-2 and m["role"]=="assistant" and not m.get("calls"):
+                continue
+            entry={"role":m["role"],"content":m["content"]}
+            if m.get("calls"):entry["tool_calls"]=[{"function":{"name":c["name"],"arguments":c["arguments"]}} for c in m["calls"]]
+            if m["role"]=="tool":entry["tool_name"]=m["name"]
+            native.append(entry)
+        body={"model":self.model,"messages":native,"stream":False,"think":False,
+              "options":{"temperature":0,"seed":7,"num_ctx":8192,"num_predict":2048}}
+        repairing=bool(messages and messages[-1]["role"]=="user" and messages[-1]["content"].startswith("Repair once."))
+        if repairing:
+            native[-1]["content"] += " Regenerate from delivered tool data. Use full https://openalex.org/W... IDs exactly as delivered. Quote only an exact span of the named field. Leave relationships empty unless a requested edge was actually delivered. Include all required top-level fields. Keep the answer concise and cautious; scientific novelty is unverified."
+            from .assessments import AgentAnswer
+            body["format"]=AgentAnswer.model_json_schema()
+        elif tools:body["tools"]=[{"type":"function","function":{"name":t["name"],"description":t["description"],"parameters":t["inputSchema"]}} for t in tools]
+        payload,elapsed=await self.request(self.base_url+"/api/chat",body)
+        msg=payload.get("message",{})
+        calls=[{"id":str(i),"name":c["function"]["name"],"arguments":c["function"].get("arguments",{})} for i,c in enumerate(msg.get("tool_calls",[]))]
+        return Reply(msg.get("content",""),calls,{"input_tokens":payload.get("prompt_eval_count"),"output_tokens":payload.get("eval_count"),"runtime_duration_ns":payload.get("total_duration"),"load_duration_ns":payload.get("load_duration"),"reported_model":payload.get("model"),"artifact":self.artifact,"settings":body["options"]|{"think":False,"stream":False}},msg,elapsed,None,self.name)
+
+
+class MockProvider:
+    """Deterministic software fixture only. No scientific-quality interpretation."""
+    name="mock"
+    model="deterministic-software-fixture-v1"
+    events=[]
+
+    async def generate(self,messages,tools):
+        tool_messages=[m for m in messages if m["role"]=="tool"]
+        query=next(m["content"] for m in messages if m["role"]=="user")
+        if not tool_messages:
+            explicit=re.search(r"Use (search_papers|get_paper_details|get_references|get_citation_graph|rank_candidates|get_citation_history)\b",query)
+            name=explicit[1] if explicit else "rank_candidates"
+            ids=re.findall(r"(?:https://openalex.org/)?W\d+",query)
+            if name=="search_papers":args={"query":query,"limit":3}
+            elif name=="rank_candidates":args={"mode":"emerging" if "emerging" in query.lower() else "established","limit":2}
+            else:args={"paper_id":ids[0] if ids else "W0"}
+            return Reply(calls=[{"id":"mock-call-0","name":name,"arguments":args}],provider=self.name)
+        last=json.loads(tool_messages[-1]["content"])
+        items=last.get("data",{}).get("items",[])
+        if tool_messages[-1]["name"] in ("rank_candidates","search_papers") and items and len(tool_messages)<2:
+            return Reply(calls=[{"id":"mock-call-1","name":"get_paper_details","arguments":{"paper_id":items[0]["id"]}}],provider=self.name)
+        assessments=[]
+        if tool_messages[-1]["name"]=="get_paper_details" and items:
+            p=items[0];text=p.get("abstract") or p.get("title","")
+            evidence=[{"paper_id":p["id"],"field":"abstract" if p.get("abstract") else "title","quote":text[:240]}] if len(text)>=8 else []
+            assessments=[{"paper_id":p["id"],"title":p["title"],"contribution_summary":"Software fixture abstains from semantic judgment.","contribution_category":"unknown",
+                          "methodological_novelty_assessment":"Not evaluated by a real model.","foundational_contribution_assessment":"Not evaluated by a real model.",
+                          "supporting_evidence":evidence,"evidence_limitations":["Mock software fixture; not scientific analysis."],"uncertainty":"high","abstained":True,"judgments_unverified":True}]
+        result={"query":query,"answer":"Software fixture: evidence transport completed; semantic conclusions withheld.","assessments":assessments,"relationships":[],
+                "limitations":["Mock provider output is software-test evidence only."],"abstained":True}
+        return Reply(text=json.dumps(result),provider=self.name)
+
+
+class FallbackProvider:
+    """Switch only when explicitly constructed; never substitute a mock model."""
+    def __init__(self,primary,fallback):
+        self.primary,self.fallback,self.active=primary,fallback,primary
+        self.name=primary.name+"->"+fallback.name
+        self.model=primary.model+"->"+fallback.model
+        self.events=[]
+
+    async def generate(self,messages,tools):
+        active=self.active;offset=len(getattr(active,"events",[]))
+        try:
+            reply=await active.generate(messages,tools)
+            self.events.extend(dict(e,component=active.name) for e in getattr(active,"events",[])[offset:])
+            return reply
+        except ProviderError as exc:
+            self.events.extend(dict(e,component=active.name) for e in getattr(active,"events",[])[offset:])
+            if self.active is self.fallback:raise
+            self.events.append({"event":"fallback_switch","from":self.primary.name,"to":self.fallback.name,"reason":exc.kind})
+            self.active=self.fallback
+            fallback_offset=len(getattr(self.fallback,"events",[]))
+            try:return await self.fallback.generate(messages,tools)
+            finally:self.events.extend(dict(e,component=self.fallback.name) for e in getattr(self.fallback,"events",[])[fallback_offset:])

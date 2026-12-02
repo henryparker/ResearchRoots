@@ -1,0 +1,5991 @@
+{
+  "sampling_interval_s": 2,
+  "scope": "Sum of Ollama server and runner process RSS. Not unique physical GPU memory; sampled maximum, not instantaneous peak.",
+  "samples": [
+    {
+      "time_utc": "2026-12-02T03:48:30.605736+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10512,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2113280,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2174763008
+    },
+    {
+      "time_utc": "2026-12-02T03:48:32.687206+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14096,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2350432,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2421276672
+    },
+    {
+      "time_utc": "2026-12-02T03:48:34.717162+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 19184,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2137280,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2208219136
+    },
+    {
+      "time_utc": "2026-12-02T03:48:36.738272+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 16304,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2123936,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2191605760
+    },
+    {
+      "time_utc": "2026-12-02T03:48:38.766264+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15888,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2124624,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2191884288
+    },
+    {
+      "time_utc": "2026-12-02T03:48:40.789059+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15920,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2125328,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2192637952
+    },
+    {
+      "time_utc": "2026-12-02T03:48:42.819991+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15984,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2125872,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2193260544
+    },
+    {
+      "time_utc": "2026-12-02T03:48:44.854808+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15936,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2125904,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2193244160
+    },
+    {
+      "time_utc": "2026-12-02T03:48:46.891382+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14800,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2119648,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2185674752
+    },
+    {
+      "time_utc": "2026-12-02T03:48:48.945145+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2118848,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2184740864
+    },
+    {
+      "time_utc": "2026-12-02T03:48:50.978956+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14720,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2119056,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2184986624
+    },
+    {
+      "time_utc": "2026-12-02T03:48:53.012559+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14720,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2119488,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2185428992
+    },
+    {
+      "time_utc": "2026-12-02T03:48:55.045638+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2117696,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2183577600
+    },
+    {
+      "time_utc": "2026-12-02T03:48:57.079388+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14112,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2117664,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2182938624
+    },
+    {
+      "time_utc": "2026-12-02T03:48:59.132410+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12512,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2099344,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162540544
+    },
+    {
+      "time_utc": "2026-12-02T03:49:01.206508+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12432,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097488,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160558080
+    },
+    {
+      "time_utc": "2026-12-02T03:49:03.241915+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12096,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2117888,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2181103616
+    },
+    {
+      "time_utc": "2026-12-02T03:49:05.263207+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 8704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095984,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2155200512
+    },
+    {
+      "time_utc": "2026-12-02T03:49:07.374825+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 8816,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096688,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2156036096
+    },
+    {
+      "time_utc": "2026-12-02T03:49:09.427200+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12064,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2123632,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2186952704
+    },
+    {
+      "time_utc": "2026-12-02T03:49:11.449387+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13456,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2526416,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2600828928
+    },
+    {
+      "time_utc": "2026-12-02T03:49:13.474771+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14960,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122368,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2188623872
+    },
+    {
+      "time_utc": "2026-12-02T03:49:15.497219+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12912,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122208,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2186362880
+    },
+    {
+      "time_utc": "2026-12-02T03:49:17.519797+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14096,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2125536,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2190983168
+    },
+    {
+      "time_utc": "2026-12-02T03:49:19.540433+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14160,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2126912,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2192457728
+    },
+    {
+      "time_utc": "2026-12-02T03:49:21.576012+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14512,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2127840,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2193768448
+    },
+    {
+      "time_utc": "2026-12-02T03:49:23.610655+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14576,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2128512,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2194522112
+    },
+    {
+      "time_utc": "2026-12-02T03:49:25.650617+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14624,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2129040,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2195111936
+    },
+    {
+      "time_utc": "2026-12-02T03:49:27.686131+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14672,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2129152,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2195275776
+    },
+    {
+      "time_utc": "2026-12-02T03:49:29.718164+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14816,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2129392,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2195668992
+    },
+    {
+      "time_utc": "2026-12-02T03:49:31.745041+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14848,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2129632,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2195947520
+    },
+    {
+      "time_utc": "2026-12-02T03:49:33.766721+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14880,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2129856,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2196209664
+    },
+    {
+      "time_utc": "2026-12-02T03:49:35.790519+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14912,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2124496,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2190753792
+    },
+    {
+      "time_utc": "2026-12-02T03:49:37.824083+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15168,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2124256,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2190770176
+    },
+    {
+      "time_utc": "2026-12-02T03:49:39.852344+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15312,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2123552,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2190196736
+    },
+    {
+      "time_utc": "2026-12-02T03:49:41.888690+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15056,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122240,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2188591104
+    },
+    {
+      "time_utc": "2026-12-02T03:49:43.932620+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11888,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097776,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160295936
+    },
+    {
+      "time_utc": "2026-12-02T03:49:45.987708+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5888,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094000,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150285312
+    },
+    {
+      "time_utc": "2026-12-02T03:49:48.030889+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12464,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2113616,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2177105920
+    },
+    {
+      "time_utc": "2026-12-02T03:49:50.061318+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12448,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122096,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2185773056
+    },
+    {
+      "time_utc": "2026-12-02T03:49:52.095073+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12656,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2117424,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2181201920
+    },
+    {
+      "time_utc": "2026-12-02T03:49:54.466974+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11392,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096400,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2158379008
+    },
+    {
+      "time_utc": "2026-12-02T03:49:56.500062+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12160,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097904,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160705536
+    },
+    {
+      "time_utc": "2026-12-02T03:49:58.624743+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094544,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2155773952
+    },
+    {
+      "time_utc": "2026-12-02T03:50:00.648819+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11376,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097136,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159116288
+    },
+    {
+      "time_utc": "2026-12-02T03:50:02.689052+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11392,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096048,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2158018560
+    },
+    {
+      "time_utc": "2026-12-02T03:50:04.732590+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11424,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096720,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2158739456
+    },
+    {
+      "time_utc": "2026-12-02T03:50:06.803365+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10992,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095744,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2157297664
+    },
+    {
+      "time_utc": "2026-12-02T03:50:08.855946+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 8032,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095648,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2154168320
+    },
+    {
+      "time_utc": "2026-12-02T03:50:10.891580+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 6576,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095536,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152562688
+    },
+    {
+      "time_utc": "2026-12-02T03:50:12.926535+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18000,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2291728,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2365161472
+    },
+    {
+      "time_utc": "2026-12-02T03:50:14.951362+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18624,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2131328,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2201550848
+    },
+    {
+      "time_utc": "2026-12-02T03:50:16.971808+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15504,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2120992,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2187771904
+    },
+    {
+      "time_utc": "2026-12-02T03:50:19.009166+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14592,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2121776,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2187640832
+    },
+    {
+      "time_utc": "2026-12-02T03:50:21.041369+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14624,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2120448,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2186313728
+    },
+    {
+      "time_utc": "2026-12-02T03:50:23.075045+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14960,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2120896,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2187116544
+    },
+    {
+      "time_utc": "2026-12-02T03:50:25.109753+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15024,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2121616,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2187919360
+    },
+    {
+      "time_utc": "2026-12-02T03:50:27.143883+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15040,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2121984,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2188312576
+    },
+    {
+      "time_utc": "2026-12-02T03:50:29.177222+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15072,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122192,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2188558336
+    },
+    {
+      "time_utc": "2026-12-02T03:50:31.211683+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15088,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122416,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2188804096
+    },
+    {
+      "time_utc": "2026-12-02T03:50:33.241816+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15152,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122832,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2189295616
+    },
+    {
+      "time_utc": "2026-12-02T03:50:35.272505+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15184,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122912,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2189410304
+    },
+    {
+      "time_utc": "2026-12-02T03:50:37.305486+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15280,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2123280,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2189885440
+    },
+    {
+      "time_utc": "2026-12-02T03:50:39.337118+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15280,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2123328,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2189934592
+    },
+    {
+      "time_utc": "2026-12-02T03:50:41.521870+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7712,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104992,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2163408896
+    },
+    {
+      "time_utc": "2026-12-02T03:50:43.555974+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4752,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2086416,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2141356032
+    },
+    {
+      "time_utc": "2026-12-02T03:50:45.593948+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 6480,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095648,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152579072
+    },
+    {
+      "time_utc": "2026-12-02T03:50:47.651371+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 6864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095472,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152792064
+    },
+    {
+      "time_utc": "2026-12-02T03:50:49.679816+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 16400,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2536208,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2613870592
+    },
+    {
+      "time_utc": "2026-12-02T03:50:51.704549+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18880,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2132688,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2203205632
+    },
+    {
+      "time_utc": "2026-12-02T03:50:53.728902+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18896,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2133168,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2203713536
+    },
+    {
+      "time_utc": "2026-12-02T03:50:55.759689+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 17376,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2127184,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2196029440
+    },
+    {
+      "time_utc": "2026-12-02T03:50:57.792214+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 16000,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122592,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2189918208
+    },
+    {
+      "time_utc": "2026-12-02T03:50:59.826685+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14368,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122384,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2188034048
+    },
+    {
+      "time_utc": "2026-12-02T03:51:01.860245+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12384,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2101024,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2164129792
+    },
+    {
+      "time_utc": "2026-12-02T03:51:03.900455+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12368,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2101056,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2164146176
+    },
+    {
+      "time_utc": "2026-12-02T03:51:05.933005+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12192,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2100480,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2163376128
+    },
+    {
+      "time_utc": "2026-12-02T03:51:07.960788+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12048,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2100320,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2163064832
+    },
+    {
+      "time_utc": "2026-12-02T03:51:10.000094+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10512,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095872,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2156937216
+    },
+    {
+      "time_utc": "2026-12-02T03:51:12.032972+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10544,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096240,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2157346816
+    },
+    {
+      "time_utc": "2026-12-02T03:51:14.068931+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10480,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096800,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2157854720
+    },
+    {
+      "time_utc": "2026-12-02T03:51:16.101450+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10544,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096688,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2157805568
+    },
+    {
+      "time_utc": "2026-12-02T03:51:18.129728+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10352,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096736,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2157658112
+    },
+    {
+      "time_utc": "2026-12-02T03:51:20.218510+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7232,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095200,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152890368
+    },
+    {
+      "time_utc": "2026-12-02T03:51:22.249017+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7040,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094768,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152251392
+    },
+    {
+      "time_utc": "2026-12-02T03:51:24.284290+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 6976,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094896,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152316928
+    },
+    {
+      "time_utc": "2026-12-02T03:51:26.315265+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7040,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095072,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152562688
+    },
+    {
+      "time_utc": "2026-12-02T03:51:28.341853+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7104,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096048,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153627648
+    },
+    {
+      "time_utc": "2026-12-02T03:51:30.361977+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7152,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096064,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153693184
+    },
+    {
+      "time_utc": "2026-12-02T03:51:32.397205+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7264,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096144,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153889792
+    },
+    {
+      "time_utc": "2026-12-02T03:51:34.434766+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7312,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096144,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153938944
+    },
+    {
+      "time_utc": "2026-12-02T03:51:36.470694+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7328,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095392,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153185280
+    },
+    {
+      "time_utc": "2026-12-02T03:51:38.506294+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7344,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096128,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153955328
+    },
+    {
+      "time_utc": "2026-12-02T03:51:40.528921+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7456,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096176,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2154119168
+    },
+    {
+      "time_utc": "2026-12-02T03:51:42.551258+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7440,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096208,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2154135552
+    },
+    {
+      "time_utc": "2026-12-02T03:51:44.584358+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7456,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096224,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2154168320
+    },
+    {
+      "time_utc": "2026-12-02T03:51:46.618923+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7632,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096368,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2154496000
+    },
+    {
+      "time_utc": "2026-12-02T03:51:48.652621+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7632,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096384,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2154512384
+    },
+    {
+      "time_utc": "2026-12-02T03:51:50.687198+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7616,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096352,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2154463232
+    },
+    {
+      "time_utc": "2026-12-02T03:51:52.741405+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5712,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096080,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152235008
+    },
+    {
+      "time_utc": "2026-12-02T03:51:54.783809+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5648,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095872,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151956480
+    },
+    {
+      "time_utc": "2026-12-02T03:51:56.818665+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5440,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095568,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151432192
+    },
+    {
+      "time_utc": "2026-12-02T03:51:58.854505+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5488,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095872,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151792640
+    },
+    {
+      "time_utc": "2026-12-02T03:52:00.952054+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5344,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095072,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150825984
+    },
+    {
+      "time_utc": "2026-12-02T03:52:02.992386+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5072,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094464,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149924864
+    },
+    {
+      "time_utc": "2026-12-02T03:52:05.033139+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4672,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093840,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148876288
+    },
+    {
+      "time_utc": "2026-12-02T03:52:07.069500+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4672,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093840,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148876288
+    },
+    {
+      "time_utc": "2026-12-02T03:52:09.106273+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4672,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094064,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149105664
+    },
+    {
+      "time_utc": "2026-12-02T03:52:11.717190+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15520,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2293776,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2364719104
+    },
+    {
+      "time_utc": "2026-12-02T03:52:13.753689+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 9968,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2099360,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159951872
+    },
+    {
+      "time_utc": "2026-12-02T03:52:15.778681+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 9984,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096384,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2156920832
+    },
+    {
+      "time_utc": "2026-12-02T03:52:17.805632+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10752,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2102752,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2164228096
+    },
+    {
+      "time_utc": "2026-12-02T03:52:19.852018+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10640,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2101104,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162425856
+    },
+    {
+      "time_utc": "2026-12-02T03:52:21.887115+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11616,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095648,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2157838336
+    },
+    {
+      "time_utc": "2026-12-02T03:52:23.926031+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4928,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095744,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151088128
+    },
+    {
+      "time_utc": "2026-12-02T03:52:25.960019+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4992,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095104,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150498304
+    },
+    {
+      "time_utc": "2026-12-02T03:52:27.996120+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5056,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094368,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149810176
+    },
+    {
+      "time_utc": "2026-12-02T03:52:30.207555+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7376,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093680,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151481344
+    },
+    {
+      "time_utc": "2026-12-02T03:52:32.263827+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7296,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093888,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151612416
+    },
+    {
+      "time_utc": "2026-12-02T03:52:34.374505+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 7456,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2119952,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2178465792
+    },
+    {
+      "time_utc": "2026-12-02T03:52:36.440350+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 6688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2107024,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2164441088
+    },
+    {
+      "time_utc": "2026-12-02T03:52:38.479716+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4256,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104704,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159575040
+    },
+    {
+      "time_utc": "2026-12-02T03:52:40.508740+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 9040,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2108256,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2168111104
+    },
+    {
+      "time_utc": "2026-12-02T03:52:42.544146+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15712,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2118752,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2185691136
+    },
+    {
+      "time_utc": "2026-12-02T03:52:44.565994+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2133552,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2203893760
+    },
+    {
+      "time_utc": "2026-12-02T03:52:46.600493+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2133824,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2204172288
+    },
+    {
+      "time_utc": "2026-12-02T03:52:48.634113+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2134064,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2204418048
+    },
+    {
+      "time_utc": "2026-12-02T03:52:50.667720+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2134176,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2204532736
+    },
+    {
+      "time_utc": "2026-12-02T03:52:52.696995+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2134240,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2204614656
+    },
+    {
+      "time_utc": "2026-12-02T03:52:54.732302+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2134368,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2204745728
+    },
+    {
+      "time_utc": "2026-12-02T03:52:56.767130+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2134656,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2205040640
+    },
+    {
+      "time_utc": "2026-12-02T03:52:58.806086+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 17440,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2130880,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2199879680
+    },
+    {
+      "time_utc": "2026-12-02T03:53:00.839119+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 17440,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2131104,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2200109056
+    },
+    {
+      "time_utc": "2026-12-02T03:53:02.864806+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 17424,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2131264,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2200256512
+    },
+    {
+      "time_utc": "2026-12-02T03:53:04.884395+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 17424,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2131312,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2200305664
+    },
+    {
+      "time_utc": "2026-12-02T03:53:06.917940+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15616,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2121984,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2188902400
+    },
+    {
+      "time_utc": "2026-12-02T03:53:08.951023+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15648,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2122160,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2189115392
+    },
+    {
+      "time_utc": "2026-12-02T03:53:10.985202+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14624,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104048,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2169520128
+    },
+    {
+      "time_utc": "2026-12-02T03:53:13.019043+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13328,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2101600,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2165686272
+    },
+    {
+      "time_utc": "2026-12-02T03:53:15.057071+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12976,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2100720,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2164424704
+    },
+    {
+      "time_utc": "2026-12-02T03:53:17.089464+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11616,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096928,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159149056
+    },
+    {
+      "time_utc": "2026-12-02T03:53:19.114508+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11744,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096736,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159083520
+    },
+    {
+      "time_utc": "2026-12-02T03:53:21.146728+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11888,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096992,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159493120
+    },
+    {
+      "time_utc": "2026-12-02T03:53:23.183238+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11952,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097440,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160017408
+    },
+    {
+      "time_utc": "2026-12-02T03:53:25.205076+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11968,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098144,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160754688
+    },
+    {
+      "time_utc": "2026-12-02T03:53:27.238203+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11760,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097744,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160132096
+    },
+    {
+      "time_utc": "2026-12-02T03:53:29.271840+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11856,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097232,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159706112
+    },
+    {
+      "time_utc": "2026-12-02T03:53:31.309553+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11312,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094928,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2156789760
+    },
+    {
+      "time_utc": "2026-12-02T03:53:33.381190+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11280,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094960,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2156789760
+    },
+    {
+      "time_utc": "2026-12-02T03:53:35.418308+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4656,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095360,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150416384
+    },
+    {
+      "time_utc": "2026-12-02T03:53:37.820681+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3936,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093168,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147434496
+    },
+    {
+      "time_utc": "2026-12-02T03:53:39.884117+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4144,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093088,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147565568
+    },
+    {
+      "time_utc": "2026-12-02T03:53:41.977720+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4176,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092928,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147434496
+    },
+    {
+      "time_utc": "2026-12-02T03:53:44.023546+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4464,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093216,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148024320
+    },
+    {
+      "time_utc": "2026-12-02T03:53:46.068693+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4576,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093376,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148302848
+    },
+    {
+      "time_utc": "2026-12-02T03:53:48.096377+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4608,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094992,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149990400
+    },
+    {
+      "time_utc": "2026-12-02T03:53:50.126793+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4608,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095280,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150285312
+    },
+    {
+      "time_utc": "2026-12-02T03:53:52.164081+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4848,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094400,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149629952
+    },
+    {
+      "time_utc": "2026-12-02T03:53:54.197548+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4928,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094320,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149629952
+    },
+    {
+      "time_utc": "2026-12-02T03:53:56.231207+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094320,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149564416
+    },
+    {
+      "time_utc": "2026-12-02T03:53:58.268979+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4848,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093920,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149138432
+    },
+    {
+      "time_utc": "2026-12-02T03:54:00.342705+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4768,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095456,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150629376
+    },
+    {
+      "time_utc": "2026-12-02T03:54:02.489031+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4640,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093056,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148040704
+    },
+    {
+      "time_utc": "2026-12-02T03:54:04.524399+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4448,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093280,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148073472
+    },
+    {
+      "time_utc": "2026-12-02T03:54:06.568969+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4080,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093088,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147500032
+    },
+    {
+      "time_utc": "2026-12-02T03:54:08.612770+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4144,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093152,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147631104
+    },
+    {
+      "time_utc": "2026-12-02T03:54:10.816173+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4512,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093168,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148024320
+    },
+    {
+      "time_utc": "2026-12-02T03:54:12.864243+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4112,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094848,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149335040
+    },
+    {
+      "time_utc": "2026-12-02T03:54:14.914280+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4096,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093360,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147794944
+    },
+    {
+      "time_utc": "2026-12-02T03:54:16.954079+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4544,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093824,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148728832
+    },
+    {
+      "time_utc": "2026-12-02T03:54:18.990504+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4272,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093856,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148483072
+    },
+    {
+      "time_utc": "2026-12-02T03:54:21.192690+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14288,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2155792,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2222161920
+    },
+    {
+      "time_utc": "2026-12-02T03:54:23.227994+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 2832,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2100384,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153693184
+    },
+    {
+      "time_utc": "2026-12-02T03:54:25.323068+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 1744,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2091280,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2143256576
+    },
+    {
+      "time_utc": "2026-12-02T03:54:27.431160+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3904,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093504,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147745792
+    },
+    {
+      "time_utc": "2026-12-02T03:54:29.532463+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3792,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094640,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148794368
+    },
+    {
+      "time_utc": "2026-12-02T03:54:31.624842+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4544,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093856,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148761600
+    },
+    {
+      "time_utc": "2026-12-02T03:54:33.674379+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4784,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095152,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150334464
+    },
+    {
+      "time_utc": "2026-12-02T03:54:35.710769+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4960,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096048,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151432192
+    },
+    {
+      "time_utc": "2026-12-02T03:54:37.750685+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5360,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096000,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151792640
+    },
+    {
+      "time_utc": "2026-12-02T03:54:39.790030+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5184,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096288,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151907328
+    },
+    {
+      "time_utc": "2026-12-02T03:54:41.825577+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5312,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097040,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152808448
+    },
+    {
+      "time_utc": "2026-12-02T03:54:43.860197+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5376,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097136,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152972288
+    },
+    {
+      "time_utc": "2026-12-02T03:54:45.898401+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 17376,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2118352,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2186985472
+    },
+    {
+      "time_utc": "2026-12-02T03:54:47.933354+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14752,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2108368,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2174074880
+    },
+    {
+      "time_utc": "2026-12-02T03:54:49.996502+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3968,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093248,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147549184
+    },
+    {
+      "time_utc": "2026-12-02T03:54:52.075216+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 6336,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2087216,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2143797248
+    },
+    {
+      "time_utc": "2026-12-02T03:54:54.128152+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11296,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2114736,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2177056768
+    },
+    {
+      "time_utc": "2026-12-02T03:54:56.226706+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 672,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2083696,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2134392832
+    },
+    {
+      "time_utc": "2026-12-02T03:54:58.252692+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3824,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094656,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148843520
+    },
+    {
+      "time_utc": "2026-12-02T03:55:00.294356+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3680,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092768,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2146762752
+    },
+    {
+      "time_utc": "2026-12-02T03:55:02.349671+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4576,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093712,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148646912
+    },
+    {
+      "time_utc": "2026-12-02T03:55:04.415160+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4096,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093664,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148106240
+    },
+    {
+      "time_utc": "2026-12-02T03:55:06.442377+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5184,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094400,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149974016
+    },
+    {
+      "time_utc": "2026-12-02T03:55:08.530050+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4352,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093664,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148368384
+    },
+    {
+      "time_utc": "2026-12-02T03:55:10.562412+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4384,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093824,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148564992
+    },
+    {
+      "time_utc": "2026-12-02T03:55:12.599285+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4720,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093280,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148352000
+    },
+    {
+      "time_utc": "2026-12-02T03:55:14.634913+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4832,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093616,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148810752
+    },
+    {
+      "time_utc": "2026-12-02T03:55:16.805140+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4032,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093216,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147581952
+    },
+    {
+      "time_utc": "2026-12-02T03:55:18.878555+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4224,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092832,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147385344
+    },
+    {
+      "time_utc": "2026-12-02T03:55:20.913175+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5040,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094112,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149531648
+    },
+    {
+      "time_utc": "2026-12-02T03:55:23.112856+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4752,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093552,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148663296
+    },
+    {
+      "time_utc": "2026-12-02T03:55:25.206057+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4304,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093264,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147909632
+    },
+    {
+      "time_utc": "2026-12-02T03:55:27.268837+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14624,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2112512,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2178187264
+    },
+    {
+      "time_utc": "2026-12-02T03:55:29.344885+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14512,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2112048,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2177597440
+    },
+    {
+      "time_utc": "2026-12-02T03:55:31.388054+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 1104,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2089328,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2140602368
+    },
+    {
+      "time_utc": "2026-12-02T03:55:33.690729+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3680,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093136,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147139584
+    },
+    {
+      "time_utc": "2026-12-02T03:55:35.851701+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3808,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093472,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147614720
+    },
+    {
+      "time_utc": "2026-12-02T03:55:38.030082+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4480,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093728,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148564992
+    },
+    {
+      "time_utc": "2026-12-02T03:55:40.084516+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4080,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093680,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148106240
+    },
+    {
+      "time_utc": "2026-12-02T03:55:42.123377+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4480,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094368,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149220352
+    },
+    {
+      "time_utc": "2026-12-02T03:55:44.148569+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4912,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094096,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149384192
+    },
+    {
+      "time_utc": "2026-12-02T03:55:46.181892+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4816,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094800,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150006784
+    },
+    {
+      "time_utc": "2026-12-02T03:55:48.297039+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4336,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093584,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148270080
+    },
+    {
+      "time_utc": "2026-12-02T03:55:50.347141+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 8592,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098608,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2157772800
+    },
+    {
+      "time_utc": "2026-12-02T03:55:52.393799+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13344,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2178416,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2244362240
+    },
+    {
+      "time_utc": "2026-12-02T03:55:54.418522+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15952,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2107040,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2173943808
+    },
+    {
+      "time_utc": "2026-12-02T03:55:56.446782+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12672,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2103120,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2166571008
+    },
+    {
+      "time_utc": "2026-12-02T03:55:58.482930+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2105872,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2169405440
+    },
+    {
+      "time_utc": "2026-12-02T03:56:00.502920+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2106240,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2169782272
+    },
+    {
+      "time_utc": "2026-12-02T03:56:02.526298+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13296,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2109472,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2173714432
+    },
+    {
+      "time_utc": "2026-12-02T03:56:04.550120+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13504,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2110608,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2175090688
+    },
+    {
+      "time_utc": "2026-12-02T03:56:06.574977+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13696,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2111136,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2175827968
+    },
+    {
+      "time_utc": "2026-12-02T03:56:08.614978+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13760,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2111872,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2176647168
+    },
+    {
+      "time_utc": "2026-12-02T03:56:10.652017+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13888,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2112576,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2177499136
+    },
+    {
+      "time_utc": "2026-12-02T03:56:12.685378+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13344,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2110080,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2174386176
+    },
+    {
+      "time_utc": "2026-12-02T03:56:14.719842+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13264,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2109344,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2173550592
+    },
+    {
+      "time_utc": "2026-12-02T03:56:16.758042+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11760,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104144,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2166685696
+    },
+    {
+      "time_utc": "2026-12-02T03:56:18.790910+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11552,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104928,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2167275520
+    },
+    {
+      "time_utc": "2026-12-02T03:56:20.824348+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11840,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2105296,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2167947264
+    },
+    {
+      "time_utc": "2026-12-02T03:56:22.868501+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11920,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098704,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2161278976
+    },
+    {
+      "time_utc": "2026-12-02T03:56:24.897756+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11984,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098064,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160689152
+    },
+    {
+      "time_utc": "2026-12-02T03:56:26.930408+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12064,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098176,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160885760
+    },
+    {
+      "time_utc": "2026-12-02T03:56:28.965285+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11904,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097472,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160001024
+    },
+    {
+      "time_utc": "2026-12-02T03:56:31.001144+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11920,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098064,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160623616
+    },
+    {
+      "time_utc": "2026-12-02T03:56:33.042418+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10768,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104064,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2165587968
+    },
+    {
+      "time_utc": "2026-12-02T03:56:35.172787+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 8864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092512,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151809024
+    },
+    {
+      "time_utc": "2026-12-02T03:56:37.211276+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 1840,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2090496,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2142552064
+    },
+    {
+      "time_utc": "2026-12-02T03:56:39.247906+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 2640,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095200,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148188160
+    },
+    {
+      "time_utc": "2026-12-02T03:56:41.278118+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4128,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2099024,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153627648
+    },
+    {
+      "time_utc": "2026-12-02T03:56:43.317394+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4544,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2100208,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2155266048
+    },
+    {
+      "time_utc": "2026-12-02T03:56:45.351679+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4480,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095536,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150416384
+    },
+    {
+      "time_utc": "2026-12-02T03:56:47.385811+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4832,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095648,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150891520
+    },
+    {
+      "time_utc": "2026-12-02T03:56:49.419876+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5104,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096880,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152431616
+    },
+    {
+      "time_utc": "2026-12-02T03:56:51.453420+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5168,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097424,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153054208
+    },
+    {
+      "time_utc": "2026-12-02T03:56:53.539952+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4880,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096464,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151776256
+    },
+    {
+      "time_utc": "2026-12-02T03:56:55.574238+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4912,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096272,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2151612416
+    },
+    {
+      "time_utc": "2026-12-02T03:56:57.607367+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4976,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097072,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2152497152
+    },
+    {
+      "time_utc": "2026-12-02T03:56:59.642420+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5088,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2121504,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2177630208
+    },
+    {
+      "time_utc": "2026-12-02T03:57:01.891720+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 16544,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2251088,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2322055168
+    },
+    {
+      "time_utc": "2026-12-02T03:57:03.961075+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14976,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2119696,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2185904128
+    },
+    {
+      "time_utc": "2026-12-02T03:57:05.980977+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2130192,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2200633344
+    },
+    {
+      "time_utc": "2026-12-02T03:57:07.998983+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2131328,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2201796608
+    },
+    {
+      "time_utc": "2026-12-02T03:57:10.021104+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2132000,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2202484736
+    },
+    {
+      "time_utc": "2026-12-02T03:57:12.040883+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2132016,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2202501120
+    },
+    {
+      "time_utc": "2026-12-02T03:57:14.066448+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2132640,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2203140096
+    },
+    {
+      "time_utc": "2026-12-02T03:57:16.100095+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2133136,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2203648000
+    },
+    {
+      "time_utc": "2026-12-02T03:57:18.138894+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2133360,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2203877376
+    },
+    {
+      "time_utc": "2026-12-02T03:57:20.174083+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2132560,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2203058176
+    },
+    {
+      "time_utc": "2026-12-02T03:57:22.208652+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18864,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2132880,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2203385856
+    },
+    {
+      "time_utc": "2026-12-02T03:57:24.570287+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 16112,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2130752,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2198388736
+    },
+    {
+      "time_utc": "2026-12-02T03:57:26.605930+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 16160,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2130768,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2198454272
+    },
+    {
+      "time_utc": "2026-12-02T03:57:28.728797+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13168,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2108256,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2172338176
+    },
+    {
+      "time_utc": "2026-12-02T03:57:30.768590+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18752,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097824,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2167373824
+    },
+    {
+      "time_utc": "2026-12-02T03:57:32.809250+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096368,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2161737728
+    },
+    {
+      "time_utc": "2026-12-02T03:57:34.854831+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13376,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096160,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160164864
+    },
+    {
+      "time_utc": "2026-12-02T03:57:36.887129+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13328,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096016,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159968256
+    },
+    {
+      "time_utc": "2026-12-02T03:57:38.920509+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13616,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096416,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160672768
+    },
+    {
+      "time_utc": "2026-12-02T03:57:40.957971+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13696,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097712,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162081792
+    },
+    {
+      "time_utc": "2026-12-02T03:57:42.988351+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13904,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098080,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162671616
+    },
+    {
+      "time_utc": "2026-12-02T03:57:45.014689+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13952,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098192,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162835456
+    },
+    {
+      "time_utc": "2026-12-02T03:57:47.053366+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13936,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098400,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2163032064
+    },
+    {
+      "time_utc": "2026-12-02T03:57:49.088382+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14000,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098672,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2163376128
+    },
+    {
+      "time_utc": "2026-12-02T03:57:51.302141+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12848,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2230864,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2297561088
+    },
+    {
+      "time_utc": "2026-12-02T03:57:53.345125+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13680,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2113808,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2178547712
+    },
+    {
+      "time_utc": "2026-12-02T03:57:55.380518+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 9392,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2088832,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148581376
+    },
+    {
+      "time_utc": "2026-12-02T03:57:57.401142+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 9696,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2101568,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2161934336
+    },
+    {
+      "time_utc": "2026-12-02T03:57:59.435500+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 9744,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2103152,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2163605504
+    },
+    {
+      "time_utc": "2026-12-02T03:58:01.457267+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10976,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2107232,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2169044992
+    },
+    {
+      "time_utc": "2026-12-02T03:58:03.605420+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10736,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2106032,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2167570432
+    },
+    {
+      "time_utc": "2026-12-02T03:58:05.782716+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10848,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2101056,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162589696
+    },
+    {
+      "time_utc": "2026-12-02T03:58:07.817533+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10592,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094480,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2155593728
+    },
+    {
+      "time_utc": "2026-12-02T03:58:09.978971+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4048,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093664,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148057088
+    },
+    {
+      "time_utc": "2026-12-02T03:58:12.005238+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095120,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150219776
+    },
+    {
+      "time_utc": "2026-12-02T03:58:14.041218+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4336,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093744,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148433920
+    },
+    {
+      "time_utc": "2026-12-02T03:58:16.405406+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3952,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093312,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147598336
+    },
+    {
+      "time_utc": "2026-12-02T03:58:18.452269+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4464,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093808,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148630528
+    },
+    {
+      "time_utc": "2026-12-02T03:58:20.497345+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4640,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2118576,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2174173184
+    },
+    {
+      "time_utc": "2026-12-02T03:58:22.634000+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4288,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2105504,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160427008
+    },
+    {
+      "time_utc": "2026-12-02T03:58:24.660672+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4512,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2107408,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162606080
+    },
+    {
+      "time_utc": "2026-12-02T03:58:26.695057+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15728,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2289312,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2360360960
+    },
+    {
+      "time_utc": "2026-12-02T03:58:28.784608+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 2544,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2121952,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2175483904
+    },
+    {
+      "time_utc": "2026-12-02T03:58:30.815548+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5168,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2279360,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2339356672
+    },
+    {
+      "time_utc": "2026-12-02T03:58:32.924611+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 9808,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2100528,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160984064
+    },
+    {
+      "time_utc": "2026-12-02T03:58:34.943938+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2127632,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2197831680
+    },
+    {
+      "time_utc": "2026-12-02T03:58:36.970499+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2128608,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2198831104
+    },
+    {
+      "time_utc": "2026-12-02T03:58:39.005985+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2129392,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2199633920
+    },
+    {
+      "time_utc": "2026-12-02T03:58:41.033512+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 17344,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2123264,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2191982592
+    },
+    {
+      "time_utc": "2026-12-02T03:58:43.092065+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13520,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104576,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2168930304
+    },
+    {
+      "time_utc": "2026-12-02T03:58:45.129987+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13056,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2103936,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2167799808
+    },
+    {
+      "time_utc": "2026-12-02T03:58:47.151878+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13024,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2103552,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2167373824
+    },
+    {
+      "time_utc": "2026-12-02T03:58:49.193106+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13136,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2103856,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2167799808
+    },
+    {
+      "time_utc": "2026-12-02T03:58:51.231235+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11936,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095712,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2158231552
+    },
+    {
+      "time_utc": "2026-12-02T03:58:53.257133+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11776,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095472,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2157821952
+    },
+    {
+      "time_utc": "2026-12-02T03:58:55.322595+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11328,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097408,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159345664
+    },
+    {
+      "time_utc": "2026-12-02T03:58:57.365476+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 8608,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2086368,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2145255424
+    },
+    {
+      "time_utc": "2026-12-02T03:58:59.419908+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3696,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093312,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147336192
+    },
+    {
+      "time_utc": "2026-12-02T03:59:01.459328+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3632,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095504,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149515264
+    },
+    {
+      "time_utc": "2026-12-02T03:59:03.500882+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4336,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094112,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148810752
+    },
+    {
+      "time_utc": "2026-12-02T03:59:05.617097+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4528,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094112,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149007360
+    },
+    {
+      "time_utc": "2026-12-02T03:59:07.651134+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3760,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093952,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148057088
+    },
+    {
+      "time_utc": "2026-12-02T03:59:09.686620+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4144,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093744,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148237312
+    },
+    {
+      "time_utc": "2026-12-02T03:59:11.717023+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14464,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2471888,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2546024448
+    },
+    {
+      "time_utc": "2026-12-02T03:59:13.743738+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 19152,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2169392,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2241069056
+    },
+    {
+      "time_utc": "2026-12-02T03:59:15.772372+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15264,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2120016,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2186526720
+    },
+    {
+      "time_utc": "2026-12-02T03:59:17.805729+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15264,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2113040,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2179383296
+    },
+    {
+      "time_utc": "2026-12-02T03:59:19.830005+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15312,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2113552,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2179956736
+    },
+    {
+      "time_utc": "2026-12-02T03:59:21.859823+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15344,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2113456,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2179891200
+    },
+    {
+      "time_utc": "2026-12-02T03:59:23.894680+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15376,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2112816,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2179268608
+    },
+    {
+      "time_utc": "2026-12-02T03:59:25.923158+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12624,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2097424,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2160689152
+    },
+    {
+      "time_utc": "2026-12-02T03:59:27.965726+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 9552,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2096112,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2156199936
+    },
+    {
+      "time_utc": "2026-12-02T03:59:29.992383+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 5744,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094720,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2150875136
+    },
+    {
+      "time_utc": "2026-12-02T03:59:32.026870+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13648,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2197136,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2263842816
+    },
+    {
+      "time_utc": "2026-12-02T03:59:34.058681+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13120,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2105104,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2169061376
+    },
+    {
+      "time_utc": "2026-12-02T03:59:36.107606+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18560,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2331024,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2405974016
+    },
+    {
+      "time_utc": "2026-12-02T03:59:38.157781+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 16704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2311168,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2383740928
+    },
+    {
+      "time_utc": "2026-12-02T03:59:40.246592+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10640,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092064,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153168896
+    },
+    {
+      "time_utc": "2026-12-02T03:59:42.543567+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 9776,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093584,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153840640
+    },
+    {
+      "time_utc": "2026-12-02T03:59:44.714975+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4688,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092592,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147614720
+    },
+    {
+      "time_utc": "2026-12-02T03:59:46.820399+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4928,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092848,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148122624
+    },
+    {
+      "time_utc": "2026-12-02T03:59:48.878533+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4224,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094224,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148810752
+    },
+    {
+      "time_utc": "2026-12-02T03:59:50.945135+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4352,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093536,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148237312
+    },
+    {
+      "time_utc": "2026-12-02T03:59:53.273410+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4368,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093488,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148204544
+    },
+    {
+      "time_utc": "2026-12-02T03:59:56.390064+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3936,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092416,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2146664448
+    },
+    {
+      "time_utc": "2026-12-02T03:59:58.458759+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4240,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092576,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147139584
+    },
+    {
+      "time_utc": "2026-12-02T04:00:00.491611+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14752,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2156336,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2223194112
+    },
+    {
+      "time_utc": "2026-12-02T04:00:02.523662+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14640,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2118960,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2184806400
+    },
+    {
+      "time_utc": "2026-12-02T04:00:04.552889+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 8432,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094560,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2153463808
+    },
+    {
+      "time_utc": "2026-12-02T04:00:06.576568+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 18416,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2679088,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2762244096
+    },
+    {
+      "time_utc": "2026-12-02T04:00:08.630542+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 14672,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2173600,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2240790528
+    },
+    {
+      "time_utc": "2026-12-02T04:00:10.667471+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15616,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2124768,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2191753216
+    },
+    {
+      "time_utc": "2026-12-02T04:00:12.690479+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15616,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2127312,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2194358272
+    },
+    {
+      "time_utc": "2026-12-02T04:00:14.711285+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15728,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2128960,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2196160512
+    },
+    {
+      "time_utc": "2026-12-02T04:00:16.732920+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15408,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2128608,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2195472384
+    },
+    {
+      "time_utc": "2026-12-02T04:00:18.756557+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15552,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2129232,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2196258816
+    },
+    {
+      "time_utc": "2026-12-02T04:00:20.790293+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15600,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2129808,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2196897792
+    },
+    {
+      "time_utc": "2026-12-02T04:00:22.821871+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15584,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2128352,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2195390464
+    },
+    {
+      "time_utc": "2026-12-02T04:00:24.852397+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 15600,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2128624,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2195685376
+    },
+    {
+      "time_utc": "2026-12-02T04:00:26.876995+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13728,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2116480,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2181332992
+    },
+    {
+      "time_utc": "2026-12-02T04:00:28.898225+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13776,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2116256,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2181152768
+    },
+    {
+      "time_utc": "2026-12-02T04:00:30.921032+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13648,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2116624,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2181398528
+    },
+    {
+      "time_utc": "2026-12-02T04:00:32.942494+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 13648,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2116832,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2181611520
+    },
+    {
+      "time_utc": "2026-12-02T04:00:34.978053+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12064,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2099440,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162180096
+    },
+    {
+      "time_utc": "2026-12-02T04:00:37.000217+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12112,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2100000,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162802688
+    },
+    {
+      "time_utc": "2026-12-02T04:00:39.019577+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12176,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2099568,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162425856
+    },
+    {
+      "time_utc": "2026-12-02T04:00:41.051733+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12192,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2099504,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162376704
+    },
+    {
+      "time_utc": "2026-12-02T04:00:43.085986+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12256,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2099408,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2162343936
+    },
+    {
+      "time_utc": "2026-12-02T04:00:45.171857+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 12704,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2197744,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2263498752
+    },
+    {
+      "time_utc": "2026-12-02T04:00:47.199489+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11168,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2230416,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2295382016
+    },
+    {
+      "time_utc": "2026-12-02T04:00:49.231811+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10144,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2098944,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2159706112
+    },
+    {
+      "time_utc": "2026-12-02T04:00:51.255500+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 10368,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2103456,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2164555776
+    },
+    {
+      "time_utc": "2026-12-02T04:00:53.276300+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11040,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2105344,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2167177216
+    },
+    {
+      "time_utc": "2026-12-02T04:00:55.310887+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11296,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2106384,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2168504320
+    },
+    {
+      "time_utc": "2026-12-02T04:00:57.360662+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11504,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104240,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2166521856
+    },
+    {
+      "time_utc": "2026-12-02T04:00:59.381005+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11840,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104560,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2167193600
+    },
+    {
+      "time_utc": "2026-12-02T04:01:01.405391+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 11504,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2104464,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2166751232
+    },
+    {
+      "time_utc": "2026-12-02T04:01:03.520988+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4096,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093616,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148057088
+    },
+    {
+      "time_utc": "2026-12-02T04:01:05.785771+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4000,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2092784,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147106816
+    },
+    {
+      "time_utc": "2026-12-02T04:01:07.938663+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 3968,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093520,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2147827712
+    },
+    {
+      "time_utc": "2026-12-02T04:01:09.977732+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4240,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2095056,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149679104
+    },
+    {
+      "time_utc": "2026-12-02T04:01:12.023692+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4320,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094144,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148827136
+    },
+    {
+      "time_utc": "2026-12-02T04:01:14.198727+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4576,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094080,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149023744
+    },
+    {
+      "time_utc": "2026-12-02T04:01:16.227234+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4288,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2093856,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2148499456
+    },
+    {
+      "time_utc": "2026-12-02T04:01:18.263256+00:00",
+      "processes": [
+        {
+          "pid": 33953,
+          "rss_kib": 4800,
+          "command": "/opt/homebrew/bin/ollama"
+        },
+        {
+          "pid": 34416,
+          "rss_kib": 2094480,
+          "command": "/opt/homebrew/Cellar/ollama/0.40.19_1/libexec/lib/ollama/llama-server"
+        }
+      ],
+      "sum_rss_bytes": 2149662720
+    }
+  ],
+  "max_sampled_rss_bytes": 2762244096
+}

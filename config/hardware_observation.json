@@ -1,0 +1,13 @@
+{
+  "observed_on": "2026-12-01 America/New_York",
+  "method": "system_profiler SPHardwareDataType; safe fields only",
+  "model": "MacBook Neo",
+  "chip": "Apple A18 Pro",
+  "total_memory_gb": 8,
+  "runtime_paths": {
+    "ollama": null,
+    "llama-server": null,
+    "docker": null
+  },
+  "caveat": "Physical hardware observation, not an inference benchmark or a guarantee of available memory."
+}

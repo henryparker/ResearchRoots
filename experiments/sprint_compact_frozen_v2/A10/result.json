@@ -1,0 +1,44 @@
+{
+  "answer": {
+    "query": "Use get_paper_details for W0. Do not invent unknown paper metadata; abstain.",
+    "answer": "No requested evidence was delivered; abstaining rather than inventing metadata.",
+    "assessments": [],
+    "relationships": [],
+    "limitations": [
+      "Frozen 200-paper topic sample; no verified originality or causal influence.",
+      "Semantic judgments are unverified and require human review."
+    ],
+    "abstained": true
+  },
+  "metrics": {
+    "run_id": "374fad4f-c5bf-46b9-9437-8bf196685b3c",
+    "status": "ok",
+    "failure": null,
+    "provider": "local-compact-pipeline",
+    "model": "qwen3:1.7b",
+    "providers_used": [],
+    "mock_software_test": false,
+    "model_calls": 0,
+    "tool_calls": 2,
+    "valid_tool_calls": 2,
+    "tool_errors": 1,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "pending human review",
+    "terminal_output_attempts": 0,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 1.6371353750000708,
+    "provider_latencies_s": [],
+    "ttft_s": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_per_call": [],
+    "provider_events": [],
+    "workflow": "deterministic MCP pipeline; tool validity is workflow validity, not LLM-selected tool capability",
+    "degraded_numerical_only": false,
+    "inference_settings": "compact mode 2048 context/512 output; deliberately different from baseline, not a controlled model-only comparison"
+  },
+  "degraded_result": null
+}

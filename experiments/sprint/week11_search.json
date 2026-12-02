@@ -1,0 +1,13 @@
+{
+  "searched_roots": [
+    "/Users/735079360qq.com/Desktop",
+    "/Users/735079360qq.com/Documents",
+    "/Users/735079360qq.com/Downloads"
+  ],
+  "method": "Filename/directory name search for Week11/harness; pruned dependency/cache directories; no contents of unrelated documents read.",
+  "matches": [
+    "/Users/735079360qq.com/Desktop/Finance/main_project/week_11_12"
+  ],
+  "original_week11_harness_found": false,
+  "note": "Existing new ResearchRoots evaluation is not the original Week11 harness. Supply its original path if stored elsewhere."
+}

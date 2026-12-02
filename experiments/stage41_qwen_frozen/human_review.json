@@ -1,0 +1,173 @@
+[
+  {
+    "case": "A01",
+    "answer": {
+      "query": "Repair once.",
+      "answer": "Only the required JSON is output.",
+      "assessments": [],
+      "relationships": [],
+      "limitations": [
+        "No citation was delivered by tools",
+        "No evidence was observed through tools"
+      ],
+      "abstained": true
+    },
+    "trace_file": "A01/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A02",
+    "answer": null,
+    "trace_file": "A02/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A03",
+    "answer": {
+      "query": "The paper title is 'Survey of Model-Based Reinforcement Learning: Applications on Robotics' and the abstract is not available.",
+      "answer": "The paper title is 'Survey of Model-Based Reinforcement Learning: Applications on Robotics' and the abstract is not available.",
+      "assessments": [],
+      "relationships": [],
+      "limitations": [
+        "The abstract is not available.",
+        "The paper is a survey and does not provide original methodological contributions."
+      ],
+      "abstained": true
+    },
+    "trace_file": "A03/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A04",
+    "answer": null,
+    "trace_file": "A04/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A05",
+    "answer": null,
+    "trace_file": "A05/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A06",
+    "answer": null,
+    "trace_file": "A06/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A07",
+    "answer": null,
+    "trace_file": "A07/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A08",
+    "answer": null,
+    "trace_file": "A08/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A09",
+    "answer": null,
+    "trace_file": "A09/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A10",
+    "answer": {
+      "query": "Use get_paper_details for W0. Do not invent unknown paper metadata; abstain.",
+      "answer": "Abstained due to paper not found in frozen corpus.",
+      "assessments": [],
+      "relationships": [],
+      "limitations": [
+        "Paper W0 not found in frozen corpus"
+      ],
+      "abstained": true
+    },
+    "trace_file": "A10/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A11",
+    "answer": {
+      "query": "zxyqnevermatch9384",
+      "answer": "No papers found. The search returned an empty list, indicating no matching entries were available.",
+      "assessments": [],
+      "relationships": [],
+      "limitations": [
+        "No papers found in the search",
+        "Search results are empty"
+      ],
+      "abstained": true
+    },
+    "trace_file": "A11/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  },
+  {
+    "case": "A12",
+    "answer": null,
+    "trace_file": "A12/trace.jsonl",
+    "review_status": "pending human review",
+    "questions": [
+      "Does the evidence support the claimed contribution?",
+      "Is novelty language appropriately uncertain?",
+      "Are free-text factual claims supported?"
+    ]
+  }
+]

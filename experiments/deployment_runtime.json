@@ -1,0 +1,65 @@
+{
+  "timestamp_utc": "2026-12-02T04:08:53.209068+00:00",
+  "hardware": {
+    "chip": "Apple A18 Pro",
+    "memory_gib": 8,
+    "source": "prior system_profiler safe-field observation"
+  },
+  "runtime_paths": {
+    "ollama": "/opt/homebrew/bin/ollama",
+    "docker": "/opt/homebrew/bin/docker",
+    "docker-compose": "/opt/homebrew/bin/docker-compose",
+    "colima": "/opt/homebrew/bin/colima"
+  },
+  "cloud_deployed": false,
+  "api_requests_made": 0,
+  "ollama": "ollama version is 0.40.19",
+  "docker": "Docker version 29.10.1, build c48360f51c",
+  "compose": "Docker Compose version 5.8.1",
+  "colima": "colima version 0.10.3\ngit commit: 00f6c297e92a82c04a4ab507db0a61435650d7e8",
+  "model_tags": {
+    "models": [
+      {
+        "name": "qwen3:1.7b",
+        "model": "qwen3:1.7b",
+        "modified_at": "2026-12-01T22:37:56.854907788-05:00",
+        "size": 1359293444,
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "2.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2048,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    ]
+  },
+  "images": [
+    {
+      "tag": "researchroots-agent:checkpoint",
+      "id": "sha256:51fa97c3c9343a72dddf3a7345038ef8578f1254cd1dd531e25a54e468aa65a1",
+      "architecture": "arm64",
+      "os": "linux",
+      "bytes": 63263576
+    },
+    {
+      "tag": "researchroots-mcp:checkpoint",
+      "id": "sha256:f155715c7d362c69ae0d68d0f7a79f9cae26efc43a16898b488413fe8e4d7b62",
+      "architecture": "arm64",
+      "os": "linux",
+      "bytes": 63263724
+    }
+  ]
+}

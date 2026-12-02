@@ -1,0 +1,70 @@
+{
+  "answer": {
+    "query": "Use get_paper_details for https://openalex.org/W1508229132. If abstract evidence is missing, return unknown and abstain.",
+    "answer": "Software fixture: evidence transport completed; semantic conclusions withheld.",
+    "assessments": [
+      {
+        "paper_id": "https://openalex.org/W1508229132",
+        "title": "Fuzzy Model-Based Reinforcement Learning",
+        "contribution_summary": "Software fixture abstains from semantic judgment.",
+        "contribution_category": "unknown",
+        "methodological_novelty_assessment": "Not evaluated by a real model.",
+        "foundational_contribution_assessment": "Not evaluated by a real model.",
+        "supporting_evidence": [
+          {
+            "paper_id": "https://openalex.org/W1508229132",
+            "field": "title",
+            "quote": "Fuzzy Model-Based Reinforcement Learning"
+          }
+        ],
+        "evidence_limitations": [
+          "Mock software fixture; not scientific analysis."
+        ],
+        "uncertainty": "high",
+        "abstained": true,
+        "judgments_unverified": true
+      }
+    ],
+    "relationships": [],
+    "limitations": [
+      "Mock provider output is software-test evidence only."
+    ],
+    "abstained": true
+  },
+  "metrics": {
+    "run_id": "d8a58763-6574-4c5f-a230-7eb7f561900c",
+    "status": "ok",
+    "failure": null,
+    "provider": "mock",
+    "model": "deterministic-software-fixture-v1",
+    "providers_used": [
+      "mock"
+    ],
+    "mock_software_test": true,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "valid_tool_calls": 1,
+    "tool_errors": 0,
+    "structured_output_valid": true,
+    "evidence_checks_pass": true,
+    "unsupported_factual_claims": null,
+    "semantic_review": "human review required; automated quote checks do not verify novelty",
+    "terminal_output_attempts": 1,
+    "schema_invalid_outputs": 0,
+    "unsupported_evidence_outputs": 0,
+    "wall_seconds": 1.038680541998474,
+    "provider_latencies_s": [
+      null,
+      null
+    ],
+    "ttft_s": null,
+    "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_per_call": [
+      {},
+      {}
+    ],
+    "provider_events": []
+  }
+}

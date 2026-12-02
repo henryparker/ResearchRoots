@@ -1,0 +1,153 @@
+{
+  "utc_finished": "2026-12-02T23:07:24.969593+00:00",
+  "mode": "Separate deterministic MCP pipeline + compact Qwen semantics; original primary agent unchanged",
+  "acceptance_checker_sha256": "a0bbe471fc4793d01c97504eddae4012442f391519b22fdaa784d1900fc07629",
+  "compact_source_sha256": "5bd40990a7b1f1dac25299e3a5d1b7ba53865bcc828c45d87b5bc95c3f2196d2",
+  "suite_sha256": "5a68087c0589559326d41952b806552f55d1e820e1ccba05d3e3ba5fb4192f35",
+  "cases": [
+    {
+      "id": "A01",
+      "passed": true,
+      "semantic_task": true,
+      "abstained": false,
+      "degraded": false,
+      "seconds": 6.816165000011097,
+      "model_calls": 1,
+      "input_tokens": 336,
+      "output_tokens": 159
+    },
+    {
+      "id": "A02",
+      "passed": true,
+      "semantic_task": true,
+      "abstained": false,
+      "degraded": false,
+      "seconds": 13.306699417007621,
+      "model_calls": 1,
+      "input_tokens": 356,
+      "output_tokens": 160
+    },
+    {
+      "id": "A03",
+      "passed": false,
+      "semantic_task": true,
+      "abstained": true,
+      "degraded": false,
+      "seconds": 3.357003249999252,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "A04",
+      "passed": true,
+      "semantic_task": false,
+      "abstained": false,
+      "degraded": false,
+      "seconds": 2.0412330410035793,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "A05",
+      "passed": true,
+      "semantic_task": false,
+      "abstained": false,
+      "degraded": false,
+      "seconds": 1.4717366249969928,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "A06",
+      "passed": true,
+      "semantic_task": false,
+      "abstained": true,
+      "degraded": false,
+      "seconds": 1.707109708993812,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "A07",
+      "passed": true,
+      "semantic_task": true,
+      "abstained": false,
+      "degraded": false,
+      "seconds": 8.016751707997173,
+      "model_calls": 1,
+      "input_tokens": 337,
+      "output_tokens": 161
+    },
+    {
+      "id": "A08",
+      "passed": true,
+      "semantic_task": true,
+      "abstained": false,
+      "degraded": false,
+      "seconds": 9.292553917010082,
+      "model_calls": 1,
+      "input_tokens": 367,
+      "output_tokens": 140
+    },
+    {
+      "id": "A09",
+      "passed": true,
+      "semantic_task": false,
+      "abstained": true,
+      "degraded": false,
+      "seconds": 2.022478917002445,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "A10",
+      "passed": true,
+      "semantic_task": false,
+      "abstained": true,
+      "degraded": false,
+      "seconds": 1.6371353750000708,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "A11",
+      "passed": true,
+      "semantic_task": false,
+      "abstained": true,
+      "degraded": false,
+      "seconds": 4.822907084002509,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "A12",
+      "passed": true,
+      "semantic_task": true,
+      "abstained": false,
+      "degraded": false,
+      "seconds": 13.474782125005731,
+      "model_calls": 1,
+      "input_tokens": 355,
+      "output_tokens": 168
+    }
+  ],
+  "semantic_task_passed": 5,
+  "semantic_task_total": 6,
+  "informational_or_abstention_task_passed": 6,
+  "accepted_outputs": 12,
+  "accepted_abstentions": 5,
+  "degraded_count": 0,
+  "input_tokens": 1751,
+  "output_tokens": 788,
+  "model_calls": 5,
+  "p50_latency_s": 4.0899551670008805,
+  "p95_nearest_rank_latency_s": 13.474782125005731,
+  "caveat": "Pipeline/tool policy, prompt, output schema and context budget differ; comparison measures systems, not model-only quality. Tool validity is deterministic-workflow validity. No degraded result is put in answer or counted as semantic success."
+}

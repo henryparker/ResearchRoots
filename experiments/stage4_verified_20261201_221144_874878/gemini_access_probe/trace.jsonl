@@ -1,0 +1,3 @@
+{"run_id": "478c61df-839e-4ad6-9bb9-23bc724007b0", "time": "2026-12-02T03:12:02.782675+00:00", "event": "start", "query": "Find established candidates with evidence.", "provider": "gemini", "model": "gemini-3.5-flash-lite", "mock_software_test": false}
+{"run_id": "478c61df-839e-4ad6-9bb9-23bc724007b0", "time": "2026-12-02T03:12:03.163812+00:00", "event": "mcp_discovery", "tools": ["search_papers", "get_paper_details", "get_references", "get_citation_graph", "rank_candidates", "get_citation_history"]}
+{"run_id": "478c61df-839e-4ad6-9bb9-23bc724007b0", "time": "2026-12-02T03:12:03.165250+00:00", "event": "provider_error", "kind": "credentials", "message": "GEMINI_API_KEY missing; no request made"}

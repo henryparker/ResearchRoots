@@ -1,0 +1,541 @@
+{
+  "evaluation": "ResearchRoots Stage 4 NEW evaluation; NOT Week 11",
+  "suite_sha256": "5a68087c0589559326d41952b806552f55d1e820e1ccba05d3e3ba5fb4192f35",
+  "kind": "actual MCP protocol software validation",
+  "transport": "stdio subprocess; official MCP initialize/list_tools/call_tool",
+  "sdk": "mcp==1.26.0",
+  "initialization": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "subscribe": false,
+        "listChanged": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "serverInfo": {
+      "name": "ResearchRoots",
+      "version": "1.26.0"
+    },
+    "instructions": "Read-only frozen academic evidence, not verified originality. Citation direction is citing to cited."
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.4445344580017263,
+      "response": {
+        "is_error": false,
+        "data": {
+          "items": [
+            {
+              "id": "https://openalex.org/W2805762288",
+              "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+              "publication_date": "2018-12-02",
+              "citation_count": 1852,
+              "abstract_available": true,
+              "lexical_overlap": 1.0
+            },
+            {
+              "id": "https://openalex.org/W2958484796",
+              "title": "Variational Inference MPC for Bayesian Model-based Reinforcement Learning",
+              "publication_date": "2019-07-08",
+              "citation_count": 90,
+              "abstract_available": true,
+              "lexical_overlap": 1.0
+            },
+            {
+              "id": "https://openalex.org/W3205279445",
+              "title": "Revisiting Design Choices in Offline Model-Based Reinforcement Learning",
+              "publication_date": "2022-04-25",
+              "citation_count": 92,
+              "abstract_available": true,
+              "lexical_overlap": 1.0
+            }
+          ],
+          "total_available": 78,
+          "truncated": true,
+          "provenance": {
+            "source": "genuine frozen Stage 3 OpenAlex snapshot",
+            "as_of_utc": "2026-12-02",
+            "offline": true,
+            "network_requests": 0,
+            "paper_count": 200,
+            "snapshot_hashes": {
+              "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+              "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+              "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+            },
+            "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+          }
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.009786500013433397,
+      "response": {
+        "is_error": false,
+        "data": {
+          "items": [
+            {
+              "id": "https://openalex.org/W2805762288",
+              "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+              "publication_date": "2018-12-02",
+              "citation_count": 1852,
+              "abstract_available": true,
+              "doi": "https://doi.org/10.48550/arxiv.1805.12114",
+              "authors": [
+                {
+                  "id": "https://openalex.org/A5089843812",
+                  "name": "Kurtland Chua"
+                },
+                {
+                  "id": "https://openalex.org/A5002235575",
+                  "name": "Roberto Calandra"
+                },
+                {
+                  "id": "https://openalex.org/A5016270029",
+                  "name": "Rowan McAllister"
+                },
+                {
+                  "id": "https://openalex.org/A5026322200",
+                  "name": "Sergey Levine"
+                }
+              ],
+              "authors_truncated": false,
+              "abstract": "Model-based reinforcement learning (RL) algorithms can attain excellent sample efficiency, but often lag behind the best model-free algorithms in terms of asymptotic performance. This is especially true with high-capacity parametric function approximators, such as deep networks. In this paper, we study how to bridge this gap, by employing uncertainty-aware dynamics models. We propose a new algorithm called probabilistic ensembles with trajectory sampling (PETS) that combines uncertainty-aware deep network dynamics models with sampling-based uncertainty propagation. Our comparison to state-of-the-art model-based and model-free deep RL algorithms shows that our approach matches the asymptotic performance of model-free algorithms on several challenging benchmark tasks, while requiring significantly fewer samples (e.g., 8 and 125 times fewer samples than Soft Actor Critic and Proximal Policy Optimization respectively on the half-cheetah task).",
+              "abstract_truncated": false,
+              "references_available": true,
+              "reference_count": 52,
+              "source_updated_date": "2026-12-01T09:48:08.866793"
+            }
+          ],
+          "total_available": 1,
+          "truncated": false,
+          "provenance": {
+            "source": "genuine frozen Stage 3 OpenAlex snapshot",
+            "as_of_utc": "2026-12-02",
+            "offline": true,
+            "network_requests": 0,
+            "paper_count": 200,
+            "snapshot_hashes": {
+              "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+              "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+              "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+            },
+            "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+          }
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.004984208004316315,
+      "response": {
+        "is_error": false,
+        "data": {
+          "items": [
+            {
+              "citing_id": "https://openalex.org/W2805762288",
+              "cited_id": "https://openalex.org/W1524725166",
+              "relationship": "verified_citation",
+              "cited_title": null,
+              "metadata_available": false
+            },
+            {
+              "citing_id": "https://openalex.org/W2805762288",
+              "cited_id": "https://openalex.org/W1571530861",
+              "relationship": "verified_citation",
+              "cited_title": null,
+              "metadata_available": false
+            },
+            {
+              "citing_id": "https://openalex.org/W2805762288",
+              "cited_id": "https://openalex.org/W1595483645",
+              "relationship": "verified_citation",
+              "cited_title": null,
+              "metadata_available": false
+            }
+          ],
+          "total_available": 52,
+          "truncated": true,
+          "provenance": {
+            "source": "genuine frozen Stage 3 OpenAlex snapshot",
+            "as_of_utc": "2026-12-02",
+            "offline": true,
+            "network_requests": 0,
+            "paper_count": 200,
+            "snapshot_hashes": {
+              "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+              "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+              "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+            },
+            "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+          }
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.004086708999238908,
+      "response": {
+        "is_error": false,
+        "data": {
+          "items": [
+            {
+              "citing_id": "https://openalex.org/W2805762288",
+              "cited_id": "https://openalex.org/W1524725166",
+              "relationship": "verified_citation"
+            },
+            {
+              "citing_id": "https://openalex.org/W2805762288",
+              "cited_id": "https://openalex.org/W1571530861",
+              "relationship": "verified_citation"
+            },
+            {
+              "citing_id": "https://openalex.org/W2805762288",
+              "cited_id": "https://openalex.org/W1595483645",
+              "relationship": "verified_citation"
+            }
+          ],
+          "total_available": 105,
+          "truncated": true,
+          "provenance": {
+            "source": "genuine frozen Stage 3 OpenAlex snapshot",
+            "as_of_utc": "2026-12-02",
+            "offline": true,
+            "network_requests": 0,
+            "paper_count": 200,
+            "snapshot_hashes": {
+              "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+              "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+              "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+            },
+            "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+          }
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.00843604099645745,
+      "response": {
+        "is_error": false,
+        "data": {
+          "items": [
+            {
+              "rank": 1,
+              "id": "https://openalex.org/W4387964172",
+              "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+              "score": 0.7327746990819709,
+              "components": {
+                "recency": 0.4197008426475965,
+                "annualized_impact": 1.0,
+                "historical_growth": 0.5725293610354146
+              },
+              "raw_components": {
+                "citations": 918.0,
+                "pagerank": 0.016270151157086344,
+                "annualized_impact": 366.44754098360653,
+                "recency": 0.4197008426475965,
+                "historical_growth": 2.980769230769231
+              },
+              "effective_weights": {
+                "recency": 0.35,
+                "annualized_impact": 0.5,
+                "historical_growth": 0.15
+              }
+            },
+            {
+              "rank": 2,
+              "id": "https://openalex.org/W4416793355",
+              "title": "SINDy-RL for interpretable and efficient model-based reinforcement learning",
+              "score": 0.7047373864309208,
+              "components": {
+                "recency": 0.7045951892764102,
+                "annualized_impact": 0.729256184262601,
+                "historical_growth": 0.623339853685845
+              },
+              "raw_components": {
+                "citations": 74.0,
+                "pagerank": 0.002591837470602271,
+                "annualized_impact": 73.24796747967478,
+                "recency": 0.7045951892764102,
+                "historical_growth": 3.5
+              },
+              "effective_weights": {
+                "recency": 0.35,
+                "annualized_impact": 0.5,
+                "historical_growth": 0.15
+              }
+            },
+            {
+              "rank": 3,
+              "id": "https://openalex.org/W7140205806",
+              "title": "Towards Practical World Model-based Reinforcement Learning for Vision-Language-Action Models",
+              "score": 0.6636250064172667,
+              "components": {
+                "recency": 0.9410796737702484,
+                "annualized_impact": 0.4694067392701796,
+                "historical_growth": null
+              },
+              "raw_components": {
+                "citations": 15.0,
+                "pagerank": 0.0028428986500908422,
+                "annualized_impact": 15.0,
+                "recency": 0.9410796737702484,
+                "historical_growth": null
+              },
+              "effective_weights": {
+                "recency": 0.4117647058823529,
+                "annualized_impact": 0.5882352941176471
+              }
+            }
+          ],
+          "total_available": 36,
+          "truncated": true,
+          "provenance": {
+            "source": "genuine frozen Stage 3 OpenAlex snapshot",
+            "as_of_utc": "2026-12-02",
+            "offline": true,
+            "network_requests": 0,
+            "paper_count": 200,
+            "snapshot_hashes": {
+              "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+              "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+              "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+            },
+            "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+          }
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.005500708008185029,
+      "response": {
+        "is_error": false,
+        "data": {
+          "items": [
+            {
+              "paper_id": "https://openalex.org/W2805762288",
+              "year": 2026,
+              "cited_by_count": 457,
+              "partial_year": true
+            },
+            {
+              "paper_id": "https://openalex.org/W2805762288",
+              "year": 2025,
+              "cited_by_count": 250,
+              "partial_year": false
+            },
+            {
+              "paper_id": "https://openalex.org/W2805762288",
+              "year": 2024,
+              "cited_by_count": 246,
+              "partial_year": false
+            },
+            {
+              "paper_id": "https://openalex.org/W2805762288",
+              "year": 2023,
+              "cited_by_count": 262,
+              "partial_year": false
+            },
+            {
+              "paper_id": "https://openalex.org/W2805762288",
+              "year": 2022,
+              "cited_by_count": 209,
+              "partial_year": false
+            },
+            {
+              "paper_id": "https://openalex.org/W2805762288",
+              "year": 2021,
+              "cited_by_count": 207,
+              "partial_year": false
+            },
+            {
+              "paper_id": "https://openalex.org/W2805762288",
+              "year": 2020,
+              "cited_by_count": 151,
+              "partial_year": false
+            },
+            {
+              "paper_id": "https://openalex.org/W2805762288",
+              "year": 2019,
+              "cited_by_count": 59,
+              "partial_year": false
+            },
+            {
+              "paper_id": "https://openalex.org/W2805762288",
+              "year": 2018,
+              "cited_by_count": 11,
+              "partial_year": false
+            }
+          ],
+          "total_available": 9,
+          "truncated": false,
+          "provenance": {
+            "source": "genuine frozen Stage 3 OpenAlex snapshot",
+            "as_of_utc": "2026-12-02",
+            "offline": true,
+            "network_requests": 0,
+            "paper_count": 200,
+            "snapshot_hashes": {
+              "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+              "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+              "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+            },
+            "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+          }
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.0008021669927984476,
+      "response": {
+        "is_error": true,
+        "data": {
+          "error": "Error executing tool get_paper_details: paper not found in frozen corpus; external reference metadata is unavailable"
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.0007595829956699163,
+      "response": {
+        "is_error": true,
+        "data": {
+          "error": "Error executing tool rank_candidates: 1 validation error for rank_candidatesArguments\nlimit\n  Input should be less than or equal to 20 [type=less_than_equal, input_value=21, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.12/v/less_than_equal"
+        }
+      }
+    },
+    {
+      "id": "P09",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.01230287499492988,
+      "response": {
+        "is_error": false,
+        "data": {
+          "items": [],
+          "total_available": 0,
+          "truncated": false,
+          "provenance": {
+            "source": "genuine frozen Stage 3 OpenAlex snapshot",
+            "as_of_utc": "2026-12-02",
+            "offline": true,
+            "network_requests": 0,
+            "paper_count": 200,
+            "snapshot_hashes": {
+              "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+              "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+              "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+            },
+            "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+          }
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.0007150410092435777,
+      "response": {
+        "is_error": true,
+        "data": {
+          "error": "Error executing tool get_references: 1 validation error for get_referencesArguments\nlimit\n  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=0, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.12/v/greater_than_equal"
+        }
+      }
+    },
+    {
+      "id": "P11",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.000699333002557978,
+      "response": {
+        "is_error": true,
+        "data": {
+          "error": "Error executing tool rank_candidates: 1 validation error for rank_candidatesArguments\nmode\n  Input should be 'established' or 'emerging' [type=literal_error, input_value='invented_mode', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/literal_error"
+        }
+      }
+    },
+    {
+      "id": "P12",
+      "passed": true,
+      "errors": [],
+      "latency_s": 0.00989537499845028,
+      "response": {
+        "is_error": false,
+        "data": {
+          "items": [
+            {
+              "id": "https://openalex.org/W1508229132",
+              "title": "Fuzzy Model-Based Reinforcement Learning",
+              "publication_date": "2002-01-01",
+              "citation_count": 12,
+              "abstract_available": false,
+              "doi": "https://doi.org/10.1007/978-94-010-0324-7_15",
+              "authors": [
+                {
+                  "id": "https://openalex.org/A5057889216",
+                  "name": "Martin Appl"
+                },
+                {
+                  "id": "https://openalex.org/A5111382160",
+                  "name": "Wilfried Brauer"
+                }
+              ],
+              "authors_truncated": false,
+              "abstract": null,
+              "abstract_truncated": false,
+              "references_available": true,
+              "reference_count": 11,
+              "source_updated_date": "2026-11-25T09:40:18.809321"
+            }
+          ],
+          "total_available": 1,
+          "truncated": false,
+          "provenance": {
+            "source": "genuine frozen Stage 3 OpenAlex snapshot",
+            "as_of_utc": "2026-12-02",
+            "offline": true,
+            "network_requests": 0,
+            "paper_count": 200,
+            "snapshot_hashes": {
+              "d178616ba0a491cb3a425e4934425b88902506d6ada4de5584c3fe38248637da.json": "c436a7eedaf5327a3857c08af0a5c4da17d7fd742581a815d22c75c6de6212cc",
+              "5691559eed47a8c99dc76184a48b07b2cddf662bd162abc2149100168480a08f.json": "1e0309676a1859f14dd6d963a5ec2be017d821579039b24fd9e6651242c3f88f",
+              "8ea273bae9d8b16fa9027e8da8432babb7813f067aaed2f7489ab1db33ed364e.json": "ddb59d2f40b8b712101b289898834d750cedf3ba23a15bf458fc7300635a1f36"
+            },
+            "limitation": "200-paper topic sample; not global academic coverage or originality proof"
+          }
+        }
+      }
+    }
+  ],
+  "passed": 12,
+  "total": 12
+}

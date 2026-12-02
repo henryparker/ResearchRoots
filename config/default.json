@@ -1,0 +1,9 @@
+{
+  "established_weights": {"citations":0.45,"pagerank":0.35,"annualized_impact":0.20},
+  "emerging_weights": {"recency":0.35,"annualized_impact":0.50,"historical_growth":0.15},
+  "emerging_max_age_years":5.0,
+  "emerging_min_citations":3,
+  "age_floor_years":1.0,
+  "recency_half_life_years":2.0,
+  "pagerank_alpha":0.85
+}

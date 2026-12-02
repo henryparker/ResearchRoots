@@ -1,0 +1,58 @@
+test_anonymous_stops_before_cursor (test_core.CacheTests.test_anonymous_stops_before_cursor) ... ok
+test_auth_failure_not_retried (test_core.CacheTests.test_auth_failure_not_retried) ... ok
+test_integrity_detects_corruption (test_core.CacheTests.test_integrity_detects_corruption) ... ok
+test_network_retry_exhaustion (test_core.CacheTests.test_network_retry_exhaustion) ... ok
+test_offline_miss (test_core.CacheTests.test_offline_miss) ... ok
+test_online_then_offline_no_credentials_leaked (test_core.CacheTests.test_online_then_offline_no_credentials_leaked) ... ok
+test_pagination_with_key_and_offline_replay (test_core.CacheTests.test_pagination_with_key_and_offline_replay) ... ok
+test_query_scope_and_phrase_not_named_papers (test_core.CacheTests.test_query_scope_and_phrase_not_named_papers) ... ok
+test_rate_limit_retry_and_budget (test_core.CacheTests.test_rate_limit_retry_and_budget) ... ok
+test_alias_reference_resolves (test_core.GraphTests.test_alias_reference_resolves) ... ok
+test_cited_work_receives_rank (test_core.GraphTests.test_cited_work_receives_rank) ... ok
+test_external_stub_and_missing_refs (test_core.GraphTests.test_external_stub_and_missing_refs) ... ok
+test_pagerank_independent_of_insertion_order (test_core.GraphTests.test_pagerank_independent_of_insertion_order) ... ok
+test_self_references_and_empty (test_core.GraphTests.test_self_references_and_empty) ... ok
+test_abstract_repeated_tokens (test_core.ParsingTests.test_abstract_repeated_tokens) ... ok
+test_dedup_doi_aliases (test_core.ParsingTests.test_dedup_doi_aliases) ... ok
+test_dedup_newest_whole_snapshot (test_core.ParsingTests.test_dedup_newest_whole_snapshot) ... ok
+test_doi_normalization (test_core.ParsingTests.test_doi_normalization) ... ok
+test_invalid_fields (test_core.ParsingTests.test_invalid_fields) ... ok
+test_missing_is_not_zero (test_core.ParsingTests.test_missing_is_not_zero) ... ok
+test_parse_fields (test_core.ParsingTests.test_parse_fields) ... ok
+test_transitive_dedup (test_core.ParsingTests.test_transitive_dedup) ... ok
+test_annualized_impact_not_growth (test_core.RankingTests.test_annualized_impact_not_growth) ... ok
+test_config_validation (test_core.RankingTests.test_config_validation) ... ok
+test_family_diagnostics_do_not_confirm_ambiguous_names (test_core.RankingTests.test_family_diagnostics_do_not_confirm_ambiguous_names) ... ok
+test_formula_and_stable_ties (test_core.RankingTests.test_formula_and_stable_ties) ... ok
+test_growth_requires_two_observed_complete_years (test_core.RankingTests.test_growth_requires_two_observed_complete_years) ... ok
+test_log_normalization (test_core.RankingTests.test_log_normalization) ... ok
+test_missing_component_weight_redistribution (test_core.RankingTests.test_missing_component_weight_redistribution) ... ok
+test_missing_dates_future_and_age_cutoff (test_core.RankingTests.test_missing_dates_future_and_age_cutoff) ... ok
+test_baseline_numerical_hashes (test_stage4.EngineTests.test_baseline_numerical_hashes) ... ok
+test_external_unknown_details (test_stage4.EngineTests.test_external_unknown_details) ... ok
+test_frozen_suite (test_stage4.EngineTests.test_frozen_suite) ... ok
+test_no_network_engine (test_stage4.EngineTests.test_no_network_engine) ... ok
+test_search_unknown (test_stage4.EngineTests.test_search_unknown) ... ok
+test_exact_quote_grounded (test_stage4.EvidenceTests.test_exact_quote_grounded) ... ok
+test_invented_quote_rejected (test_stage4.EvidenceTests.test_invented_quote_rejected) ... ok
+test_inverted_citation_rejected (test_stage4.EvidenceTests.test_inverted_citation_rejected) ... ok
+test_missing_abstract_requires_abstention (test_stage4.EvidenceTests.test_missing_abstract_requires_abstention) ... ok
+test_no_judgments_verified_flag (test_stage4.EvidenceTests.test_no_judgments_verified_flag) ... ok
+test_unseen_id_rejected (test_stage4.EvidenceTests.test_unseen_id_rejected) ... ok
+test_verified_citation_accepted (test_stage4.EvidenceTests.test_verified_citation_accepted) ... ok
+test_end_to_end_mock_clearly_labeled (test_stage4.ProtocolAgentTests.test_end_to_end_mock_clearly_labeled) ... ok
+test_real_mcp_protocol (test_stage4.ProtocolAgentTests.test_real_mcp_protocol) ... Executing <Task pending name='Task-8' coro=<ProtocolAgentTests.test_real_mcp_protocol() running at /Users/735079360qq.com/Desktop/Course/CSC 9010 /ResearchRoots/tests/test_stage4.py:123> cb=[_run_until_complete_cb() at /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:181] created at /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py:110> took 0.473 seconds
+ok
+test_unavailable_provider_is_not_fake_success (test_stage4.ProtocolAgentTests.test_unavailable_provider_is_not_fake_success) ... ok
+test_explicit_fallback_event (test_stage4.ProviderTests.test_explicit_fallback_event) ... ok
+test_gemini_native_signature_and_usage (test_stage4.ProviderTests.test_gemini_native_signature_and_usage) ... ok
+test_http_retries_bounded (test_stage4.ProviderTests.test_http_retries_bounded) ... ok
+test_local_endpoint_restricted (test_stage4.ProviderTests.test_local_endpoint_restricted) ... ok
+test_missing_key_never_calls_network (test_stage4.ProviderTests.test_missing_key_never_calls_network) ... ok
+test_timeout_classified (test_stage4.ProviderTests.test_timeout_classified) ... ok
+test_unconfirmed_free_tier_never_calls_network (test_stage4.ProviderTests.test_unconfirmed_free_tier_never_calls_network) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 3.337s
+
+OK

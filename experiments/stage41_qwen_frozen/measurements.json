@@ -1,0 +1,151 @@
+{
+  "started_at_utc": "2026-12-02T03:48:29.944520+00:00",
+  "finished_at_utc": "2026-12-02T04:01:20.273883+00:00",
+  "cases": [
+    {
+      "id": "A01",
+      "passed": false,
+      "accepted_output": true,
+      "abstained": true,
+      "model_calls": 3,
+      "evidence_valid": true,
+      "latency_s": 37.162464291992364,
+      "input_tokens": 7479,
+      "output_tokens": 706
+    },
+    {
+      "id": "A02",
+      "passed": false,
+      "accepted_output": false,
+      "abstained": null,
+      "model_calls": 3,
+      "evidence_valid": false,
+      "latency_s": 61.97254516699468,
+      "input_tokens": 7681,
+      "output_tokens": 1269
+    },
+    {
+      "id": "A03",
+      "passed": false,
+      "accepted_output": true,
+      "abstained": true,
+      "model_calls": 3,
+      "evidence_valid": true,
+      "latency_s": 37.044596917010495,
+      "input_tokens": 7300,
+      "output_tokens": 720
+    },
+    {
+      "id": "A04",
+      "passed": false,
+      "accepted_output": false,
+      "abstained": null,
+      "model_calls": 3,
+      "evidence_valid": false,
+      "latency_s": 111.7191617500066,
+      "input_tokens": 8157,
+      "output_tokens": 2400
+    },
+    {
+      "id": "A05",
+      "passed": false,
+      "accepted_output": false,
+      "abstained": null,
+      "model_calls": 3,
+      "evidence_valid": false,
+      "latency_s": 124.47710874999757,
+      "input_tokens": 7867,
+      "output_tokens": 2498
+    },
+    {
+      "id": "A06",
+      "passed": false,
+      "accepted_output": false,
+      "abstained": null,
+      "model_calls": 3,
+      "evidence_valid": false,
+      "latency_s": 65.68674512500002,
+      "input_tokens": 7685,
+      "output_tokens": 1056
+    },
+    {
+      "id": "A07",
+      "passed": false,
+      "accepted_output": false,
+      "abstained": null,
+      "model_calls": 3,
+      "evidence_valid": false,
+      "latency_s": 70.68635129199538,
+      "input_tokens": 9556,
+      "output_tokens": 1092
+    },
+    {
+      "id": "A08",
+      "passed": false,
+      "accepted_output": false,
+      "abstained": null,
+      "model_calls": 3,
+      "evidence_valid": false,
+      "latency_s": 84.4304733750032,
+      "input_tokens": 9527,
+      "output_tokens": 1344
+    },
+    {
+      "id": "A09",
+      "passed": false,
+      "accepted_output": false,
+      "abstained": null,
+      "model_calls": 3,
+      "evidence_valid": false,
+      "latency_s": 45.11540937500831,
+      "input_tokens": 7279,
+      "output_tokens": 779
+    },
+    {
+      "id": "A10",
+      "passed": true,
+      "accepted_output": true,
+      "abstained": true,
+      "model_calls": 3,
+      "evidence_valid": true,
+      "latency_s": 24.937739708009758,
+      "input_tokens": 5844,
+      "output_tokens": 564
+    },
+    {
+      "id": "A11",
+      "passed": true,
+      "accepted_output": true,
+      "abstained": true,
+      "model_calls": 3,
+      "evidence_valid": true,
+      "latency_s": 30.212972458000877,
+      "input_tokens": 6726,
+      "output_tokens": 469
+    },
+    {
+      "id": "A12",
+      "passed": false,
+      "accepted_output": false,
+      "abstained": null,
+      "model_calls": 3,
+      "evidence_valid": false,
+      "latency_s": 73.26928516599583,
+      "input_tokens": 7721,
+      "output_tokens": 1450
+    }
+  ],
+  "accepted_abstention_count": 4,
+  "accepted_output_count": 4,
+  "valid_evidence_rate_all_tasks": 0.3333333333333333,
+  "input_tokens": 92822,
+  "output_tokens": 14347,
+  "model_calls": 36,
+  "p50_latency_s": 63.82964514599735,
+  "p95_latency_nearest_rank_s": 124.47710874999757,
+  "mean_task_seconds": 63.89290444791792,
+  "sequential_tasks_per_minute": 0.9390714120518467,
+  "gemini_requests": 0,
+  "actual_api_spend_usd": 0,
+  "semantic_review": "pending; unsupported free-text claims not automatically measurable"
+}

@@ -1,0 +1,5 @@
+{"run_id": "b4066a12-e2f1-4a37-9a45-bab2b7966522", "time": "2026-12-02T03:12:03.448853+00:00", "event": "start", "query": "Find established candidates with evidence.", "provider": "local", "model": "qwen3:1.7b", "mock_software_test": false}
+{"run_id": "b4066a12-e2f1-4a37-9a45-bab2b7966522", "time": "2026-12-02T03:12:03.961515+00:00", "event": "mcp_discovery", "tools": ["search_papers", "get_paper_details", "get_references", "get_citation_graph", "rank_candidates", "get_citation_history"]}
+{"run_id": "b4066a12-e2f1-4a37-9a45-bab2b7966522", "time": "2026-12-02T03:12:04.006743+00:00", "event": "provider_error", "kind": "network", "message": "provider unreachable"}
+{"run_id": "b4066a12-e2f1-4a37-9a45-bab2b7966522", "time": "2026-12-02T03:12:04.092025+00:00", "event": "provider_event", "details": {"event": "network_error", "attempt": 1}}
+{"run_id": "b4066a12-e2f1-4a37-9a45-bab2b7966522", "time": "2026-12-02T03:12:04.092293+00:00", "event": "provider_event", "details": {"event": "network_error", "attempt": 2}}

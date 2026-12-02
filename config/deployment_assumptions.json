@@ -1,0 +1,44 @@
+{
+  "verified_local_date": "2026-12-01",
+  "models": {
+    "primary": "gemini-3.5-flash-lite",
+    "primary_access_verified": false,
+    "fallback": "qwen3:1.7b",
+    "fallback_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "fallback_parameters": 2031739904,
+    "fallback_file_bytes": 1359293444,
+    "fallback_quantization": "Q4_K_M",
+    "fallback_native_context": 40960,
+    "fallback_configured_context": 8192,
+    "fallback_layers": 28,
+    "fallback_kv_heads": 8,
+    "fallback_head_dim": 128,
+    "fallback_kv_value_bytes": 2
+  },
+  "price_sources": {
+    "gemini": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+    "gpu": "https://lambda.com/pricing",
+    "model": "https://ollama.com/library/qwen3:1.7b",
+    "quota": "https://aistudio.google.com/docs/rate-limits",
+    "host": "https://render.com/docs/free"
+  },
+  "prices_usd": {"input_per_m": 0.30, "output_per_m": 2.50, "cached_input_per_m": 0.03, "cache_storage_per_m_token_hour": 1, "gpu_h100_sxm_single_hour": 4.89},
+  "planning_assumptions_not_measurements": {
+    "tasks_per_demo_run": 3,
+    "demo_and_rehearsal_runs": 4,
+    "expected_tasks_month": 100,
+    "hours_month": 720,
+    "reserve_model_requests": 80,
+    "agent_steps_max": 8,
+    "http_attempts_per_step_max": 2,
+    "smoke_tasks": 1,
+    "frozen_agent_tasks": 12,
+    "render_free_shared_service_hours": 750,
+    "model_concurrency": 1,
+    "colima_memory_gib": 2
+  },
+  "account_specific_quota": null,
+  "actual_api_spend_usd": 0,
+  "cloud_deployed": false,
+  "note": "Public prices are hypothetical; no API billing, GPU rental or cloud resource purchased. Actual laptop electricity not measured. Gemini primary remains conditional on eligible free-only account/quota verification."
+}

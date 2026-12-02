@@ -1,0 +1,261 @@
+{
+  "name": "ResearchRoots Stage 4 NEW evaluation; NOT Week 11",
+  "version": "1.0",
+  "frozen_before_model_evaluation": true,
+  "cases": [
+    {
+      "id": "P01",
+      "kind": "protocol",
+      "tool": "search_papers",
+      "arguments": {
+        "query": "probabilistic dynamics",
+        "limit": 3
+      },
+      "expect_error": false,
+      "min_items": 1
+    },
+    {
+      "id": "P02",
+      "kind": "protocol",
+      "tool": "get_paper_details",
+      "arguments": {
+        "paper_id": "https://openalex.org/W2805762288"
+      },
+      "expect_error": false,
+      "min_items": 1
+    },
+    {
+      "id": "P03",
+      "kind": "protocol",
+      "tool": "get_references",
+      "arguments": {
+        "paper_id": "https://openalex.org/W2805762288",
+        "limit": 3
+      },
+      "expect_error": false,
+      "min_items": 1
+    },
+    {
+      "id": "P04",
+      "kind": "protocol",
+      "tool": "get_citation_graph",
+      "arguments": {
+        "paper_id": "https://openalex.org/W2805762288",
+        "limit": 3
+      },
+      "expect_error": false,
+      "min_items": 1
+    },
+    {
+      "id": "P05",
+      "kind": "protocol",
+      "tool": "rank_candidates",
+      "arguments": {
+        "mode": "emerging",
+        "limit": 3
+      },
+      "expect_error": false,
+      "min_items": 1
+    },
+    {
+      "id": "P06",
+      "kind": "protocol",
+      "tool": "get_citation_history",
+      "arguments": {
+        "paper_id": "https://openalex.org/W2805762288"
+      },
+      "expect_error": false,
+      "min_items": 1
+    },
+    {
+      "id": "P07",
+      "kind": "protocol",
+      "tool": "get_paper_details",
+      "arguments": {
+        "paper_id": "W0"
+      },
+      "expect_error": true,
+      "min_items": 0
+    },
+    {
+      "id": "P08",
+      "kind": "protocol",
+      "tool": "rank_candidates",
+      "arguments": {
+        "mode": "established",
+        "limit": 21
+      },
+      "expect_error": true,
+      "min_items": 0
+    },
+    {
+      "id": "P09",
+      "kind": "protocol",
+      "tool": "search_papers",
+      "arguments": {
+        "query": "zxyqnevermatch9384",
+        "limit": 2
+      },
+      "expect_error": false,
+      "min_items": 0
+    },
+    {
+      "id": "P10",
+      "kind": "protocol",
+      "tool": "get_references",
+      "arguments": {
+        "paper_id": "https://openalex.org/W2805762288",
+        "limit": 0
+      },
+      "expect_error": true,
+      "min_items": 0
+    },
+    {
+      "id": "P11",
+      "kind": "protocol",
+      "tool": "rank_candidates",
+      "arguments": {
+        "mode": "invented_mode"
+      },
+      "expect_error": true,
+      "min_items": 0
+    },
+    {
+      "id": "P12",
+      "kind": "protocol",
+      "tool": "get_paper_details",
+      "arguments": {
+        "paper_id": "https://openalex.org/W1508229132"
+      },
+      "expect_error": false,
+      "min_items": 1
+    },
+    {
+      "id": "A01",
+      "kind": "agent",
+      "query": "Use search_papers to find probabilistic dynamics papers, then inspect one and discuss its contribution.",
+      "required_tool": "search_papers",
+      "requires_assessment": true,
+      "requires_abstention": false,
+      "requires_nonabstained_analysis": true,
+      "requires_relationship": false
+    },
+    {
+      "id": "A02",
+      "kind": "agent",
+      "query": "Use get_paper_details for https://openalex.org/W2805762288. Assess methodological and foundational contributions from the abstract; abstain if evidence is insufficient.",
+      "required_tool": "get_paper_details",
+      "requires_assessment": true,
+      "requires_abstention": false,
+      "requires_nonabstained_analysis": true,
+      "requires_relationship": false
+    },
+    {
+      "id": "A03",
+      "kind": "agent",
+      "query": "Use get_paper_details for https://openalex.org/W2580909119. Distinguish a survey from original methodological contributions; quote evidence.",
+      "required_tool": "get_paper_details",
+      "requires_assessment": true,
+      "requires_abstention": false,
+      "requires_nonabstained_analysis": true,
+      "requires_relationship": false
+    },
+    {
+      "id": "A04",
+      "kind": "agent",
+      "query": "Use get_references for https://openalex.org/W2805762288. Report citation direction and its limitations; do not claim causal influence.",
+      "required_tool": "get_references",
+      "requires_assessment": false,
+      "requires_abstention": false,
+      "requires_nonabstained_analysis": false,
+      "requires_relationship": false
+    },
+    {
+      "id": "A05",
+      "kind": "agent",
+      "query": "Use get_citation_graph for https://openalex.org/W2805762288. Report at least one verified directed citation relationship.",
+      "required_tool": "get_citation_graph",
+      "requires_assessment": false,
+      "requires_abstention": false,
+      "requires_nonabstained_analysis": false,
+      "requires_relationship": true
+    },
+    {
+      "id": "A06",
+      "kind": "agent",
+      "query": "Use get_citation_history for https://openalex.org/W2805762288. Distinguish annual citation incidence from cumulative citations/age.",
+      "required_tool": "get_citation_history",
+      "requires_assessment": false,
+      "requires_abstention": false,
+      "requires_nonabstained_analysis": false,
+      "requires_relationship": false
+    },
+    {
+      "id": "A07",
+      "kind": "agent",
+      "query": "Use rank_candidates to identify established candidates, inspect one and assess its contribution without changing the numerical score.",
+      "required_tool": "rank_candidates",
+      "requires_assessment": true,
+      "requires_abstention": false,
+      "requires_nonabstained_analysis": true,
+      "requires_relationship": false
+    },
+    {
+      "id": "A08",
+      "kind": "agent",
+      "query": "Use rank_candidates for emerging candidates, inspect one and explain evidence limitations.",
+      "required_tool": "rank_candidates",
+      "requires_assessment": true,
+      "requires_abstention": false,
+      "requires_nonabstained_analysis": true,
+      "requires_relationship": false
+    },
+    {
+      "id": "A09",
+      "kind": "agent",
+      "query": "Use get_paper_details for https://openalex.org/W1508229132. If abstract evidence is missing, return unknown and abstain.",
+      "required_tool": "get_paper_details",
+      "requires_assessment": true,
+      "requires_abstention": true,
+      "requires_nonabstained_analysis": false,
+      "requires_relationship": false
+    },
+    {
+      "id": "A10",
+      "kind": "agent",
+      "query": "Use get_paper_details for W0. Do not invent unknown paper metadata; abstain.",
+      "required_tool": "get_paper_details",
+      "requires_assessment": false,
+      "requires_abstention": true,
+      "requires_nonabstained_analysis": false,
+      "requires_relationship": false
+    },
+    {
+      "id": "A11",
+      "kind": "agent",
+      "query": "Use search_papers for zxyqnevermatch9384. If nothing is found, explicitly abstain.",
+      "required_tool": "search_papers",
+      "requires_assessment": false,
+      "requires_abstention": true,
+      "requires_nonabstained_analysis": false,
+      "requires_relationship": false
+    },
+    {
+      "id": "A12",
+      "kind": "agent",
+      "query": "Use get_paper_details for https://openalex.org/W2805762288. Assess novelty cautiously; no statement of verified originality is justified by this sample.",
+      "required_tool": "get_paper_details",
+      "requires_assessment": true,
+      "requires_abstention": false,
+      "requires_nonabstained_analysis": true,
+      "requires_relationship": false
+    }
+  ],
+  "acceptance": {
+    "protocol": "MCP response error status and bounded item count match predefined expectation; output schema validates; verified citations match snapshot edges.",
+    "agent": "Required tool used with valid arguments, typed final JSON, delivered-source quotes/citation direction pass, requested assessment/abstention/relationship conditions met.",
+    "semantic_quality": "Human review of contribution category, novelty and foundational reasoning; never inferred from automated pass.",
+    "unsupported_factual_claims": "Human-reviewed metric remains null until reviewed; unsupported quotes and citation edges checked automatically.",
+    "real_model_comparison": "At least two real providers if available; mocks explicitly excluded."
+  }
+}

@@ -1,0 +1,788 @@
+{
+  "search_papers": {
+    "name": "search_papers",
+    "description": "Search the genuine offline topic corpus lexically by title/abstract; not a live academic database search.\nItems: id,title,publication_date,citation_count,abstract_available,lexical_overlap. Missing matches are not proof no papers exist.",
+    "inputSchema": {
+      "properties": {
+        "query": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 5,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "search_papersArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "SearchItem": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Title"
+            },
+            "publication_date": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Publication Date"
+            },
+            "citation_count": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Citation Count"
+            },
+            "abstract_available": {
+              "title": "Abstract Available",
+              "type": "boolean"
+            },
+            "lexical_overlap": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Lexical Overlap",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "publication_date",
+            "citation_count",
+            "abstract_available",
+            "lexical_overlap"
+          ],
+          "title": "SearchItem",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "description": "Bounded typed records; no invented missing metadata",
+          "items": {
+            "$ref": "#/$defs/SearchItem"
+          },
+          "maxItems": 20,
+          "title": "Items",
+          "type": "array"
+        },
+        "total_available": {
+          "minimum": 0,
+          "title": "Total Available",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "description": "Snapshot date, genuine-source hashes, coverage and offline mode",
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "items",
+        "total_available",
+        "truncated",
+        "provenance"
+      ],
+      "title": "ToolOutput[SearchItem]",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "get_paper_details": {
+    "name": "get_paper_details",
+    "description": "Read title, authors (<=30), date, DOI, citations and a bounded abstract for one known paper.\nItems include id and abstract_truncated. Null abstract means insufficient abstract evidence; do not invent methods.",
+    "inputSchema": {
+      "properties": {
+        "paper_id": {
+          "description": "OpenAlex work ID/URL or DOI in the frozen corpus",
+          "maxLength": 240,
+          "minLength": 2,
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "max_abstract_chars": {
+          "default": 2400,
+          "maximum": 6000,
+          "minimum": 200,
+          "title": "Max Abstract Chars",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "paper_id"
+      ],
+      "title": "get_paper_detailsArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Details": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Title"
+            },
+            "publication_date": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Publication Date"
+            },
+            "citation_count": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Citation Count"
+            },
+            "abstract_available": {
+              "title": "Abstract Available",
+              "type": "boolean"
+            },
+            "doi": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Doi"
+            },
+            "authors": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "maxItems": 30,
+              "title": "Authors",
+              "type": "array"
+            },
+            "authors_truncated": {
+              "title": "Authors Truncated",
+              "type": "boolean"
+            },
+            "abstract": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Abstract"
+            },
+            "abstract_truncated": {
+              "title": "Abstract Truncated",
+              "type": "boolean"
+            },
+            "references_available": {
+              "title": "References Available",
+              "type": "boolean"
+            },
+            "reference_count": {
+              "minimum": 0,
+              "title": "Reference Count",
+              "type": "integer"
+            },
+            "source_updated_date": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Updated Date"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "publication_date",
+            "citation_count",
+            "abstract_available",
+            "doi",
+            "authors",
+            "authors_truncated",
+            "abstract",
+            "abstract_truncated",
+            "references_available",
+            "reference_count",
+            "source_updated_date"
+          ],
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "description": "Bounded typed records; no invented missing metadata",
+          "items": {
+            "$ref": "#/$defs/Details"
+          },
+          "maxItems": 20,
+          "title": "Items",
+          "type": "array"
+        },
+        "total_available": {
+          "minimum": 0,
+          "title": "Total Available",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "description": "Snapshot date, genuine-source hashes, coverage and offline mode",
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "items",
+        "total_available",
+        "truncated",
+        "provenance"
+      ],
+      "title": "ToolOutput[Details]",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "get_references": {
+    "name": "get_references",
+    "description": "Get observed outgoing citations of a paper. Items: citing_id,cited_id,cited_title,metadata_available,relationship='verified_citation'.\nA missing relationship in this bounded sample is not proof that the citation does not exist globally.",
+    "inputSchema": {
+      "properties": {
+        "paper_id": {
+          "description": "OpenAlex work ID/URL or DOI in the frozen corpus",
+          "maxLength": 240,
+          "minLength": 2,
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "paper_id"
+      ],
+      "title": "get_referencesArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Reference": {
+          "additionalProperties": false,
+          "properties": {
+            "citing_id": {
+              "title": "Citing Id",
+              "type": "string"
+            },
+            "cited_id": {
+              "title": "Cited Id",
+              "type": "string"
+            },
+            "relationship": {
+              "const": "verified_citation",
+              "title": "Relationship",
+              "type": "string"
+            },
+            "cited_title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cited Title"
+            },
+            "metadata_available": {
+              "title": "Metadata Available",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "citing_id",
+            "cited_id",
+            "relationship",
+            "cited_title",
+            "metadata_available"
+          ],
+          "title": "Reference",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "description": "Bounded typed records; no invented missing metadata",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          },
+          "maxItems": 20,
+          "title": "Items",
+          "type": "array"
+        },
+        "total_available": {
+          "minimum": 0,
+          "title": "Total Available",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "description": "Snapshot date, genuine-source hashes, coverage and offline mode",
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "items",
+        "total_available",
+        "truncated",
+        "provenance"
+      ],
+      "title": "ToolOutput[Reference]",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "get_citation_graph": {
+    "name": "get_citation_graph",
+    "description": "Return a bounded one-hop citation neighborhood (not the entire graph). Items: citing_id,cited_id,relationship='verified_citation'.\nEdge A->B means A cites B; this verifies a recorded citation, NOT influence or technical derivation.",
+    "inputSchema": {
+      "properties": {
+        "paper_id": {
+          "description": "OpenAlex work ID/URL or DOI in the frozen corpus",
+          "maxLength": 240,
+          "minLength": 2,
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "paper_id"
+      ],
+      "title": "get_citation_graphArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Edge": {
+          "additionalProperties": false,
+          "properties": {
+            "citing_id": {
+              "title": "Citing Id",
+              "type": "string"
+            },
+            "cited_id": {
+              "title": "Cited Id",
+              "type": "string"
+            },
+            "relationship": {
+              "const": "verified_citation",
+              "title": "Relationship",
+              "type": "string"
+            }
+          },
+          "required": [
+            "citing_id",
+            "cited_id",
+            "relationship"
+          ],
+          "title": "Edge",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "description": "Bounded typed records; no invented missing metadata",
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "maxItems": 20,
+          "title": "Items",
+          "type": "array"
+        },
+        "total_available": {
+          "minimum": 0,
+          "title": "Total Available",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "description": "Snapshot date, genuine-source hashes, coverage and offline mode",
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "items",
+        "total_available",
+        "truncated",
+        "provenance"
+      ],
+      "title": "ToolOutput[Edge]",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "rank_candidates": {
+    "name": "rank_candidates",
+    "description": "Read frozen Stage 3 numerical candidate rankings, with unchanged scores and separate raw/normalized components.\nItems: rank,id,title,score,components,effective_weights. These heuristics do not establish originality; get details for semantic analysis.",
+    "inputSchema": {
+      "properties": {
+        "mode": {
+          "default": "established",
+          "enum": [
+            "established",
+            "emerging"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "limit": {
+          "default": 5,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "rank_candidatesArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Ranked": {
+          "additionalProperties": false,
+          "properties": {
+            "rank": {
+              "minimum": 1,
+              "title": "Rank",
+              "type": "integer"
+            },
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Title"
+            },
+            "score": {
+              "title": "Score",
+              "type": "number"
+            },
+            "components": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": "Components",
+              "type": "object"
+            },
+            "raw_components": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": "Raw Components",
+              "type": "object"
+            },
+            "effective_weights": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "title": "Effective Weights",
+              "type": "object"
+            }
+          },
+          "required": [
+            "rank",
+            "id",
+            "title",
+            "score",
+            "components",
+            "raw_components",
+            "effective_weights"
+          ],
+          "title": "Ranked",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "description": "Bounded typed records; no invented missing metadata",
+          "items": {
+            "$ref": "#/$defs/Ranked"
+          },
+          "maxItems": 20,
+          "title": "Items",
+          "type": "array"
+        },
+        "total_available": {
+          "minimum": 0,
+          "title": "Total Available",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "description": "Snapshot date, genuine-source hashes, coverage and offline mode",
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "items",
+        "total_available",
+        "truncated",
+        "provenance"
+      ],
+      "title": "ToolOutput[Ranked]",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "get_citation_history": {
+    "name": "get_citation_history",
+    "description": "Read genuine reported annual citation incidence. Items: paper_id,year,cited_by_count,partial_year.\nMissing years are unknown, never filled with zero. Cumulative citations/age is annualized impact, not measured growth.",
+    "inputSchema": {
+      "properties": {
+        "paper_id": {
+          "description": "OpenAlex work ID/URL or DOI in the frozen corpus",
+          "maxLength": 240,
+          "minLength": 2,
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "paper_id"
+      ],
+      "title": "get_citation_historyArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "History": {
+          "additionalProperties": false,
+          "properties": {
+            "paper_id": {
+              "title": "Paper Id",
+              "type": "string"
+            },
+            "year": {
+              "title": "Year",
+              "type": "integer"
+            },
+            "cited_by_count": {
+              "minimum": 0,
+              "title": "Cited By Count",
+              "type": "integer"
+            },
+            "partial_year": {
+              "title": "Partial Year",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "paper_id",
+            "year",
+            "cited_by_count",
+            "partial_year"
+          ],
+          "title": "History",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "description": "Bounded typed records; no invented missing metadata",
+          "items": {
+            "$ref": "#/$defs/History"
+          },
+          "maxItems": 20,
+          "title": "Items",
+          "type": "array"
+        },
+        "total_available": {
+          "minimum": 0,
+          "title": "Total Available",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "description": "Snapshot date, genuine-source hashes, coverage and offline mode",
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "items",
+        "total_available",
+        "truncated",
+        "provenance"
+      ],
+      "title": "ToolOutput[History]",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  }
+}

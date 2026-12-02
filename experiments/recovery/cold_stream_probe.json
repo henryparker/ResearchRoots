@@ -1,0 +1,32 @@
+{
+  "time_utc": "2026-12-02T04:02:59.987992+00:00",
+  "request": {
+    "model": "qwen3:1.7b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "In one short sentence, explain why a citation count does not establish scientific originality."
+      }
+    ],
+    "stream": true,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_ctx": 8192,
+      "num_predict": 128
+    }
+  },
+  "conditions": "Model explicitly unloaded before request; VM/services running; small independent one-sentence probe.",
+  "ttft_content_s": 2.0150537500012433,
+  "complete_s": 3.076231333994656,
+  "text": "A citation count does not establish scientific originality because it measures how often others have cited a work, not the novelty or quality of the original research.",
+  "usage": {
+    "prompt_eval_count": 33,
+    "eval_count": 31,
+    "load_duration": 1795999292,
+    "prompt_eval_duration": 193831000,
+    "eval_duration": 1072643000,
+    "total_duration": 3073506709
+  }
+}

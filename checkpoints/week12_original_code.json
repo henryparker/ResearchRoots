@@ -1,0 +1,11 @@
+{
+  "functions_sha256": "77570ab2e51165e3616c5a7ab9af52846ce31ee583fbd6e14359ba558404c0b6",
+  "CONFIG": {
+    "batching": "continuous",
+    "max_batch": 128,
+    "prefix_cache": true,
+    "weight_bits": 8,
+    "kv_bits": 16,
+    "replicas": 1
+  }
+}

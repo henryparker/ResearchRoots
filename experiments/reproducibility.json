@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-01T21:44:35.533298-05:00",
+  "unit_test_exit_code": 0,
+  "test_log": "experiments/test_results.txt",
+  "separate_process_offline_runs": [
+    "experiments/verified_20261201_214433_343294_a",
+    "experiments/verified_20261201_214433_343294_b"
+  ],
+  "byte_identical_artifacts_sha256": {
+    "papers.json": "915e656af2b8bc045bb3091d04ea171b40d27d917418453ab1f5a6f040014b46",
+    "citation_graph.json": "05df9f527ad7ad1e0ca0493293c3fdb8d3a4e6016de4486cf67c4239f2f34113",
+    "citation_graph.graphml": "c65c2981bc1a1a4084837d737770b115187fc2680226b69cd3037528e3ce3185",
+    "established_roots.json": "22c80b12f0bcf0e00a311e04346500c338ada185749ab001cf939252c91bc6d7",
+    "emerging_roots.json": "33f42cbc0666b32d49a1fc736b62b018369953f9602799bba18e482736ac327e",
+    "scoring_components.json": "b1aae6c5d612929da27c6c055a31be84a7cf808109c79fd0b94c70378e52e54f",
+    "graph_statistics.json": "348fdc377cecab1221012f88ad9e2154f5c88d17c152ee2693cb54f4bda60be1",
+    "family_diagnostics.json": "c14d2cff8ef8e4a17ba720c306c2cdef6ad7824af69c689c5fd869fcc3fb933a"
+  },
+  "offline_seconds": [
+    0.663389,
+    0.862169
+  ],
+  "network_requests": [
+    0,
+    0
+  ],
+  "source_sha256": {
+    "src/researchroots/__init__.py": "dc9de80a4ec1d54a1b79f2b1ad3395a2088d9eb6080f3564281e089096bd2785",
+    "src/researchroots/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/researchroots/cli.py": "ec955b28bc5a2fb2424fffdb04cd88a7cb01f1aa3a0575312a0d6d511f1ce4b8",
+    "src/researchroots/client.py": "9c43ac23e114b115df7a7ea3095ea87ae5ff94ce00de4a01ee603942b22ef343",
+    "src/researchroots/graph.py": "b047245301129daabc999bacfd71f0beb05ef481ed71135759a4a3f4423e191a",
+    "src/researchroots/interfaces.py": "4bb09f0b3f9c7614b93f3d031c5538a615c3c11285dbd0a19befa7c106f1a828",
+    "src/researchroots/models.py": "10245c4ae84a471d7e021936cba3da7adcd6e993d60cb5e3ce3c5c10cc160416",
+    "src/researchroots/ranking.py": "64ab33b8879385c17978c448ad3ba8c534780ae7b33510d86abfe2bf07cf36a6",
+    "src/researchroots/validation.py": "746f4d5f4d69a4c3c79ddf8846205d241e0278b6be277c3f0492fbdf71ca644f"
+  }
+}
