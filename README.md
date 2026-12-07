@@ -1,117 +1,79 @@
-# ResearchRoots — Stage 3
+# ResearchRoots
 
-A local, explainable **seminal-paper candidate discovery** MVP. Established Roots combines citations, internal citation-graph PageRank and age-normalized impact. Emerging Roots separately ranks recent candidates. Neither ranking proves originality, causality or future scientific impact. No LLM, MCP server, dashboard, Docker stack, GPU or paid service is required or implemented.
+A free, interactive research-literature explorer. Enter a research topic, retrieve papers
+from OpenAlex, see **Established Roots** and **Emerging Roots** rankings and an interactive
+citation graph, open paper details and citation history, and (optionally) ask an LLM for an
+evidence-checked summary or a relationship analysis. Verified citations always come from
+OpenAlex data; anything the model writes is labelled as inferred.
 
-## Install and run
+Runs fully offline with the frozen 200-paper model-based RL snapshot, with no API key.
+Running cost: $0. Only free tiers are used, and nothing upgrades automatically.
 
-Python 3.10+ (validated on Python 3.14.6). NetworkX 3.6.1 is the only runtime dependency; unittest is built in. From this repository:
+Module layout and interfaces: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -e .
-.venv/bin/python -m unittest discover -s tests -v
-.venv/bin/researchroots --help
-```
-
-Live metadata retrieval (use a new output directory each time):
+## Run locally (conda)
 
 ```bash
-.venv/bin/researchroots \
-  --topic 'model-based reinforcement learning' \
-  --max-papers 200 --mode both \
-  --config config/default.json \
-  --cache-dir data/cache --output-dir experiments/my_live_run
+conda env create -f environment.yml      # once; Python 3.12, env name "researchroots"
+conda activate researchroots
+copy .env.example .env                   # Windows (macOS/Linux: cp); optional, defaults work
+python -m researchroots.app              # -> http://127.0.0.1:8000
 ```
 
-Defaults: quoted phrase in titles/abstracts; round-robin relevance, citation-count and publication-date search streams. `--search-scope fulltext --match terms` reproduces the broader, noisier search policy. `--sampling relevance` disables the other streams. No family/paper names are inserted into these queries. Search matching is delegated to OpenAlex, not a guaranteed topicality test.
-
-Replay the shipped genuine snapshot without any network or credentials:
+If PowerShell was not set up with `conda init powershell`, `conda activate` may not change PATH.
+This works without activating anything:
 
 ```bash
-.venv/bin/researchroots \
-  --topic 'model-based reinforcement learning' \
-  --max-papers 200 --mode both --offline \
-  --config config/default.json \
-  --cache-dir data/snapshots/mbrl_2026-12-02 \
-  --output-dir experiments/my_offline_replay
+conda run -n researchroots --no-capture-output python -m researchroots.app
 ```
 
-Do not reuse an existing nonempty output directory: experiments are never silently overwritten. `--refresh` fetches fresh responses into the cache; preserve the old experiment's snapshot_cache first. Default behavior reuses existing cached responses indefinitely and reports their dates; it does not pretend they are fresh. `--max-requests` bounds all attempted HTTP calls including retries (default 20). No paid endpoints, account creation or prepaid top-ups are performed.
+Tests: `python -m unittest discover -s tests`
 
-Optional credentials: `export OPENALEX_API_KEY=...` with your own verified free key. Never commit it; .env.example is documentation, not automatically loaded. Key travels in an Authorization header, never in cached URLs. The December 1, 2026 [authentication docs](https://help.openalex.org/api/authentication/) allow anonymous first-page queries and require a verified key for cursor continuation. The client starts authenticated pagination at cursor `*`, follows next_cursor and detects repeats. Offline replay of keyed cached pages needs no key. Without a key, each stream is limited to its first 100 results; fewer than the requested unique count may be available. Current [budgets/limits](https://help.openalex.org/api/llm-quick-reference/) must be checked on the user's account; the client spaces requests, honors Retry-After up to 60 s, bounds retries for 429/5xx/network failure, and stops on authentication errors rather than inventing credentials. It never prints response bodies or secret headers as errors.
+Without conda: `python -m venv .venv`, activate it, then `pip install -r requirements.lock -e .` (Python 3.11 or newer).
 
-## Structure
+## Run with Docker
 
-```text
-src/researchroots/
-  client.py       OpenAlex requests, pagination, retries and raw-response cache
-  models.py       parsing, abstract reconstruction and stable-ID deduplication
-  graph.py        NetworkX citation graph, PageRank and coverage statistics
-  ranking.py      separate Established/Emerging scoring functions
-  validation.py   title-family diagnostics, separate from scores/retrieval
-  cli.py          pipeline, exports and provenance
-  interfaces.py   Stage 4 Protocol contracts only
-tests/            unit tests; fixtures explicitly synthetic, test use only
-config/           checked JSON ranking configuration
-data/cache/       working cache (ignored by Git)
-data/snapshots/   genuine frozen OpenAlex responses for offline reproduction
-experiments/      actual runs, snapshot caches, validation report and test log
+```bash
+docker compose up --build                # -> http://127.0.0.1:8000
 ```
 
-## Data, identifiers and missingness
+One image, one service. The same image runs on any container host: set the environment
+variables below in the host's dashboard. The app listens on `$PORT`.
 
-Each normalized paper has OpenAlex ID, DOI where available, title, authors, publication date, cumulative cited_by_count, reconstructed abstract, referenced works, reported yearly citation counts and source update date. Unknown dates/counts/abstracts stay null, not fabricated zeros. Repeated DOI or OpenAlex IDs are unioned, including transitive aliases. One entire newest source record wins; citation counts from different versions are not added. Distinct preprint/journal records with no shared identifier may remain separate. Rejected records and deduplication counts are exported.
+## Configuration (.env or environment variables)
 
-The cache stores the exact parsed API JSON, retrieval timestamp, request URL and SHA-256 integrity digest. Snapshots used by each experiment are copied into its own snapshot_cache. summary.json includes exact queries, software versions, data hashes, configuration, network/cache counts, missingness, elapsed time and warnings. Default scoring date is the **UTC snapshot date**, fixed for offline replay; the observed run was December 1 Eastern / December 2 UTC. `--as-of` may be later, but cannot predate the data snapshot, since current citation totals are not historical backtest observations. Keep Python/dependency versions pinned for exact replay; summaries intentionally differ in elapsed time and cache counters.
+| Variable | Values | Default |
+|---|---|---|
+| `DATA_PROVIDER` | `snapshot` (frozen MBRL) / `openalex` (live search) | `snapshot` |
+| `MAX_PAPERS` | papers shown (snapshot) / retrieved (live), 10–200 | `50` |
+| `OPENALEX_API_KEY` | optional; without it each keyword returns its first result pages only | empty |
+| `LLM_PROVIDER` | `none` / `ollama` / `groq` / `gemini` | `none` |
+| `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | local Ollama | `http://localhost:11434`, `qwen3:1.7b` |
+| `GROQ_API_KEY`, `GROQ_MODEL` | Groq free tier | empty, `llama-3.1-8b-instant` |
+| `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FREE_CONFIRMED` | Gemini free tier (also needs `config/gemini_quota.json`) | empty |
+| `HOST`, `PORT`, `STATE_DIR` | server binding and runtime state folder | `127.0.0.1`, `8000`, `./state` |
 
-## Graph semantics
+With missing keys the app still starts. Live search falls back to the snapshot with a visible
+notice, and AI buttons explain that AI is disabled instead of producing an answer.
 
-Edge **A → B means A cites B**. Retrieved papers have `retrieved=true`; external referenced IDs are explicit stub nodes with no invented metadata. Self-references are omitted and counted. External nodes are exported but not expanded by extra API requests.
+## Enabling the optional services
 
-Ranking PageRank runs on the retrieved **induced** subgraph only, not on unknown outgoing links of external stubs. It estimates importance within this sample, not global field influence. A pure-Python power iteration on the NetworkX graph avoids scipy/numpy dependencies; sorted accumulation makes separate-process results deterministic:
+1. **OpenAlex live search**: set `DATA_PROVIDER=openalex`, or pick "Live OpenAlex" in the page. An API key (free) is optional.
+2. **Local LLM**: install [Ollama](https://ollama.com), `ollama pull qwen3:1.7b`, set `LLM_PROVIDER=ollama`. In Docker the app reaches the host at `host.docker.internal`.
+3. **Free cloud LLM**: create a Groq key without adding a payment method, set `LLM_PROVIDER=groq` and `GROQ_API_KEY`.
+4. **Cloud deployment (Render Free)**: New → Web Service → this repo → Docker runtime, no payment method. Set the variables above. Render provides `PORT`. Free instances sleep after 15 minutes idle, so the first request after that is slow.
 
-`P(v) = (1-d)/N + d * [sum(P(u)/out_degree(u), u→v) + dangling_mass/N]`, `d=0.85`.
+## Reproducing existing results
 
-Convergence uses total L1 change <1e-12, max 1000 iterations. Teleport and dangling distributions are uniform. A two-node analytic test checks that the cited node gets about .6491 and the citing node .3509. In-degree counts observed incoming citations in the sample; OpenAlex citation_count is global source metadata, a different quantity. Coverage is internal observed edges / all observed reference edges, not all references ever published or all incoming citations.
+```bash
+# Frozen ranking replay (no network); compare with experiments/reproducibility.json
+python -m researchroots --topic "model-based reinforcement learning" --max-papers 200 --mode both --offline \
+  --config config/default.json --cache-dir data/snapshots/mbrl_2026-12-02 --output-dir experiments/replay_<date>
 
-## Mathematical rankings
+# Frozen 12-task agent evaluation (evaluation/cases.json, unchanged checker)
+researchroots-agent protocol-test --output-dir experiments/protocol_<date>
+researchroots-agent evaluate --provider local --output-dir experiments/native_<date>
+researchroots-agent evaluate --provider local --pipeline compact --output-dir experiments/compact_<date>
+```
 
-Let `C` be cumulative source citations, `a = days_since_publication/365.25`, and `I=C/max(1,a)`. **I is annualized cumulative impact, NOT measured citation growth.** The one-year floor reduces newborn-paper explosions. For nonnegative component x within the eligible ranking cohort:
-
-`L(x) = log(1 + max(0,x)) / log(1 + max_cohort(max(0,x)))`.
-
-If the maximum is zero, normalized known values are zero; unknowns remain null. The normalization is sample-dependent and scores are not comparable across different retrieved corpora.
-
-- **Established:** `S = .45 L(C) + .35 L(P) + .20 L(I)`.
-- **Emerging:** eligibility requires known nonfuture date, age <=5 years and >=3 citations. Recency `R=2^(-a/2)`. `S = .35 R + .50 L(I) + .15 L(max(0,g))`.
-- Historical growth `g=(Y[t-1]-Y[t-2])/max(1,Y[t-2])` uses **two explicitly reported consecutive complete calendar years** of annual citation incidence from counts_by_year; absent years are not zero-filled. Current-year counts are excluded. Negative g is preserved raw, clipped to zero only for scoring. These are retrospective citation-history counts as retrieved now, not archived data available at that past date.
-- For each paper, unavailable components receive zero weight and remaining configured weights renormalize to sum to one. Effective weights are exported. If growth is unavailable, the default emerging weights become .35/.85 and .50/.85. Differing evidence availability can affect comparability; inspect components rather than treating scores as calibrated probabilities.
-- Established permits unknown dates using available components; future-dated papers are excluded from both rankings. Emerging rejects unknown dates/counts. Both modes can rank the same paper. Ties break by stable ID. No arbitrary title/author/family bonuses exist.
-
-Settings, half-life, eligibility and weights are configurable in config/default.json and validated. Defaults are illustrative, not tuned against a seminal-paper gold set.
-
-## Outputs and actual validation
-
-Each run exports papers.json; citation_graph.json and .graphml; established_roots and emerging_roots in JSON/CSV; scoring_components.json; graph_statistics.json; family_diagnostics.json; summary.json; and snapshot_cache/. JSON is canonical; CSV strings that might trigger spreadsheet formulas are escaped.
-
-See experiments/VALIDATION.md for exact top 10s, actual retrieval provenance, timing, family gaps and replay checks. The primary scoped run retrieved 200 unique papers, 500 internal citation edges and 5,182 external reference nodes; 36 papers qualify as Emerging. TD-MPC2 appears, but canonical PlaNet, Dreamer and TD-MPC were not found in this sample. Name-only “Dreamer” matches are labeled ambiguous. Family checks are diagnostics, never inclusion criteria or score adjustments. Synthetic unit fixtures are not mixed into these experiments.
-
-## Limits and Stage 4 boundary
-
-Search and small-sample graph coverage are the main risks. Surveys, indirect matches and high-citation application papers can outrank original methods. A five-year emerging window is a configurable convention; growth cohorts can lag by a year. No semantic assessment, expert-labelled ranking quality, retraction filtering, causal idea lineage or future-impact claim is implemented. The snapshot is not a historical backtest.
-
-Stage 4 should implement the Protocols in interfaces.py with ID-linked evidence, then add read-only MCP wrappers around these existing modules, a dated expert evaluation set, Gemini/local-provider adapters and a dashboard consuming the exported JSON. Docker is a later packaging layer. These components intentionally do not exist yet. Neighboring Week12 files are not used or modified.
-
-## Stage 4 extension
-
-The Stage 3 description above records the frozen numerical baseline. Stage 4 now adds a genuine official-SDK MCP server, bounded provider-independent agent, evidence schemas and a new 24-case evaluation protocol. See [STAGE4_RUN.md](STAGE4_RUN.md), [STAGE4_REPORT.md](STAGE4_REPORT.md) and [evaluation/PROTOCOL.md](evaluation/PROTOCOL.md). Install the optional `agent` extra with the pinned Stage 4 lock file.
-
-The core source algorithms, genuine snapshots and original validation artifacts are unchanged; checkpoints/ contains a restorable archive and original Git-state/file-hash manifest. Real Gemini access and the proposed local Qwen runtime/model are not available yet. Mock runs validate software only. No Stage 4 results should be relabeled as Week 11 harness evidence.
-
-## Current deployment checkpoint (Stage 4.1–6)
-
-See [STAGE41_6_REPORT.md](STAGE41_6_REPORT.md) for genuine Qwen evaluation, cold starts and failed recovery results. Historical Stage 3/4 reports remain as dated records. Current local container guide: [DEPLOYMENT_RUN.md](DEPLOYMENT_RUN.md); start with `sh scripts/compose.sh up -d --build` after Docker/Ollama prerequisites. Gemini free-only access and account quotas remain blocked; no paid APIs were called. Qwen passed 2/12 frozen agent tasks, so it is not a reliable semantic fallback yet.
-
-## December2 improvement sprint
-
-[SPRINT_REPORT.md](SPRINT_REPORT.md) compares the preserved2/12 Qwen baseline with a separate11/12 compact fallback (5/6 semantic cases; human category review pending). POST /compact is opt-in; the primary agent/providers/frozen evaluator are unchanged. New real cold local three-task workflow completed in20.939s. Gemini access/account quotas and original Week11 evidence remain unavailable; selfcheck remains53/55.
+Never reuse an output directory. Historical reports and scripts are kept unchanged in `docs/archive/`.
