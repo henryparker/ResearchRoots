@@ -26,7 +26,7 @@ def settings():
         "ollama_base_url": env("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
         "ollama_model": env("OLLAMA_MODEL", "qwen3:1.7b"),
         "groq_api_key": env("GROQ_API_KEY"),
-        "groq_model": env("GROQ_MODEL", "llama-3.1-8b-instant"),
+        "groq_model": env("GROQ_MODEL", "openai/gpt-oss-20b"),
         "gemini_api_key": env("GEMINI_API_KEY") or env("GOOGLE_API_KEY"),
         "gemini_model": env("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         "gemini_free_confirmed": env("GEMINI_FREE_CONFIRMED") == "1",

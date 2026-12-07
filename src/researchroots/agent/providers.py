@@ -164,7 +164,7 @@ class OllamaProvider(HTTPProvider):
 class GroqProvider(HTTPProvider):
     """Groq free tier through its OpenAI-compatible API. Never called without a key."""
     name="groq"
-    def __init__(self,model="llama-3.1-8b-instant",**kwargs):
+    def __init__(self,model="openai/gpt-oss-20b",**kwargs):
         super().__init__(**kwargs);self.model=model
         self.key=os.getenv("GROQ_API_KEY")
         if not re.fullmatch(r"[a-zA-Z0-9._/:-]+",model):raise ValueError("invalid model identifier")
@@ -178,6 +178,7 @@ class GroqProvider(HTTPProvider):
                 native.append({"role":"assistant","content":m["content"] or None,"tool_calls":[{"id":c.get("id") or c["name"],"type":"function","function":{"name":c["name"],"arguments":json.dumps(c["arguments"])}} for c in m["calls"]]})
             else:native.append({"role":m["role"],"content":m["content"]})
         body={"model":self.model,"messages":native,"temperature":0,"max_tokens":2048}
+        if self.model.startswith("openai/gpt-oss"):body["reasoning_effort"]="low"  # keep hidden reasoning short so the answer fits
         if tools:body["tools"]=[{"type":"function","function":{"name":t["name"],"description":t["description"],"parameters":t["inputSchema"]}} for t in tools]
         payload,elapsed=await self.request("https://api.groq.com/openai/v1/chat/completions",body,{"Authorization":"Bearer "+self.key})
         msg=(payload.get("choices") or [{}])[0].get("message",{})
