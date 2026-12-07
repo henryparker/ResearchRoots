@@ -36,7 +36,7 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
     def log(event,**fields):
         row={"run_id":run_id,"time":datetime.now(timezone.utc).isoformat(),"event":event,**fields}
         trace.append(row)
-        with (out/"trace.jsonl").open("a") as f:f.write(json.dumps(row,ensure_ascii=False)+"\n")
+        with (out/"trace.jsonl").open("a",encoding="utf-8") as f:f.write(json.dumps(row,ensure_ascii=False)+"\n")
     messages=[{"role":"system","content":SYSTEM},{"role":"user","content":query}]
     log("start",query=query,provider=provider.name,model=provider.model,mock_software_test=provider.name=="mock")
     try:
@@ -117,5 +117,5 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
              "input_tokens":sum(u.get("input_tokens") or 0 for u in usage) if usage and all(u.get("input_tokens") is not None for u in usage) else None,
              "output_tokens":sum(u.get("output_tokens") or 0 for u in usage) if usage and all(u.get("output_tokens") is not None for u in usage) else None,
              "usage_per_call":usage,"provider_events":events}
-    (out/"result.json").write_text(json.dumps({"answer":answer,"metrics":metrics},indent=2,ensure_ascii=False)+"\n")
+    (out/"result.json").write_text(json.dumps({"answer":answer,"metrics":metrics},indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     return {"answer":answer,"metrics":metrics,"calls":calls}

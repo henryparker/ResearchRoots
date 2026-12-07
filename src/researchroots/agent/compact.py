@@ -81,7 +81,7 @@ async def run_compact(query,provider,output_dir,corpus_file=None,**unused):
     out.mkdir(parents=True,exist_ok=True);start=time.monotonic();run_id=str(uuid.uuid4())
     calls=[];usage=[];observed={'papers':{},'edges':set()};answer=None;failure=None;rankings=None;degraded=None;model_calls=0
     def log(event,**kw):
-        with (out/'trace.jsonl').open('a') as f:f.write(json.dumps({'run_id':run_id,'time':datetime.now(timezone.utc).isoformat(),'event':event,**kw},ensure_ascii=False)+'\n')
+        with (out/'trace.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps({'run_id':run_id,'time':datetime.now(timezone.utc).isoformat(),'event':event,**kw},ensure_ascii=False)+'\n')
     log('start',query=query,mode='separate compact deterministic fallback',model=provider.model)
     try:
         async with asyncio.timeout(55):
@@ -154,5 +154,5 @@ async def run_compact(query,provider,output_dir,corpus_file=None,**unused):
              'provider_latencies_s':[u['latency_s'] for u in usage],'ttft_s':None,'input_tokens':sum(u.get('input_tokens') or 0 for u in usage),'output_tokens':sum(u.get('output_tokens') or 0 for u in usage),'usage_per_call':usage,'provider_events':[],
              'workflow':'deterministic MCP pipeline; tool validity is workflow validity, not LLM-selected tool capability','degraded_numerical_only':degraded is not None,'inference_settings':'compact mode 2048 context/512 output; deliberately different from baseline, not a controlled model-only comparison'}
     result={'answer':answer,'metrics':metrics,'degraded_result':degraded}
-    (out/'result.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+    (out/'result.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     return result|{'calls':calls}
