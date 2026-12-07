@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResearchRoots</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%232a7f7a%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo"><span class="dot"></span>ResearchRoots</div>
+  <form id="explore-form" class="search">
+    <input id="topic" value="model-based reinforcement learning" maxlength="200" aria-label="Research topic">
+    <select id="source" aria-label="Data source"><option value="snapshot">Frozen snapshot</option><option value="openalex">Live OpenAlex</option></select>
+    <label class="papers">Papers <input id="max-papers" type="range" min="10" max="200" step="10" value="50"><output id="max-out">50</output></label>
+    <button type="button" id="toggle-keywords" class="link">Keywords</button>
+    <button type="submit" class="primary">Explore</button>
+  </form>
+  <div class="status-line"><span id="data-badge"></span><span id="ai-badge"></span></div>
+</header>
+<div id="keyword-panel" class="keyword-panel hidden">
+  <textarea id="keywords" rows="2" placeholder="Search keywords for live search, one per line (default: the topic)"></textarea>
+  <button type="button" id="suggest">Suggest with AI</button>
+</div>
+
+<div class="subbar">
+  <div id="corpus-title" class="corpus-title"></div>
+  <div class="tabs"><button data-list="established" class="active">Established Roots</button><button data-list="emerging">Emerging Roots</button></div>
+  <nav><button data-page="explore" class="active">Graph</button><button data-page="agent">Agent</button><button data-page="evaluation">Evaluation</button><button data-page="status">Status</button></nav>
+</div>
+<div id="notice" class="notice hidden"></div>
+
+<main id="page-explore" class="page explore">
+  <aside class="list-pane">
+    <input id="filter" class="filter" placeholder="Filter papers in this corpus">
+    <ol id="ranking" class="papers-list"></ol>
+  </aside>
+  <section class="graph-pane">
+    <div id="graph"></div>
+    <div class="graph-foot"><span id="graph-info"></span>
+      <div class="legend"><span id="year-min"></span><i class="ramp"></i><span id="year-max"></span><small>size = citations · opacity = ranking score</small></div></div>
+  </section>
+  <aside class="detail-pane" id="details"><p class="muted">Select a paper.</p></aside>
+</main>
+
+<main id="page-agent" class="page hidden">
+  <div class="sheet">
+    <h2>MCP research agent</h2>
+    <p class="muted">The agent calls the six read-only MCP tools over the corpus currently shown. It needs an LLM provider (LLM_PROVIDER).</p>
+    <textarea id="agent-query" rows="3">Find an established candidate and assess its contribution from its abstract.</textarea>
+    <div class="row"><select id="agent-mode"><option value="native">Native tool-calling agent</option><option value="compact">Compact pipeline (local Qwen)</option></select>
+      <button id="agent-run" class="primary">Run agent</button></div>
+    <pre id="agent-out" class="output"></pre>
+  </div>
+</main>
+<main id="page-evaluation" class="page hidden"><div class="sheet" id="evaluation"></div></main>
+<main id="page-status" class="page hidden"><div class="sheet" id="status"></div></main>
+
+<script src="vendor/cytoscape.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

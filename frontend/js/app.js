@@ -1,0 +1,290 @@
+// ResearchRoots frontend: plain JavaScript, no build step. All data comes from /api.
+const state = { corpus: null, list: "established", selected: null, compare: null, cy: null, status: null };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (x, d = 3) => (x === null || x === undefined ? "–" : Number(x).toFixed(d));
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+  if (!res.ok && !data.ai_enabled && data.error) throw new Error(data.message || data.error);
+  return data;
+}
+
+function notice(text) { $("notice").textContent = text || ""; $("notice").classList.toggle("hidden", !text); }
+
+// ---------- corpus, list, graph ----------
+const RAMP = [[214, 233, 231], [14, 79, 75]];  // light (old) -> dark (new), matches the CSS legend
+const yearColor = (t) => `rgb(${RAMP[0].map((a, i) => Math.round(a + (RAMP[1][i] - a) * t)).join(",")})`;
+const nodeOf = (id) => state.corpus.graph.nodes.find((n) => n.id === id);
+
+function showCorpus(data, keepSelection = false) {
+  state.corpus = data;
+  if (!keepSelection) { state.selected = null; state.compare = null; }
+  const p = data.provenance;
+  const source = p.mode === "live" ? "Live OpenAlex" : `Frozen snapshot · ${data.as_of}`;
+  $("corpus-title").innerHTML = `${esc(data.topic)}<small>${esc(source)} · top ${Math.min(data.shown, data.corpus_size)} of ${data.corpus_size} papers</small>`;
+  $("data-badge").textContent = p.mode === "live" ? "Data: live" : "Data: snapshot";
+  notice(data.fallback ? data.notice : "");
+  renderList(); renderGraph();
+  if (!keepSelection || !state.selected) $("details").innerHTML = '<p class="muted">Select a paper in the list or graph.</p>';
+}
+
+function renderList() {
+  const rows = state.corpus[state.list];
+  $("ranking").innerHTML = rows.length ? rows.map((r) => {
+    const n = nodeOf(r.id) || {};
+    return `<li data-id="${esc(r.id)}" class="${r.id === state.selected ? "selected" : ""}">
+      <span class="rank">#${r.rank}</span> <span class="t">${esc(r.title || r.id)}</span>
+      <div class="m"><span>${esc((n.authors || []).join(", "))}</span><span>${esc(n.year || "")}</span></div></li>`;
+  }).join("") : '<li class="muted">No eligible papers for this list.</li>';
+}
+
+function renderGraph() {
+  const ids = new Set(state.corpus[state.list].map((r) => r.id));
+  const nodes = state.corpus.graph.nodes.filter((n) => ids.has(n.id));
+  const edges = state.corpus.graph.edges.filter((e) => ids.has(e.source) && ids.has(e.target));
+  const years = nodes.map((n) => +n.year).filter(Boolean);
+  const y0 = Math.min(...years), y1 = Math.max(...years);
+  $("year-min").textContent = isFinite(y0) ? y0 : ""; $("year-max").textContent = isFinite(y1) ? y1 : "";
+  const cites = nodes.map((n) => Math.sqrt(n.citations || 0));
+  const cMin = Math.min(...cites), cSpan = Math.max(...cites) - cMin || 1;
+  // Influence = score in the current ranking -> opacity (high influence = more opaque).
+  const scores = Object.fromEntries(state.corpus[state.list].map((r) => [r.id, r.score]));
+  const sMax = Math.max(...Object.values(scores), 1e-9), sMin = Math.min(...Object.values(scores));
+  const influence = (id) => (scores[id] - sMin) / (sMax - sMin || 1);
+  if (state.cy) state.cy.destroy();
+  state.cy = cytoscape({
+    container: $("graph"), minZoom: 0.2, maxZoom: 3,
+    elements: [
+      ...nodes.map((n) => ({ data: { id: n.id, label: n.label,
+        size: 14 + 56 * (Math.sqrt(n.citations || 0) - cMin) / cSpan,
+        alpha: 0.4 + 0.6 * influence(n.id),
+        color: yearColor(+n.year && y1 > y0 ? (+n.year - y0) / (y1 - y0) : 0.5) } })),
+      ...edges.map((e, i) => ({ data: { id: "e" + i, source: e.source, target: e.target } })),
+    ],
+    style: [
+      { selector: "node", style: { width: "data(size)", height: "data(size)", "background-color": "data(color)", "background-opacity": "data(alpha)",
+        label: "data(label)", "font-size": 11, color: "#1f2933", "text-valign": "bottom", "text-halign": "center", "text-margin-y": 2,
+        "text-outline-color": "#fff", "text-outline-width": 2, "text-outline-opacity": 0.85, "min-zoomed-font-size": 7,
+        "border-width": 1, "border-color": "#7b8794", "border-opacity": 0.45 } },
+      { selector: "node.faded", style: { opacity: 0.6 } },
+      { selector: "node:selected", style: { "border-width": 4, "border-color": "#8e3b78", "border-opacity": 1, color: "#8e3b78", "font-weight": 700 } },
+      { selector: "edge", style: { width: 0.8, "line-color": "#9aa5b1", opacity: 0.35, "curve-style": "straight",
+        "target-arrow-shape": "triangle", "target-arrow-color": "#9aa5b1", "arrow-scale": 0.5 } },
+      { selector: "edge.hl", style: { width: 1.6, opacity: 0.9, "line-color": "#4b5563", "target-arrow-color": "#4b5563" } },
+    ],
+  });
+  layoutGraph();
+  state.cy.on("tap", "node", (ev) => selectPaper(ev.target.id()));
+  state.cy.on("tap", (ev) => { if (ev.target === state.cy) clearHighlight(); });
+  $("graph-info").textContent = `${nodes.length} papers · ${edges.length} citations between them`;
+  if (state.selected && ids.has(state.selected)) highlight(state.selected);
+}
+
+// Connected papers: force layout. Papers without citation links: spread evenly on a ring
+// around the network (golden-angle spacing), instead of a grid row at the bottom.
+function layoutGraph() {
+  const cy = state.cy;
+  const isolated = cy.nodes().filter((n) => n.degree(false) === 0);
+  const linked = cy.elements().not(isolated);
+  if (linked.nodes().length) {
+    linked.layout({ name: "cose", animate: false, randomize: true, nodeRepulsion: () => 10000, idealEdgeLength: () => 75,
+                    nodeOverlap: 30, gravity: 1.5, numIter: 3000, padding: 20, fit: false }).run();
+  }
+  const bb = linked.nodes().length ? linked.nodes().boundingBox() : { x1: 0, y1: 0, x2: 0, y2: 0, w: 0, h: 0 };
+  const cx = (bb.x1 + bb.x2) / 2, cyy = (bb.y1 + bb.y2) / 2;
+  const rx = Math.max(bb.w / 2, 120) + 35, ry = Math.max(bb.h / 2, 120) + 35;
+  isolated.forEach((node, i) => {
+    const angle = i * 2.39996;                      // golden angle
+    const r = 1 + 0.18 * ((i * 0.618) % 1);         // slight radial jitter, deterministic
+    node.position({ x: cx + rx * r * Math.cos(angle), y: cyy + ry * r * Math.sin(angle) });
+  });
+  cy.fit(undefined, 30);
+}
+
+function clearHighlight() { state.cy.elements().unselect().removeClass("hl faded"); }
+function highlight(id) {
+  clearHighlight();
+  const node = state.cy.getElementById(id);
+  if (!node.length) return;
+  node.select();
+  const hood = node.closedNeighborhood();
+  state.cy.nodes().not(hood).addClass("faded");
+  node.connectedEdges().addClass("hl");
+}
+
+// ---------- paper details ----------
+function historySvg(rows) {
+  if (!rows.length) return '<p class="muted">No yearly citation data.</p>';
+  const max = Math.max(...rows.map((r) => r.cited_by_count), 1), w = 360, h = 90, bw = w / rows.length;
+  return `<svg width="${w}" height="${h + 16}">${rows.map((r, i) => {
+    const bh = (h * r.cited_by_count) / max;
+    return `<rect x="${i * bw + 1}" y="${h - bh}" width="${bw - 2}" height="${bh}" fill="#2a7f7a"><title>${r.year}: ${r.cited_by_count}</title></rect>` +
+      (i % Math.ceil(rows.length / 6) === 0 ? `<text x="${i * bw}" y="${h + 12}" font-size="10" fill="#6b7280">${r.year}</text>` : "");
+  }).join("")}</svg>`;
+}
+
+const links = (items) => items.length ? `<ul class="linklist">${items.slice(0, 15).map((x) => `<li><a data-id="${esc(x.id)}">${esc(x.title || x.id)}</a></li>`).join("")}</ul>${items.length > 15 ? `<small class="muted">+${items.length - 15} more</small>` : ""}` : '<p class="muted">None in this corpus.</p>';
+
+async function selectPaper(id) {
+  state.selected = id; renderList(); if (state.cy) highlight(id);
+  document.querySelector(`#ranking li[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest" });
+  const p = await api(`/api/corpus/${state.corpus.corpus_id}/paper/${encodeURIComponent(id)}`);
+  const authors = p.authors.map((a) => a.name).filter(Boolean);
+  const comparing = state.compare && state.compare !== id;
+  $("details").innerHTML = `
+    <h2>${esc(p.title)}</h2>
+    <div class="authors">${esc(authors.slice(0, 6).join(", "))}${authors.length > 6 ? ` +${authors.length - 6} authors` : ""}</div>
+    <div class="facts"><span>${esc((p.publication_date || "").slice(0, 4) || "n.d.")}</span><span>${p.citation_count ?? "?"} citations</span>
+      ${p.ranks.established ? `<span class="chip">Established #${p.ranks.established}</span>` : ""}
+      ${p.ranks.emerging ? `<span class="chip">Emerging #${p.ranks.emerging}</span>` : ""}
+      <a href="${esc(p.id)}" target="_blank">OpenAlex</a>${p.doi ? `<a href="${esc(p.doi)}" target="_blank">DOI</a>` : ""}</div>
+    <div class="abstract">${p.abstract ? esc(p.abstract) : '<span class="muted">No abstract available.</span>'}</div>
+    <div class="section"><h3>AI analysis</h3><div class="btn-row">
+      <button id="btn-summary">Summarize</button>
+      <button id="btn-compare">${comparing ? "Compare with A" : "Set as paper A to compare"}</button></div>
+      <div id="summary-out"></div>
+      <div id="relation-out">${comparing ? `<small class="muted">A: ${esc(titleOf(state.compare))}</small>` : ""}</div></div>
+    <div class="section"><h3>Citations per year</h3>${historySvg(p.counts_by_year)}</div>
+    <div class="section"><h3>Cites (shown corpus)</h3>${links(p.references_in_corpus)}</div>
+    <div class="section"><h3>Cited by (shown corpus)</h3>${links(p.cited_by_in_corpus)}</div>`;
+  $("btn-summary").onclick = () => runSummary(id);
+  $("btn-compare").onclick = () => (comparing ? runRelation(state.compare, id) : ((state.compare = id), selectPaper(id)));
+}
+
+const titleOf = (id) => nodeOf(id)?.title || id;
+
+function aiMessage(d) { return `<div class="ai-box">${esc(d.message || d.error || "AI unavailable")}</div>`; }
+
+async function runSummary(id) {
+  const out = $("summary-out"); out.innerHTML = '<div class="ai-box">Generating…</div>';
+  try {
+    const d = await api(`/api/corpus/${state.corpus.corpus_id}/summary`, { paper_id: id });
+    if (d.ai_enabled === false || d.error) return (out.innerHTML = aiMessage(d));
+    if (!d.available) return (out.innerHTML = `<div class="ai-box">${esc(d.reason)}</div>`);
+    out.innerHTML = `<div class="ai-box"><span class="tag inferred">AI-generated · ${esc(d.model)}</span>
+      <p>${esc(d.summary)}</p><p><b>Contribution:</b> ${esc(d.contribution)}</p>
+      ${d.evidence_verified ? `<p><span class="tag verified">quote found in abstract</span> “${esc(d.evidence_quote)}”</p>` : '<p><span class="tag">evidence quote could not be verified</span></p>'}</div>`;
+  } catch (e) { out.innerHTML = aiMessage({ message: e.message }); }
+}
+
+async function runRelation(a, b) {
+  const out = $("relation-out"); out.innerHTML = '<div class="ai-box">Analysing…</div>';
+  try {
+    const d = await api(`/api/corpus/${state.corpus.corpus_id}/relation`, { a, b });
+    const cites = d.verified_citations.length
+      ? d.verified_citations.map((e) => `<p><span class="tag verified">verified citation</span> ${esc(titleOf(e.citing_id))} → cites → ${esc(titleOf(e.cited_id))}</p>`).join("")
+      : '<p><span class="tag">no direct citation in OpenAlex data</span></p>';
+    const inferred = d.inferred
+      ? `<p><span class="tag inferred">LLM inferred · ${esc(d.inferred.model)}</span> <b>${esc(d.inferred.relationship)}</b>: ${esc(d.inferred.explanation)}</p>`
+      : `<p class="muted">${esc(d.message || "")}</p>`;
+    out.innerHTML = `<div class="ai-box"><small class="muted">A: ${esc(titleOf(a))}<br>B: ${esc(titleOf(b))}</small>${cites}<p>Shared references: ${d.shared_references}</p>${inferred}</div>`;
+  } catch (e) { out.innerHTML = aiMessage({ message: e.message }); }
+  state.compare = null;
+}
+
+// ---------- explore form ----------
+async function explore(ev) {
+  ev?.preventDefault();
+  const btn = ev?.submitter || document.querySelector("#explore-form .primary");
+  btn.disabled = true; btn.textContent = $("source").value === "openalex" ? "Searching…" : "Loading…";
+  try {
+    const keywords = $("keywords").value.split("\n").map((s) => s.trim()).filter(Boolean);
+    showCorpus(await api("/api/explore", { topic: $("topic").value, keywords, source: $("source").value, max_papers: +$("max-papers").value }));
+    if (state.corpus.established.length) selectPaper(state.corpus.established[0].id);
+  } catch (e) { notice("Explore failed: " + e.message); }
+  btn.disabled = false; btn.textContent = "Explore";
+}
+
+async function suggestKeywords() {
+  try {
+    const d = await api("/api/keywords", { topic: $("topic").value });
+    if (d.ai_enabled === false && !d.keywords) return notice(d.message);
+    $("keywords").value = d.keywords.join("\n");
+    if (!d.ai_enabled) notice("AI is disabled, so the topic itself is used as the only keyword.");
+  } catch (e) { notice(e.message); }
+}
+
+let filterTimer;
+async function filterCorpus() {
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(async () => {
+    const q = $("filter").value.trim();
+    if (!q) return renderList();
+    const d = await api(`/api/corpus/${state.corpus.corpus_id}/search?q=${encodeURIComponent(q)}`);
+    $("ranking").innerHTML = d.items.map((r) => `<li data-id="${esc(r.id)}"><span class="t">${esc(r.title)}</span><div class="m"><span>match ${fmt(r.lexical_overlap, 2)}</span><span>${esc((r.publication_date || "").slice(0, 4))}</span></div></li>`).join("") || '<li class="muted">No matches.</li>';
+  }, 250);
+}
+
+// ---------- other pages ----------
+async function loadStatus() {
+  const s = await api("/api/status"); state.status = s;
+  const ai = s.llm.enabled;
+  $("ai-badge").textContent = ai ? `AI: ${s.llm.provider} (${s.llm.model})` : "AI: off";
+  $("ai-badge").className = ai ? "on" : "";
+  $("source").value = s.data.default_provider === "openalex" ? "openalex" : "snapshot";
+  $("max-papers").value = s.data.max_papers; $("max-out").textContent = s.data.max_papers;
+  $("status").innerHTML = `<h2>System status</h2><table>
+    <tr><th>Component</th><th>State</th></tr>
+    <tr><td>Application</td><td>${esc(s.status)} · v${esc(s.version)}</td></tr>
+    <tr><td>Default data source</td><td>${esc(s.data.default_provider)}</td></tr>
+    <tr><td>Frozen snapshot</td><td>${esc(s.data.snapshot.topic)} · ${s.data.snapshot.papers} papers · as of ${esc(s.data.snapshot.as_of)}</td></tr>
+    <tr><td>OpenAlex API key</td><td>${s.data.openalex_key_present ? "present" : "not set (anonymous first-page search)"}</td></tr>
+    <tr><td>LLM provider</td><td>${esc(s.llm.provider)} ${ai ? "· " + esc(s.llm.model) : "· AI features disabled"} ${s.llm.error ? "· " + esc(s.llm.error) : ""}
+      ${s.llm.credentials_present === false ? "· API key missing" : ""}</td></tr>
+    <tr><td>MCP</td><td>${esc(s.mcp.transport)} · ${s.mcp.tools} tools · <button id="btn-ready">Run MCP check</button> <span id="ready-out"></span></td></tr></table>`;
+  $("btn-ready").onclick = async () => { $("ready-out").textContent = "checking…"; const r = await fetch("/ready").then((x) => x.json()); $("ready-out").textContent = `${r.status}${r.tools ? ` · ${r.tools} tools` : ""}`; };
+}
+
+async function loadEvaluation() {
+  const d = await api("/api/evaluation");
+  $("evaluation").innerHTML = `<h2>Agent evaluation (existing results)</h2><p class="muted">${esc(d.note)}</p>
+    <table><tr><th>System</th><th>Model</th><th>Agent tasks passed</th><th>MCP protocol</th><th>Schema-invalid outputs</th><th>Unsupported evidence</th><th>Mean latency</th></tr>
+    ${d.evaluations.map((e) => `<tr><td>${esc(e.provider)}</td><td>${esc(e.model)}</td><td><b>${e.agent_task_passed}/${e.agent_task_total}</b></td><td>${e.protocol_passed}/${e.protocol_total}</td><td>${e.schema_invalid_outputs}</td><td>${e.unsupported_evidence_outputs}</td><td>${fmt(e.mean_task_latency_s, 1)} s</td></tr>`).join("")}</table>
+    ${d.evaluations.map((e) => `<h3>${esc(e.name)} <small class="muted">${esc(e.file)}</small></h3><p>${e.cases.map((c) => `<span class="tag ${c.passed ? "verified" : "inferred"}" title="${esc(c.failures.join("; "))}">${esc(c.id)} ${c.passed ? "✓" : "✗"}</span>`).join(" ")}</p>`).join("")}`;
+}
+
+async function runAgent() {
+  const btn = $("agent-run"); btn.disabled = true; $("agent-out").textContent = "Running… (local models can take a minute)";
+  try {
+    const d = await api(`/api/corpus/${state.corpus.corpus_id}/agent`, { query: $("agent-query").value, mode: $("agent-mode").value });
+    $("agent-out").textContent = d.ai_enabled === false ? d.message : JSON.stringify(d.answer ?? d, null, 2) + (d.metrics ? `\n\nstatus: ${d.metrics.status} · ${fmt(d.metrics.wall_seconds, 1)} s` : "");
+  } catch (e) { $("agent-out").textContent = e.message; }
+  btn.disabled = false;
+}
+
+// ---------- wiring ----------
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".page").forEach((p) => p.classList.toggle("hidden", p.id !== "page-" + b.dataset.page));
+  if (b.dataset.page === "evaluation") loadEvaluation();
+  if (b.dataset.page === "status") loadStatus();
+  if (b.dataset.page === "explore" && state.cy) state.cy.resize();
+}));
+document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => {
+  state.list = b.dataset.list;
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
+  $("filter").value = ""; renderList(); renderGraph();
+  const first = state.corpus[state.list][0];
+  if (first) selectPaper(first.id);
+}));
+$("ranking").onclick = (ev) => { const li = ev.target.closest("li[data-id]"); if (li) selectPaper(li.dataset.id); };
+$("details").onclick = (ev) => { const a = ev.target.closest("a[data-id]"); if (a) selectPaper(a.dataset.id); };
+$("explore-form").onsubmit = explore;
+$("suggest").onclick = suggestKeywords;
+$("filter").oninput = filterCorpus;
+$("max-papers").oninput = () => ($("max-out").textContent = $("max-papers").value);
+// Changing the number of papers re-draws the current corpus immediately (no new search).
+$("max-papers").onchange = async () => {
+  if (!state.corpus) return;
+  showCorpus(Object.assign(await api(`/api/corpus/${state.corpus.corpus_id}?top=${$("max-papers").value}`), { notice: state.corpus.notice, fallback: state.corpus.fallback }), true);
+};
+$("toggle-keywords").onclick = () => $("keyword-panel").classList.toggle("hidden");
+$("agent-run").onclick = runAgent;
+
+(async () => {
+  await loadStatus().catch((e) => notice("Status unavailable: " + e.message));
+  showCorpus(await api(`/api/corpus/snapshot?top=${$("max-papers").value}`));
+  selectPaper(state.corpus.established[0].id);
+})();

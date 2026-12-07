@@ -1,0 +1,122 @@
+"""API, corpus sharing and AI-disabled behaviour. Fake providers here are software fixtures only."""
+import asyncio
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from starlette.testclient import TestClient
+from researchroots.agent import analysis
+from researchroots.agent.providers import Reply
+from researchroots.api import routes
+from researchroots.app import app
+from researchroots.data import Corpus, RetrievalError, load_corpus_file, load_snapshot
+from researchroots.mcp.client import call, connect
+
+
+class FakeProvider:
+    name, model = "fixture", "fixture-model"
+    def __init__(self, text): self.text = text
+    async def generate(self, messages, tools): return Reply(text=self.text)
+
+
+class ApiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.env = patch.dict(os.environ, {"LLM_PROVIDER": "none", "DATA_PROVIDER": "snapshot", "STATE_DIR": cls.tmp.name})
+        cls.env.start()
+        cls.client = TestClient(app)
+        cls.snapshot = routes.registry().snapshot
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.env.stop(); cls.tmp.cleanup()
+
+    def test_status_reports_disabled_ai(self):
+        s = self.client.get("/api/status").json()
+        self.assertFalse(s["llm"]["enabled"]); self.assertEqual(s["data"]["snapshot"]["papers"], 200)
+
+    def test_snapshot_corpus_labels_source_and_matches_engine(self):
+        d = self.client.get("/api/corpus/snapshot?top=200").json()
+        self.assertEqual(d["provenance"]["mode"], "snapshot"); self.assertEqual(d["topic"], "model-based reinforcement learning")
+        self.assertEqual([r["id"] for r in d["established"]], [r["id"] for r in self.snapshot.established])
+        self.assertEqual(len(d["graph"]["nodes"]), len({r["id"] for r in d["established"] + d["emerging"]}))
+        self.assertTrue(all(self.snapshot.graph.has_edge(e["source"], e["target"]) for e in d["graph"]["edges"]))
+
+    def test_display_size_follows_max_papers(self):
+        d = self.client.get("/api/corpus/snapshot?top=10").json()
+        self.assertEqual(len(d["established"]), 10)
+        shown = {n["id"] for n in d["graph"]["nodes"]}
+        self.assertEqual(shown, {r["id"] for r in d["established"] + d["emerging"]})
+        self.assertTrue(all(e["source"] in shown and e["target"] in shown for e in d["graph"]["edges"]))
+        self.assertEqual(len(self.client.get("/api/corpus/snapshot").json()["established"]), 50)
+
+    def test_paper_details_and_unknown_paper(self):
+        pid = self.snapshot.established[0]["id"]
+        d = self.client.get(f"/api/corpus/snapshot/paper/{pid}").json()
+        self.assertEqual(d["ranks"]["established"], 1); self.assertIn("counts_by_year", d)
+        self.assertEqual(self.client.get("/api/corpus/snapshot/paper/W0").status_code, 404)
+        self.assertEqual(self.client.get("/api/corpus/nope").status_code, 404)
+
+    def test_ai_disabled_never_invents_answers(self):
+        a, b = self.snapshot.established[0]["id"], self.snapshot.established[1]["id"]
+        s = self.client.post("/api/corpus/snapshot/summary", json={"paper_id": a}).json()
+        self.assertFalse(s["ai_enabled"]); self.assertNotIn("summary", s)
+        r = self.client.post("/api/corpus/snapshot/relation", json={"a": a, "b": b}).json()
+        self.assertIsNone(r["inferred"]); self.assertIn("verified_citations", r)
+        self.assertEqual(self.client.post("/api/corpus/snapshot/relation", json={"a": a, "b": a}).status_code, 400)
+        self.assertFalse(self.client.post("/api/corpus/snapshot/agent", json={"query": "x"}).json()["ai_enabled"])
+
+    def test_live_failure_falls_back_with_explicit_notice(self):
+        with patch.object(routes, "search_openalex", side_effect=RetrievalError("synthetic outage")):
+            d = self.client.post("/api/explore", json={"topic": "computer vision", "source": "openalex"}).json()
+        self.assertEqual(d["corpus_id"], "snapshot"); self.assertTrue(d["fallback"])
+        self.assertIn("frozen MBRL demonstration dataset", d["notice"])
+
+    def test_live_success_registers_new_corpus(self):
+        papers = list(self.snapshot.papers.values())[:40]
+        live = Corpus(papers, "synthetic live topic", "2026-12-07", {"mode": "live", "paper_count": 40})
+        with patch.object(routes, "search_openalex", return_value=live):
+            d = self.client.post("/api/explore", json={"topic": "synthetic live topic", "source": "openalex"}).json()
+        self.assertEqual(d["corpus_id"], live.id); self.assertEqual(len(d["graph"]["nodes"]), 40)
+        self.assertEqual(self.client.get(f"/api/corpus/{live.id}").json()["topic"], "synthetic live topic")
+
+
+class CorpusSharingTests(unittest.IsolatedAsyncioTestCase):
+    async def test_mcp_reads_the_same_corpus_as_the_api(self):
+        snapshot = load_snapshot()
+        subset = Corpus(list(snapshot.papers.values())[50:90], "subset", "2026-12-02", {"mode": "live"})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = subset.save(Path(tmp) / "c.json")
+            loaded = load_corpus_file(path)
+            self.assertEqual([r["id"] for r in loaded.established], [r["id"] for r in subset.established])
+            async with connect(corpus_file=path) as session:
+                result = await call(session, "rank_candidates", {"mode": "established", "limit": 3})
+        self.assertEqual([i["id"] for i in result["data"]["items"]], [r["id"] for r in subset.established[:3]])
+        self.assertEqual(result["data"]["total_available"], len(subset.established))
+
+
+class AnalysisTests(unittest.IsolatedAsyncioTestCase):
+    paper = {"title": "T", "abstract": "We propose a method. It works well."}
+
+    async def test_summary_quote_must_be_exact(self):
+        good = await analysis.summarize(FakeProvider(json.dumps({"summary": "s", "contribution": "c", "evidence_quote": "We propose a method."})), self.paper)
+        bad = await analysis.summarize(FakeProvider(json.dumps({"summary": "s", "contribution": "c", "evidence_quote": "Invented."})), self.paper)
+        self.assertTrue(good["evidence_verified"]); self.assertFalse(bad["evidence_verified"]); self.assertIsNone(bad["evidence_quote"])
+
+    async def test_no_abstract_no_model_call(self):
+        r = await analysis.summarize(None, {"title": "T", "abstract": None})
+        self.assertFalse(r["available"])
+
+    async def test_provider_selection(self):
+        self.assertIsNone(analysis.make_provider({"llm_provider": "none"}))
+        with self.assertRaises(ValueError):
+            analysis.make_provider({"llm_provider": "paid-model"})
+        with self.assertRaises(analysis.AIDisabled):
+            await analysis.ask_json(None, "x", {})
+
+
+if __name__ == "__main__":
+    unittest.main()
