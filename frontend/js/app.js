@@ -25,9 +25,19 @@ function showCorpus(data, keepSelection = false) {
   const source = p.mode === "live" ? "Live OpenAlex" : `Frozen snapshot · ${data.as_of}`;
   $("corpus-title").innerHTML = `${esc(data.topic)}<small>${esc(source)} · top ${Math.min(data.shown, data.corpus_size)} of ${data.corpus_size} papers</small>`;
   $("data-badge").textContent = p.mode === "live" ? "Data: live" : "Data: snapshot";
-  notice(data.fallback ? data.notice : "");
+  refreshNotice();
   renderList(); renderGraph();
   if (!keepSelection || !state.selected) $("details").innerHTML = '<p class="muted">Select a paper in the list or graph.</p>';
+}
+
+function refreshNotice() {
+  const data = state.corpus, live = data.provenance.mode === "live", count = data[state.list].length;
+  if (data.notice && (data.fallback || live)) return notice(data.notice);
+  if (live && data.shown > data.corpus_size)
+    return notice(`This search retrieved ${data.corpus_size} papers. Click Explore again to fetch up to ${data.shown}.`);
+  if (count < Math.min(data.shown, data.corpus_size))
+    return notice(`Only ${count} papers are eligible for ${state.list === "emerging" ? "Emerging Roots (published in the last 5 years with at least 3 citations)" : "Established Roots"}.`);
+  notice("");
 }
 
 function renderList() {
@@ -224,7 +234,8 @@ async function loadStatus() {
   $("ai-badge").textContent = ai ? `AI: ${s.llm.provider} (${s.llm.model})` : "AI: off";
   $("ai-badge").className = ai ? "on" : "";
   $("source").value = s.data.default_provider === "openalex" ? "openalex" : "snapshot";
-  $("max-papers").value = s.data.max_papers; $("max-out").textContent = s.data.max_papers;
+  const sizes = [20, 50, 100];  // discrete choices; MAX_PAPERS snaps to the nearest one
+  $("max-papers").value = sizes.reduce((a, b) => (Math.abs(b - s.data.max_papers) < Math.abs(a - s.data.max_papers) ? b : a));
   $("status").innerHTML = `<h2>System status</h2><table>
     <tr><th>Component</th><th>State</th></tr>
     <tr><td>Application</td><td>${esc(s.status)} · v${esc(s.version)}</td></tr>
@@ -265,7 +276,7 @@ document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
 document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => {
   state.list = b.dataset.list;
   document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
-  $("filter").value = ""; renderList(); renderGraph();
+  $("filter").value = ""; refreshNotice(); renderList(); renderGraph();
   const first = state.corpus[state.list][0];
   if (first) selectPaper(first.id);
 }));
@@ -274,7 +285,6 @@ $("details").onclick = (ev) => { const a = ev.target.closest("a[data-id]"); if (
 $("explore-form").onsubmit = explore;
 $("suggest").onclick = suggestKeywords;
 $("filter").oninput = filterCorpus;
-$("max-papers").oninput = () => ($("max-out").textContent = $("max-papers").value);
 // Changing the number of papers re-draws the current corpus immediately (no new search).
 $("max-papers").onchange = async () => {
   if (!state.corpus) return;

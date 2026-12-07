@@ -13,7 +13,7 @@ button, input, select, textarea { font:inherit; color:inherit; }
 .search #topic { flex:1; min-width:200px; padding:7px 12px; border:1px solid var(--line); border-radius:18px; background:#f9fafb; }
 .search select { padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
 .papers { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:13px; white-space:nowrap; }
-.papers input { width:110px; accent-color:var(--accent); } .papers output { width:26px; color:var(--ink); }
+.papers select { padding:5px 6px; }
 button { cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:6px; padding:6px 12px; }
 button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
 button.link { border:0; background:none; color:var(--accent); padding:6px 4px; }

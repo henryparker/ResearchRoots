@@ -13,7 +13,7 @@
   <form id="explore-form" class="search">
     <input id="topic" value="model-based reinforcement learning" maxlength="200" aria-label="Research topic">
     <select id="source" aria-label="Data source"><option value="snapshot">Frozen snapshot</option><option value="openalex">Live OpenAlex</option></select>
-    <label class="papers">Papers <input id="max-papers" type="range" min="10" max="200" step="10" value="50"><output id="max-out">50</output></label>
+    <label class="papers">Papers <select id="max-papers"><option>20</option><option selected>50</option><option>100</option></select></label>
     <button type="button" id="toggle-keywords" class="link">Keywords</button>
     <button type="submit" class="primary">Explore</button>
   </form>
