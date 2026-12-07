@@ -33,8 +33,6 @@ function showCorpus(data, keepSelection = false) {
 function refreshNotice() {
   const data = state.corpus, live = data.provenance.mode === "live", count = data[state.list].length;
   if (data.notice && (data.fallback || live)) return notice(data.notice);
-  if (live && data.shown > data.corpus_size)
-    return notice(`This search retrieved ${data.corpus_size} papers. Click Explore again to fetch up to ${data.shown}.`);
   if (count < Math.min(data.shown, data.corpus_size))
     return notice(`Only ${count} papers are eligible for ${state.list === "emerging" ? "Emerging Roots (published in the last 5 years with at least 3 citations)" : "Established Roots"}.`);
   notice("");
@@ -201,7 +199,7 @@ async function explore(ev) {
   btn.disabled = true; btn.textContent = $("source").value === "openalex" ? "Searching…" : "Loading…";
   try {
     const keywords = $("keywords").value.split("\n").map((s) => s.trim()).filter(Boolean);
-    showCorpus(await api("/api/explore", { topic: $("topic").value, keywords, source: $("source").value, max_papers: +$("max-papers").value }));
+    showCorpus(await api("/api/explore", { topic: $("topic").value, keywords, source: $("source").value }));
     if (state.corpus.established.length) selectPaper(state.corpus.established[0].id);
   } catch (e) { notice("Explore failed: " + e.message); }
   btn.disabled = false; btn.textContent = "Explore";
@@ -234,14 +232,12 @@ async function loadStatus() {
   $("ai-badge").textContent = ai ? `AI: ${s.llm.provider} (${s.llm.model})` : "AI: off";
   $("ai-badge").className = ai ? "on" : "";
   $("source").value = s.data.default_provider === "openalex" ? "openalex" : "snapshot";
-  const sizes = [20, 50, 100];  // discrete choices; MAX_PAPERS snaps to the nearest one
-  $("max-papers").value = sizes.reduce((a, b) => (Math.abs(b - s.data.max_papers) < Math.abs(a - s.data.max_papers) ? b : a));
   $("status").innerHTML = `<h2>System status</h2><table>
     <tr><th>Component</th><th>State</th></tr>
     <tr><td>Application</td><td>${esc(s.status)} · v${esc(s.version)}</td></tr>
     <tr><td>Default data source</td><td>${esc(s.data.default_provider)}</td></tr>
     <tr><td>Frozen snapshot</td><td>${esc(s.data.snapshot.topic)} · ${s.data.snapshot.papers} papers · as of ${esc(s.data.snapshot.as_of)}</td></tr>
-    <tr><td>OpenAlex API key</td><td>${s.data.openalex_key_present ? "present" : "not set (anonymous first-page search)"}</td></tr>
+    <tr><td>OpenAlex API key</td><td>${s.data.openalex_key_present ? "present" : "not set (anonymous access)"}</td></tr>
     <tr><td>LLM provider</td><td>${esc(s.llm.provider)} ${ai ? "· " + esc(s.llm.model) : "· AI features disabled"} ${s.llm.error ? "· " + esc(s.llm.error) : ""}
       ${s.llm.credentials_present === false ? "· API key missing" : ""}</td></tr>
     <tr><td>MCP</td><td>${esc(s.mcp.transport)} · ${s.mcp.tools} tools · <button id="btn-ready">Run MCP check</button> <span id="ready-out"></span></td></tr></table>`;
@@ -285,16 +281,11 @@ $("details").onclick = (ev) => { const a = ev.target.closest("a[data-id]"); if (
 $("explore-form").onsubmit = explore;
 $("suggest").onclick = suggestKeywords;
 $("filter").oninput = filterCorpus;
-// Changing the number of papers re-draws the current corpus immediately (no new search).
-$("max-papers").onchange = async () => {
-  if (!state.corpus) return;
-  showCorpus(Object.assign(await api(`/api/corpus/${state.corpus.corpus_id}?top=${$("max-papers").value}`), { notice: state.corpus.notice, fallback: state.corpus.fallback }), true);
-};
 $("toggle-keywords").onclick = () => $("keyword-panel").classList.toggle("hidden");
 $("agent-run").onclick = runAgent;
 
 (async () => {
   await loadStatus().catch((e) => notice("Status unavailable: " + e.message));
-  showCorpus(await api(`/api/corpus/snapshot?top=${$("max-papers").value}`));
+  showCorpus(await api("/api/corpus/snapshot"));
   selectPaper(state.corpus.established[0].id);
 })();

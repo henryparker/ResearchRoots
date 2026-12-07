@@ -45,7 +45,7 @@ variables below in the host's dashboard. The app listens on `$PORT`.
 | Variable | Values | Default |
 |---|---|---|
 | `DATA_PROVIDER` | `snapshot` (frozen MBRL) / `openalex` (live search) | `snapshot` |
-| `MAX_PAPERS` | default papers shown (snapshot) / retrieved (live): 20, 50 or 100 | `50` |
+| `MAX_PAPERS` | papers shown (snapshot) / retrieved (live) | `50` |
 | `OPENALEX_API_KEY` | optional; without it each keyword returns its first result pages only | empty |
 | `LLM_PROVIDER` | `none` / `ollama` / `groq` / `gemini` | `none` |
 | `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | local Ollama | `http://localhost:11434`, `qwen3:1.7b` |
