@@ -13,8 +13,8 @@ import httpx
 
 
 class ProviderError(RuntimeError):
-    def __init__(self,kind,message):
-        super().__init__(message);self.kind=kind
+    def __init__(self,kind,message,generation=None):
+        super().__init__(message);self.kind=kind;self.generation=generation
 
 
 @dataclass
@@ -60,9 +60,9 @@ class HTTPProvider:
                     await asyncio.sleep(delay);continue
                 if response.status_code>=400:
                     kind="rate_limit" if response.status_code==429 else "authentication" if response.status_code in (401,403) else "http_error"
-                    code,detail=self.error_summary(response)
-                    if code=="tool_use_failed":kind="tool_use_failed"
-                    raise ProviderError(kind,f"provider HTTP {response.status_code}"+(f" ({code})" if code else "")+(f": {detail}" if detail else ""))
+                    code,detail,generation=self.error_summary(response)
+                    if code in ("tool_use_failed","output_parse_failed"):kind="tool_use_failed"
+                    raise ProviderError(kind,f"provider HTTP {response.status_code}"+(f" ({code})" if code else "")+(f": {detail}" if detail else ""),generation)
                 return response.json(),time.monotonic()-start
             except (asyncio.TimeoutError,httpx.TimeoutException):
                 self.events.append({"event":"timeout","attempt":attempt+1})
@@ -75,15 +75,16 @@ class HTTPProvider:
         raise ProviderError("unavailable","provider unavailable")
 
     def error_summary(self,response):
-        """Error code and a short message from the provider's error body; credentials are redacted."""
+        """Error code, a short message and any failed model output from the error body; credentials are redacted."""
         try:err=response.json().get("error") or {}
-        except (ValueError,AttributeError):return None,""
-        if not isinstance(err,dict):return None,""
+        except (ValueError,AttributeError):return None,"",None
+        if not isinstance(err,dict):return None,"",None
         code=err.get("code") or err.get("status") or err.get("type")
         detail=str(err.get("message") or "")[:200]
+        generation=err.get("failed_generation") if isinstance(err.get("failed_generation"),str) else None
         key=getattr(self,"key",None)
         if key:detail=detail.replace(key,"[redacted]")
-        return (str(code)[:40] if code else None),detail
+        return (str(code)[:40] if code else None),detail,generation
 
 
 class GeminiProvider(HTTPProvider):
@@ -174,6 +175,29 @@ class OllamaProvider(HTTPProvider):
         return Reply(msg.get("content",""),calls,{"input_tokens":payload.get("prompt_eval_count"),"output_tokens":payload.get("eval_count"),"runtime_duration_ns":payload.get("total_duration"),"load_duration_ns":payload.get("load_duration"),"reported_model":payload.get("model"),"artifact":self.artifact,"settings":body["options"]|{"think":False,"stream":False}},msg,elapsed,None,self.name)
 
 
+def recover_generation(generation,tool_names):
+    """Salvage a tool call or JSON answer from output the provider failed to parse.
+
+    gpt-oss emits harmony-style text such as `to=functions.search_papers <|constrain|>json<|message|>{...}`
+    or wraps its final answer in a call to a nonexistent tool (e.g. "json"). Returns (text, calls) or None.
+    """
+    if not generation:return None
+    start,end=generation.find("{"),generation.rfind("}")
+    if start<0 or end<start:return None
+    try:data=json.loads(generation[start:end+1])
+    except ValueError:return None
+    if not isinstance(data,dict):return None
+    target=re.search(r"to=(?:functions\.)?([\w.-]+)",generation[:start])
+    name=data.get("name") if isinstance(data.get("name"),str) else (target[1] if target else None)
+    args=data.get("arguments",data.get("parameters")) if "name" in data else data
+    if isinstance(args,str):
+        try:args=json.loads(args)
+        except ValueError:return None
+    if not isinstance(args,dict):return None
+    if name in tool_names:return "",[{"id":"recovered_"+name,"name":name,"arguments":args}]
+    return json.dumps(args),[]
+
+
 class GroqProvider(HTTPProvider):
     """Groq free tier through its OpenAI-compatible API. Never called without a key."""
     name="groq"
@@ -213,8 +237,13 @@ class GroqProvider(HTTPProvider):
         if tools:body["tools"]=[{"type":"function","function":{"name":t["name"],"description":t["description"],"parameters":t["inputSchema"]}} for t in tools]
         try:payload,elapsed=await self.request("https://api.groq.com/openai/v1/chat/completions",body,{"Authorization":"Bearer "+self.key})
         except ProviderError as exc:
-            # Groq rejects a malformed tool call from the model (HTTP 400 tool_use_failed).
+            # Groq rejects model output it cannot parse (HTTP 400 tool_use_failed / output_parse_failed).
             if exc.kind!="tool_use_failed":raise
+            recovered=recover_generation(exc.generation,{t["name"] for t in tools or []})
+            if recovered:
+                self.events.append({"event":"recovered_failed_generation","reason":str(exc)[:200]})
+                text,calls=recovered
+                return Reply(text,calls,{"input_tokens":None,"output_tokens":None,"total_tokens":None,"settings":{"temperature":0,"max_tokens":2048}},None,None,None,self.name)
             # gpt-oss often sends its final answer as a call to a tool that does not exist
             # (e.g. "json"); resampling or tool_choice "none" repeats it. Retry without tools,
             # with the tool exchange as plain text, so the model can only answer in text.

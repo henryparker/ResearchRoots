@@ -180,5 +180,34 @@ class GroqErrorTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("tools", bodies[0]); self.assertNotIn("tools", bodies[1])
         self.assertTrue(all(m["role"] in ("system", "user", "assistant") and "tool_calls" not in m for m in bodies[1]["messages"]))
 
+class FinalAnswerTests(unittest.IsolatedAsyncioTestCase):
+    def test_recover_failed_generation(self):
+        from researchroots.agent.providers import recover_generation
+        names = {"search_papers"}
+        self.assertEqual(recover_generation('to=functions.search_papers <|constrain|>json<|message|>{"query": "hybrid RL"}', names),
+                         ("", [{"id": "recovered_search_papers", "name": "search_papers", "arguments": {"query": "hybrid RL"}}]))
+        text, calls = recover_generation('{"name": "json", "arguments": {"answer": "a"}}', names)
+        self.assertEqual((json.loads(text), calls), ({"answer": "a"}, []))
+        self.assertIsNone(recover_generation("not json at all", names))
+        self.assertIsNone(recover_generation(None, names))
+
+    async def test_answer_submitted_through_final_answer_tool(self):
+        from researchroots.agent.native import run_agent
+        from researchroots.agent.providers import MockProvider
+        class ToolAnswer(MockProvider):
+            seen_tools = []
+            async def generate(self, messages, tools):
+                self.seen_tools.append([t["name"] for t in tools])
+                reply = await super().generate(messages, tools)
+                if reply.calls or not reply.text:
+                    return reply
+                return Reply(text="", calls=[{"id": "f1", "name": "final_answer", "arguments": json.loads(reply.text)}], provider=reply.provider)
+        provider = ToolAnswer()
+        with tempfile.TemporaryDirectory() as tmp:
+            r = await run_agent("Find established candidates", provider, Path(tmp) / "run")
+        self.assertEqual(r["metrics"]["status"], "ok")
+        self.assertEqual(r["metrics"]["tool_calls"], 2)  # final_answer is not counted as an MCP tool call
+        self.assertIn("final_answer", provider.seen_tools[0])
+
 if __name__ == "__main__":
     unittest.main()
