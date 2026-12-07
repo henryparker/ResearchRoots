@@ -188,6 +188,18 @@ class GroqProvider(HTTPProvider):
         self.key=os.getenv("GROQ_API_KEY")
         if not re.fullmatch(r"[a-zA-Z0-9._/:-]+",model):raise ValueError("invalid model identifier")
 
+    @staticmethod
+    def flatten(messages):
+        """Conversation without native tool messages: tool calls and results become plain text."""
+        flat=[]
+        for m in messages:
+            if m["role"]=="tool":flat.append({"role":"user","content":f"Result of tool {m['name']}: {m['content']}"})
+            elif m["role"]=="assistant" and m.get("calls"):
+                flat.append({"role":"assistant","content":(m["content"] or "")+"".join(f"\nCalled tool {c['name']} with {json.dumps(c['arguments'])}" for c in m["calls"])})
+            else:flat.append({"role":m["role"],"content":m["content"]})
+        flat.append({"role":"user","content":"Tools are unavailable for this turn. Using only the tool results above, reply with ONLY the final JSON answer (abstain where evidence is missing)."})
+        return flat
+
     async def generate(self,messages,tools):
         if not self.key:raise ProviderError("credentials","GROQ_API_KEY missing; no request made")
         native=[]
@@ -201,14 +213,16 @@ class GroqProvider(HTTPProvider):
         if tools:body["tools"]=[{"type":"function","function":{"name":t["name"],"description":t["description"],"parameters":t["inputSchema"]}} for t in tools]
         try:payload,elapsed=await self.request("https://api.groq.com/openai/v1/chat/completions",body,{"Authorization":"Bearer "+self.key})
         except ProviderError as exc:
-            # Groq rejects a malformed tool call from the model (HTTP 400 tool_use_failed); sample once more.
+            # Groq rejects a malformed tool call from the model (HTTP 400 tool_use_failed).
             if exc.kind!="tool_use_failed":raise
-            # gpt-oss often wraps its final JSON answer in a call to a nonexistent
-            # "json" tool; resampling repeats that, so ask for a plain-text reply.
-            unknown_tool="not in request.tools" in str(exc)
-            self.events.append({"event":"retry","reason":"tool_use_failed","temperature":0.5,"tool_choice":"none" if unknown_tool else "auto","detail":str(exc)[:300]})
+            # gpt-oss often sends its final answer as a call to a tool that does not exist
+            # (e.g. "json"); resampling or tool_choice "none" repeats it. Retry without tools,
+            # with the tool exchange as plain text, so the model can only answer in text.
+            self.events.append({"event":"retry","reason":"tool_use_failed","tools_dropped":bool(tools),"detail":str(exc)[:300]})
             body["temperature"]=0.5
-            if unknown_tool and tools:body["tool_choice"]="none"
+            if tools:
+                body.pop("tools",None)
+                body["messages"]=self.flatten(messages)
             payload,elapsed=await self.request("https://api.groq.com/openai/v1/chat/completions",body,{"Authorization":"Bearer "+self.key})
         msg=(payload.get("choices") or [{}])[0].get("message",{})
         calls=[]

@@ -173,10 +173,12 @@ class GroqErrorTests(unittest.IsolatedAsyncioTestCase):
         tools = [{"name": "t", "description": "d", "inputSchema": {"type": "object"}}]
         with patch.dict(os.environ, {"GROQ_API_KEY": "k"}), \
              patch("researchroots.agent.providers.httpx.AsyncClient", lambda **kw: real(transport=httpx.MockTransport(handler), **kw)):
-            reply = await GroqProvider(retries=0).generate([{"role": "user", "content": "q"}], tools)
+            history = [{"role": "user", "content": "q"}, {"role": "assistant", "content": "", "calls": [{"id": "c1", "name": "t", "arguments": {"x": 1}}]},
+                       {"role": "tool", "name": "t", "call_id": "c1", "content": "{}"}]
+            reply = await GroqProvider(retries=0).generate(history, tools)
         self.assertEqual(reply.text, "{}")
-        self.assertNotIn("tool_choice", bodies[0])
-        self.assertEqual(bodies[1]["tool_choice"], "none")
+        self.assertIn("tools", bodies[0]); self.assertNotIn("tools", bodies[1])
+        self.assertTrue(all(m["role"] in ("system", "user", "assistant") and "tool_calls" not in m for m in bodies[1]["messages"]))
 
 if __name__ == "__main__":
     unittest.main()
