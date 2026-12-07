@@ -161,6 +161,35 @@ class OllamaProvider(HTTPProvider):
         return Reply(msg.get("content",""),calls,{"input_tokens":payload.get("prompt_eval_count"),"output_tokens":payload.get("eval_count"),"runtime_duration_ns":payload.get("total_duration"),"load_duration_ns":payload.get("load_duration"),"reported_model":payload.get("model"),"artifact":self.artifact,"settings":body["options"]|{"think":False,"stream":False}},msg,elapsed,None,self.name)
 
 
+class GroqProvider(HTTPProvider):
+    """Groq free tier through its OpenAI-compatible API. Never called without a key."""
+    name="groq"
+    def __init__(self,model="llama-3.1-8b-instant",**kwargs):
+        super().__init__(**kwargs);self.model=model
+        self.key=os.getenv("GROQ_API_KEY")
+        if not re.fullmatch(r"[a-zA-Z0-9._/:-]+",model):raise ValueError("invalid model identifier")
+
+    async def generate(self,messages,tools):
+        if not self.key:raise ProviderError("credentials","GROQ_API_KEY missing; no request made")
+        native=[]
+        for m in messages:
+            if m["role"]=="tool":native.append({"role":"tool","tool_call_id":m.get("call_id") or m["name"],"content":m["content"]})
+            elif m["role"]=="assistant" and m.get("calls"):
+                native.append({"role":"assistant","content":m["content"] or None,"tool_calls":[{"id":c.get("id") or c["name"],"type":"function","function":{"name":c["name"],"arguments":json.dumps(c["arguments"])}} for c in m["calls"]]})
+            else:native.append({"role":m["role"],"content":m["content"]})
+        body={"model":self.model,"messages":native,"temperature":0,"max_tokens":2048}
+        if tools:body["tools"]=[{"type":"function","function":{"name":t["name"],"description":t["description"],"parameters":t["inputSchema"]}} for t in tools]
+        payload,elapsed=await self.request("https://api.groq.com/openai/v1/chat/completions",body,{"Authorization":"Bearer "+self.key})
+        msg=(payload.get("choices") or [{}])[0].get("message",{})
+        calls=[]
+        for c in msg.get("tool_calls") or []:
+            try:args=json.loads(c["function"].get("arguments") or "{}")
+            except ValueError:args={}
+            calls.append({"id":c.get("id",""),"name":c["function"]["name"],"arguments":args})
+        usage=payload.get("usage",{})
+        return Reply(msg.get("content") or "",calls,{"input_tokens":usage.get("prompt_tokens"),"output_tokens":usage.get("completion_tokens"),"total_tokens":usage.get("total_tokens"),"settings":{"temperature":0,"max_tokens":2048}},msg,elapsed,None,self.name)
+
+
 class MockProvider:
     """Deterministic software fixture only. No scientific-quality interpretation."""
     name="mock"

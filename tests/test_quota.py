@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from researchroots.quota import GeminiQuota,QuotaBlocked
+from researchroots.agent.quota import GeminiQuota,QuotaBlocked
 
 class QuotaTests(unittest.TestCase):
     def setUp(self):

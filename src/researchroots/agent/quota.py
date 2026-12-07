@@ -1,12 +1,15 @@
 """Conservative account-evidence gate; never creates billing or extra accounts."""
 import asyncio
 from datetime import datetime,timezone
-import fcntl
 import json
 import os
 from pathlib import Path
+import threading
 import time
-from .engine import ROOT
+from ..config import ROOT
+
+
+LEDGER_LOCK=threading.Lock()  # one app process; portable (no fcntl, works on Windows)
 
 
 class QuotaBlocked(RuntimeError):pass
@@ -40,8 +43,7 @@ class GeminiQuota:
             d=self.status()
             if estimated>d["tpm"]:raise QuotaBlocked("request exceeds conservative TPM planning bound")
             self.ledger.parent.mkdir(parents=True,exist_ok=True)
-            with self.ledger.with_suffix(".lock").open("a") as lock:
-                fcntl.flock(lock,fcntl.LOCK_EX)
+            with LEDGER_LOCK:
                 ledger=json.loads(self.ledger.read_text()) if self.ledger.exists() else {"verification":d["checked_at"],"requests":[]}
                 if ledger["verification"]!=d["checked_at"]:ledger={"verification":d["checked_at"],"requests":[]}
                 records=ledger["requests"]
