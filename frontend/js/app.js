@@ -231,6 +231,7 @@ async function loadStatus() {
   const ai = s.llm.enabled;
   $("ai-badge").textContent = ai ? `AI: ${s.llm.provider} (${s.llm.model})` : "AI: off";
   $("ai-badge").className = ai ? "on" : "";
+  document.querySelector('#agent-mode option[value="native"]').textContent = `Native agent (${ai ? `${s.llm.provider} · ${s.llm.model}` : "AI off"})`;
   $("source").value = s.data.default_provider === "openalex" ? "openalex" : "snapshot";
   $("status").innerHTML = `<h2>System status</h2><table>
     <tr><th>Component</th><th>State</th></tr>
@@ -252,11 +253,44 @@ async function loadEvaluation() {
     ${d.evaluations.map((e) => `<h3>${esc(e.name)} <small class="muted">${esc(e.file)}</small></h3><p>${e.cases.map((c) => `<span class="tag ${c.passed ? "verified" : "inferred"}" title="${esc(c.failures.join("; "))}">${esc(c.id)} ${c.passed ? "✓" : "✗"}</span>`).join(" ")}</p>`).join("")}`;
 }
 
+const FAILURES = {
+  rate_limit: "The LLM provider's free-tier rate limit was hit. Wait a minute and try again.",
+  tool_use_failed: "The model produced a malformed tool call twice. Try rephrasing the question.",
+  http_error: "The LLM provider rejected the request.",
+  authentication: "The API key was rejected. Check the key in .env.",
+  credentials: "No API key is configured for this provider (.env).",
+  network: "The LLM provider could not be reached (network or local Ollama not running).",
+  timeout: "The LLM provider did not answer in time.",
+  invalid_or_ungrounded_answer: "The model's answer cited evidence it had not seen, even after one repair attempt, so it was rejected.",
+  step_budget: "The agent used all its steps without producing a final answer.",
+  tool_budget: "The agent made too many tool calls.",
+  context_budget: "The conversation grew past the context budget.",
+  execution_error: "The MCP tool server failed.",
+};
+
+function agentFailure(m) {
+  if (!m) return "Agent failed.";
+  return `Agent failed: ${FAILURES[m.failure] || m.failure}` + (m.failure_detail ? `\nDetail: ${m.failure_detail}` : "") +
+    `\n\n${m.model_calls} model calls · ${m.valid_tool_calls}/${m.tool_calls} valid tool calls · ${fmt(m.wall_seconds, 1)} s · ${m.provider} ${m.model}`;
+}
+
+function agentText(a, m) {
+  const parts = [a.answer];
+  for (const p of a.assessments) {
+    parts.push(`\n■ ${p.title} (${p.paper_id.replace("https://openalex.org/", "")})\n  ${p.contribution_category} · uncertainty ${p.uncertainty}${p.abstained ? " · abstained" : ""}\n  ${p.contribution_summary}` +
+      p.supporting_evidence.map((e) => `\n  “${e.quote}” (${e.field})`).join(""));
+  }
+  if (a.relationships.length) parts.push("\nRelationships:\n" + a.relationships.map((r) => `  ${r.source_id.replace("https://openalex.org/", "")} → ${r.target_id.replace("https://openalex.org/", "")} [${r.kind}] ${r.explanation}`).join("\n"));
+  parts.push("\nLimitations:\n" + a.limitations.map((l) => "  - " + l).join("\n"));
+  if (m) parts.push(`\n${m.model_calls} model calls · ${m.valid_tool_calls} tool calls · ${fmt(m.wall_seconds, 1)} s · ${m.provider} ${m.model}`);
+  return parts.join("\n");
+}
+
 async function runAgent() {
   const btn = $("agent-run"); btn.disabled = true; $("agent-out").textContent = "Running… (local models can take a minute)";
   try {
     const d = await api(`/api/corpus/${state.corpus.corpus_id}/agent`, { query: $("agent-query").value, mode: $("agent-mode").value });
-    $("agent-out").textContent = d.ai_enabled === false ? d.message : JSON.stringify(d.answer ?? d, null, 2) + (d.metrics ? `\n\nstatus: ${d.metrics.status} · ${fmt(d.metrics.wall_seconds, 1)} s` : "");
+    $("agent-out").textContent = d.ai_enabled === false ? d.message : d.answer ? agentText(d.answer, d.metrics) : agentFailure(d.metrics);
   } catch (e) { $("agent-out").textContent = e.message; }
   btn.disabled = false;
 }

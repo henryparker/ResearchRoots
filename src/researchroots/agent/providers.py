@@ -60,7 +60,9 @@ class HTTPProvider:
                     await asyncio.sleep(delay);continue
                 if response.status_code>=400:
                     kind="rate_limit" if response.status_code==429 else "authentication" if response.status_code in (401,403) else "http_error"
-                    raise ProviderError(kind,f"provider HTTP {response.status_code}; response body and credentials omitted")
+                    code,detail=self.error_summary(response)
+                    if code=="tool_use_failed":kind="tool_use_failed"
+                    raise ProviderError(kind,f"provider HTTP {response.status_code}"+(f" ({code})" if code else "")+(f": {detail}" if detail else ""))
                 return response.json(),time.monotonic()-start
             except (asyncio.TimeoutError,httpx.TimeoutException):
                 self.events.append({"event":"timeout","attempt":attempt+1})
@@ -71,6 +73,17 @@ class HTTPProvider:
             except ValueError:
                 raise ProviderError("invalid_response","provider returned invalid JSON") from None
         raise ProviderError("unavailable","provider unavailable")
+
+    def error_summary(self,response):
+        """Error code and a short message from the provider's error body; credentials are redacted."""
+        try:err=response.json().get("error") or {}
+        except (ValueError,AttributeError):return None,""
+        if not isinstance(err,dict):return None,""
+        code=err.get("code") or err.get("status") or err.get("type")
+        detail=str(err.get("message") or "")[:200]
+        key=getattr(self,"key",None)
+        if key:detail=detail.replace(key,"[redacted]")
+        return (str(code)[:40] if code else None),detail
 
 
 class GeminiProvider(HTTPProvider):
@@ -183,7 +196,13 @@ class GroqProvider(HTTPProvider):
         body={"model":self.model,"messages":native,"temperature":0,"max_tokens":2048}
         if self.model.startswith("openai/gpt-oss"):body["reasoning_effort"]="low"  # keep hidden reasoning short so the answer fits
         if tools:body["tools"]=[{"type":"function","function":{"name":t["name"],"description":t["description"],"parameters":t["inputSchema"]}} for t in tools]
-        payload,elapsed=await self.request("https://api.groq.com/openai/v1/chat/completions",body,{"Authorization":"Bearer "+self.key})
+        try:payload,elapsed=await self.request("https://api.groq.com/openai/v1/chat/completions",body,{"Authorization":"Bearer "+self.key})
+        except ProviderError as exc:
+            # Groq rejects a malformed tool call from the model (HTTP 400 tool_use_failed); sample once more.
+            if exc.kind!="tool_use_failed":raise
+            self.events.append({"event":"retry","reason":"tool_use_failed","temperature":0.5})
+            body["temperature"]=0.5
+            payload,elapsed=await self.request("https://api.groq.com/openai/v1/chat/completions",body,{"Authorization":"Bearer "+self.key})
         msg=(payload.get("choices") or [{}])[0].get("message",{})
         calls=[]
         for c in msg.get("tool_calls") or []:
@@ -191,7 +210,7 @@ class GroqProvider(HTTPProvider):
             except ValueError:args={}
             calls.append({"id":c.get("id",""),"name":c["function"]["name"],"arguments":args})
         usage=payload.get("usage",{})
-        return Reply(msg.get("content") or "",calls,{"input_tokens":usage.get("prompt_tokens"),"output_tokens":usage.get("completion_tokens"),"total_tokens":usage.get("total_tokens"),"settings":{"temperature":0,"max_tokens":2048}},msg,elapsed,None,self.name)
+        return Reply(msg.get("content") or "",calls,{"input_tokens":usage.get("prompt_tokens"),"output_tokens":usage.get("completion_tokens"),"total_tokens":usage.get("total_tokens"),"settings":{"temperature":body["temperature"],"max_tokens":2048}},msg,elapsed,None,self.name)
 
 
 class MockProvider:

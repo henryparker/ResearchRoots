@@ -48,7 +48,7 @@
     <h2>MCP research agent</h2>
     <p class="muted">The agent calls the six read-only MCP tools over the corpus currently shown. It needs an LLM provider (LLM_PROVIDER).</p>
     <textarea id="agent-query" rows="3">Find an established candidate and assess its contribution from its abstract.</textarea>
-    <div class="row"><select id="agent-mode"><option value="native">Native tool-calling agent</option><option value="compact">Compact pipeline (local Qwen)</option></select>
+    <div class="row"><select id="agent-mode"><option value="native">Native agent (configured LLM)</option><option value="compact">Compact pipeline (local Ollama only)</option></select>
       <button id="agent-run" class="primary">Run agent</button></div>
     <pre id="agent-out" class="output"></pre>
   </div>

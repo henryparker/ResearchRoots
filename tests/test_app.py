@@ -140,5 +140,25 @@ class AnalysisTests(unittest.IsolatedAsyncioTestCase):
             await analysis.ask_json(None, "x", {})
 
 
+
+class GroqErrorTests(unittest.IsolatedAsyncioTestCase):
+    async def test_tool_use_failed_is_retried_and_reported_without_key(self):
+        from researchroots.agent.providers import GroqProvider, ProviderError
+        import httpx
+        bodies = []
+        def handler(request):
+            bodies.append(json.loads(request.content))
+            err = {"error": {"code": "tool_use_failed", "message": "Failed to call a function. secret-key-123"}}
+            return httpx.Response(400, json=err)
+        real = httpx.AsyncClient
+        with patch.dict(os.environ, {"GROQ_API_KEY": "secret-key-123"}), \
+             patch("researchroots.agent.providers.httpx.AsyncClient", lambda **kw: real(transport=httpx.MockTransport(handler), **kw)):
+            with self.assertRaises(ProviderError) as ctx:
+                await GroqProvider(retries=0).generate([{"role": "user", "content": "q"}], [])
+        self.assertEqual(ctx.exception.kind, "tool_use_failed")
+        self.assertIn("HTTP 400 (tool_use_failed)", str(ctx.exception))
+        self.assertNotIn("secret-key-123", str(ctx.exception))
+        self.assertEqual([b["temperature"] for b in bodies], [0, 0.5])
+
 if __name__ == "__main__":
     unittest.main()

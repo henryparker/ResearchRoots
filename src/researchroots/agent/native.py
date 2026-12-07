@@ -30,7 +30,7 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
     out.mkdir(parents=True,exist_ok=True)
     start=time.monotonic();run_id=str(uuid.uuid4())
     trace=[];calls=[];usage=[];latencies=[];observed={"papers":{},"edges":set()}
-    seen=set();repair_used=False;answer=None;failure=None;providers_used=[];model_calls=0
+    seen=set();repair_used=False;answer=None;failure=None;failure_detail=None;providers_used=[];model_calls=0
     terminal_attempts=schema_invalid=evidence_invalid=0
     event_offset=len(getattr(provider,"events",[]))
     def log(event,**fields):
@@ -52,7 +52,7 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
                 model_calls+=1
                 try:reply=await provider.generate(messages,tools)
                 except ProviderError as exc:
-                    failure=exc.kind;log("provider_error",kind=exc.kind,message=str(exc));break
+                    failure,failure_detail=exc.kind,str(exc);log("provider_error",kind=exc.kind,message=str(exc));break
                 providers_used.append(reply.provider)
                 usage.append(reply.usage);latencies.append(reply.latency_s)
                 log("model_reply",step=step,provider=reply.provider,text=reply.text,calls=reply.calls,usage=reply.usage,
@@ -97,7 +97,7 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
                     messages.append({"role":"user","content":"Repair once. Output ONLY the required JSON; abstain instead of inventing evidence. Validation error: "+str(exc)[:2000]})
             if answer is None and failure is None:failure="step_budget"
     except ProviderError as exc:
-        failure=exc.kind;log("provider_error",kind=exc.kind,message=str(exc))
+        failure,failure_detail=exc.kind,str(exc);log("provider_error",kind=exc.kind,message=str(exc))
     except (asyncio.TimeoutError,TimeoutError):
         failure="timeout";log("timeout",scope="MCP/tool")
     except Exception as exc:
@@ -105,7 +105,7 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
         failure="execution_error";log("execution_error",exception_type=type(exc).__name__)
     events=list(getattr(provider,"events",[]))[event_offset:]
     for event in events:log("provider_event",details=event)
-    metrics={"run_id":run_id,"status":"ok" if answer is not None else "failed","failure":failure,
+    metrics={"run_id":run_id,"status":"ok" if answer is not None else "failed","failure":failure,"failure_detail":failure_detail,
              "provider":provider.name,"model":provider.model,"providers_used":sorted(set(providers_used)),
              "mock_software_test":provider.name=="mock" or "mock" in providers_used,"model_calls":model_calls,"tool_calls":len(calls),
              "valid_tool_calls":sum(c["valid_arguments"] for c in calls),"tool_errors":sum(c["result"]["is_error"] for c in calls),
