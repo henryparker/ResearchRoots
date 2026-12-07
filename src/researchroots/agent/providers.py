@@ -181,6 +181,9 @@ class GroqProvider(HTTPProvider):
         # Free-tier tokens-per-minute limits reset within a minute; a multi-call
         # agent run routinely hits them, so wait out Retry-After up to 60 s.
         kwargs.setdefault("max_retry_wait",60)
+        # With an 8k TPM limit and ~3-4k-token calls, one retry is often not
+        # enough: Groq's Retry-After can expire while the window is still full.
+        kwargs.setdefault("retries",3)
         super().__init__(**kwargs);self.model=model
         self.key=os.getenv("GROQ_API_KEY")
         if not re.fullmatch(r"[a-zA-Z0-9._/:-]+",model):raise ValueError("invalid model identifier")
@@ -200,8 +203,12 @@ class GroqProvider(HTTPProvider):
         except ProviderError as exc:
             # Groq rejects a malformed tool call from the model (HTTP 400 tool_use_failed); sample once more.
             if exc.kind!="tool_use_failed":raise
-            self.events.append({"event":"retry","reason":"tool_use_failed","temperature":0.5})
+            # gpt-oss often wraps its final JSON answer in a call to a nonexistent
+            # "json" tool; resampling repeats that, so ask for a plain-text reply.
+            unknown_tool="not in request.tools" in str(exc)
+            self.events.append({"event":"retry","reason":"tool_use_failed","temperature":0.5,"tool_choice":"none" if unknown_tool else "auto","detail":str(exc)[:300]})
             body["temperature"]=0.5
+            if unknown_tool and tools:body["tool_choice"]="none"
             payload,elapsed=await self.request("https://api.groq.com/openai/v1/chat/completions",body,{"Authorization":"Bearer "+self.key})
         msg=(payload.get("choices") or [{}])[0].get("message",{})
         calls=[]

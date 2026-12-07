@@ -160,5 +160,23 @@ class GroqErrorTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("secret-key-123", str(ctx.exception))
         self.assertEqual([b["temperature"] for b in bodies], [0, 0.5])
 
+    async def test_unknown_tool_retry_asks_for_text(self):
+        from researchroots.agent.providers import GroqProvider
+        import httpx
+        bodies = []
+        def handler(request):
+            bodies.append(json.loads(request.content))
+            if len(bodies) == 1:
+                return httpx.Response(400, json={"error": {"code": "tool_use_failed", "message": "attempted to call tool 'json' which was not in request.tools"}})
+            return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}], "usage": {}})
+        real = httpx.AsyncClient
+        tools = [{"name": "t", "description": "d", "inputSchema": {"type": "object"}}]
+        with patch.dict(os.environ, {"GROQ_API_KEY": "k"}), \
+             patch("researchroots.agent.providers.httpx.AsyncClient", lambda **kw: real(transport=httpx.MockTransport(handler), **kw)):
+            reply = await GroqProvider(retries=0).generate([{"role": "user", "content": "q"}], tools)
+        self.assertEqual(reply.text, "{}")
+        self.assertNotIn("tool_choice", bodies[0])
+        self.assertEqual(bodies[1]["tool_choice"], "none")
+
 if __name__ == "__main__":
     unittest.main()
