@@ -286,6 +286,8 @@ async def status(request: Request):
     elif cfg["llm_provider"] == "gemini":
         llm["credentials_present"] = bool(cfg["gemini_api_key"])
         llm["free_tier_confirmed"] = cfg["gemini_free_confirmed"]
+    if llm.get("credentials_present") is False:
+        llm["enabled"] = False  # no key: the UI must not offer AI
     snap = registry().snapshot
     return JSONResponse({"status": "ok", "version": __version__,
                          "data": {"default_provider": cfg["data_provider"], "openalex_key_present": bool(cfg["openalex_api_key"]),
