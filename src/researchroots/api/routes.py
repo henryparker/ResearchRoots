@@ -138,7 +138,11 @@ async def explore(request: Request):
             corpus = await asyncio.to_thread(search_openalex, topic, keywords or None, max_papers,
                                              settings()["openalex_api_key"], settings()["state_dir"] / "openalex_cache")
             corpus.provenance["seconds"] = round(time.monotonic() - start, 2)
-            return JSONResponse(corpus_payload(registry().add(corpus), max_papers))
+            payload = corpus_payload(registry().add(corpus), max_papers)
+            if len(corpus.papers) < max_papers:
+                payload["notice"] = (f"OpenAlex returned {len(corpus.papers)} unique papers for this topic "
+                                     f"(requested {max_papers}). Add keywords to broaden the search.")
+            return JSONResponse(payload)
         except RetrievalError as exc:
             notice = f"Live search unavailable ({exc}). Showing the frozen MBRL demonstration dataset instead."
     elif source in ("openalex", "live"):

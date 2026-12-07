@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 from ..models import Paper, deduplicate, doi_id, openalex_id, parse_work
 from ..ranking import analyze
-from .openalex import OpenAlexClient
+from .openalex import SELECT, OpenAlexClient, RetrievalError
 
 ROOT = Path(os.environ.get("RESEARCHROOTS_ROOT", Path(__file__).resolve().parents[3]))
 SNAPSHOT_DIR = ROOT / "data/snapshots/mbrl_2026-12-02"
@@ -106,19 +106,39 @@ def load_snapshot(snapshot=None, max_papers=200):
     return Corpus(papers, DEFAULT_TOPIC, as_of, provenance, corpus_id="snapshot")
 
 
+def paged_works(client, term, sort=None, per_page=100, max_pages=10):
+    """Page-numbered OpenAlex results (works without an API key, unlike cursor paging).
+
+    A generator: `collect` stops pulling once enough papers are found, so only the
+    pages that are needed are requested.
+    """
+    query = '"' + term.strip().strip('"') + '"'
+    for page in range(1, max_pages + 1):
+        params = {"search.title_and_abstract": query, "per_page": per_page, "select": SELECT, "page": page}
+        if sort:
+            params["sort"] = sort
+        body = client.fetch(params)
+        yield from body["results"]
+        total = body.get("meta", {}).get("count") or 0
+        if not body["results"] or page * per_page >= total:
+            return
+
+
 def search_openalex(topic, keywords=None, max_papers=100, api_key=None, cache_dir=None, client_factory=OpenAlexClient):
     """Live OpenAlex search for any topic. Raises RetrievalError if OpenAlex is unavailable."""
     terms = [k.strip() for k in (keywords or [topic]) if k and k.strip()][:5] or [topic]
     client = client_factory(Path(cache_dir or ROOT / "state/openalex_cache"), api_key=api_key,
-                            max_requests=10 * len(terms), interval=0.2)
-    papers = collect([client.works(term, "mixed") for term in terms], max_papers)
+                            max_requests=30 * len(terms), interval=0.2)
+    # Same mixed sampling as the frozen snapshot: relevance, most cited and newest, round-robin.
+    streams = [paged_works(client, term, sort) for term in terms
+               for sort in (None, "cited_by_count:desc", "publication_date:desc")]
+    papers = collect(streams, max_papers)
     if not papers:
-        from .openalex import RetrievalError
         raise RetrievalError("OpenAlex returned no papers for this topic")
     as_of = datetime.now(timezone.utc).date().isoformat()
     provenance = {"source": "live OpenAlex search", "mode": "live", "topic": topic, "keywords": terms,
                   "as_of_utc": as_of, "offline": False, "network_requests": client.requests,
-                  "cache_hits": client.cache_hits, "paper_count": len(papers),
+                  "cache_hits": client.cache_hits, "paper_count": len(papers), "requested_papers": max_papers,
                   "limitation": f"{len(papers)}-paper sample from OpenAlex keyword search; rankings are relative to this sample"}
     return Corpus(papers, topic, as_of, provenance)
 

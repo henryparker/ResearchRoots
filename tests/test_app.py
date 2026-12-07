@@ -84,6 +84,28 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.client.get(f"/api/corpus/{live.id}").json()["topic"], "synthetic live topic")
 
 
+class LiveSearchTests(unittest.TestCase):
+    def test_paging_fills_requested_size_without_api_key(self):
+        """Synthetic OpenAlex that returns only 25 works per page: paging must reach max_papers."""
+        import io
+        from urllib.parse import parse_qs, urlparse
+        from researchroots.data import OpenAlexClient, search_openalex
+        calls = []
+        def opener(request, timeout):
+            q = parse_qs(urlparse(request.full_url).query)
+            page, sort = int(q["page"][0]), q.get("sort", ["relevance"])[0]
+            calls.append((sort, page))
+            offset = {"relevance": 0, "cited_by_count:desc": 10, "publication_date:desc": 20}[sort]
+            works = [{"id": f"https://openalex.org/W{offset + (page - 1) * 25 + i + 1}", "title": f"SYNTHETIC {i}",
+                      "publication_date": "2020-01-01", "cited_by_count": 5, "referenced_works": []} for i in range(25)]
+            return io.BytesIO(json.dumps({"meta": {"count": 1000}, "results": works}).encode())
+        factory = lambda cache, **kw: OpenAlexClient(cache, opener=opener, sleep=lambda s: None, **kw)
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = search_openalex("synthetic topic", max_papers=100, api_key="", cache_dir=tmp, client_factory=factory)
+        self.assertEqual(len(corpus.papers), 100)
+        self.assertTrue(any(page > 1 for _, page in calls))
+
+
 class CorpusSharingTests(unittest.IsolatedAsyncioTestCase):
     async def test_mcp_reads_the_same_corpus_as_the_api(self):
         snapshot = load_snapshot()
