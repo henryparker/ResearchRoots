@@ -35,8 +35,8 @@ class Provider(Protocol):
 
 
 class HTTPProvider:
-    def __init__(self,timeout=30,retries=1):
-        self.timeout,self.retries=timeout,retries
+    def __init__(self,timeout=30,retries=1,max_retry_wait=10):
+        self.timeout,self.retries,self.max_retry_wait=timeout,retries,max_retry_wait
         self.events=[]
 
     async def request(self,url,body,headers=None,method="POST"):
@@ -54,8 +54,8 @@ class HTTPProvider:
                     except ValueError:
                         try:delay=max(0,(parsedate_to_datetime(retry_after)-datetime.now(timezone.utc)).total_seconds())
                         except (ValueError,TypeError):delay=2**attempt
-                    if not 0<=delay<=10:
-                        raise ProviderError("rate_limit","retry wait exceeds local 10-second budget; resume later")
+                    if not 0<=delay<=self.max_retry_wait:
+                        raise ProviderError("rate_limit",f"retry wait {delay:g}s exceeds local {self.max_retry_wait:g}-second budget; resume later")
                     self.events.append({"event":"retry","http_status":response.status_code,"attempt":attempt+1,"delay_s":delay})
                     await asyncio.sleep(delay);continue
                 if response.status_code>=400:
@@ -165,6 +165,9 @@ class GroqProvider(HTTPProvider):
     """Groq free tier through its OpenAI-compatible API. Never called without a key."""
     name="groq"
     def __init__(self,model="openai/gpt-oss-20b",**kwargs):
+        # Free-tier tokens-per-minute limits reset within a minute; a multi-call
+        # agent run routinely hits them, so wait out Retry-After up to 60 s.
+        kwargs.setdefault("max_retry_wait",60)
         super().__init__(**kwargs);self.model=model
         self.key=os.getenv("GROQ_API_KEY")
         if not re.fullmatch(r"[a-zA-Z0-9._/:-]+",model):raise ValueError("invalid model identifier")
