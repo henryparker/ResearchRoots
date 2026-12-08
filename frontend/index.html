@@ -9,49 +9,47 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="logo"><span class="dot"></span>ResearchRoots</div>
-  <form id="explore-form" class="search">
-    <input id="topic" value="model-based reinforcement learning" maxlength="200" aria-label="Research topic">
-    <select id="source" aria-label="Data source"><option value="snapshot">Frozen snapshot</option><option value="openalex">Live OpenAlex</option></select>
-    <button type="button" id="toggle-keywords" class="link">Keywords</button>
-    <button type="submit" class="primary">Explore</button>
+  <a class="logo" id="home-link"><span class="dot"></span>ResearchRoots</a>
+  <form id="mini-form" class="search hidden">
+    <input id="mini-question" maxlength="500" aria-label="Research question">
+    <button type="submit" class="primary">Ask</button>
   </form>
-  <div class="status-line"><span id="data-badge"></span><span id="ai-badge"></span></div>
+  <div class="status-line"><span id="ai-badge"></span>
+    <nav><button data-page="results" id="nav-results" class="hidden">Results</button><button data-page="evaluation">Evaluation</button><button data-page="status">Status</button></nav></div>
 </header>
-<div id="keyword-panel" class="keyword-panel hidden">
-  <textarea id="keywords" rows="2" placeholder="Search keywords for live search, one per line (default: the topic)"></textarea>
-  <button type="button" id="suggest">Suggest with AI</button>
-</div>
 
-<div class="subbar">
-  <div id="corpus-title" class="corpus-title"></div>
-  <div class="tabs"><button data-list="established" class="active">Established Roots</button><button data-list="emerging">Emerging Roots</button></div>
-  <nav><button data-page="explore" class="active">Graph</button><button data-page="agent">Agent</button><button data-page="evaluation">Evaluation</button><button data-page="status">Status</button></nav>
-</div>
-<div id="notice" class="notice hidden"></div>
-
-<main id="page-explore" class="page explore">
-  <aside class="list-pane">
-    <input id="filter" class="filter" placeholder="Filter papers in this corpus">
-    <ol id="ranking" class="papers-list"></ol>
-  </aside>
-  <section class="graph-pane">
-    <div id="graph"></div>
-    <div class="graph-foot"><span id="graph-info"></span>
-      <div class="legend"><span id="year-min"></span><i class="ramp"></i><span id="year-max"></span><small>size = citations · opacity = ranking score</small></div></div>
-  </section>
-  <aside class="detail-pane" id="details"><p class="muted">Select a paper.</p></aside>
+<main id="page-home" class="page home">
+  <div class="hero">
+    <h1><span class="dot"></span>What would you like to research?</h1>
+    <form id="ask-form" class="composer">
+      <textarea id="question" rows="3" maxlength="500" placeholder="Ask about a research area, e.g. Find papers related to hybrid RL"></textarea>
+      <div class="composer-row">
+        <select id="agent-mode" aria-label="Agent"><option value="native">Native agent</option><option value="compact">Compact pipeline</option></select>
+        <button type="submit" class="primary send" aria-label="Ask">↑</button>
+      </div>
+    </form>
+    <p class="hint muted">Searches OpenAlex, ranks the papers, draws their citation graph, then the agent answers from the abstracts.</p>
+  </div>
 </main>
 
-<main id="page-agent" class="page hidden">
-  <div class="sheet">
-    <h2>MCP research agent</h2>
-    <p class="muted">Ask a research question. The agent can first search OpenAlex for it (the result becomes the corpus in the Graph view), then reads papers through the six read-only MCP tools. Papers it cites are ringed in orange in the graph.</p>
-    <textarea id="agent-query" rows="3">Find papers related to hybrid RL</textarea>
-    <label class="check"><input type="checkbox" id="agent-search" checked> Search OpenAlex for this question first (otherwise use the corpus currently shown)</label>
-    <div class="row"><select id="agent-mode"><option value="native">Native agent (configured LLM)</option><option value="compact">Compact pipeline (local Ollama)</option></select>
-      <button id="agent-run" class="primary">Run agent</button></div>
-    <div id="agent-out" class="agent-answer"></div>
+<main id="page-results" class="page results hidden">
+  <div class="subbar"><div id="corpus-title" class="corpus-title"></div><div id="progress" class="progress"></div></div>
+  <div id="notice" class="notice hidden"></div>
+  <div class="explore">
+    <aside class="list-pane">
+      <div class="tabs"><button data-pane="answer" class="active">Answer</button><button data-pane="papers">Ranked papers</button></div>
+      <div id="answer-pane" class="agent-answer"></div>
+      <div id="papers-pane" class="hidden">
+        <input id="filter" class="filter" placeholder="Filter papers">
+        <ol id="ranking" class="papers-list"></ol>
+      </div>
+    </aside>
+    <section class="graph-pane">
+      <div id="graph"></div>
+      <div class="graph-foot"><span id="graph-info"></span>
+        <div class="legend"><span id="year-min"></span><i class="ramp"></i><span id="year-max"></span><small>size = citations · opacity = ranking score</small></div></div>
+    </section>
+    <aside class="detail-pane" id="details"><p class="muted">Select a paper.</p></aside>
   </div>
 </main>
 <main id="page-evaluation" class="page hidden"><div class="sheet" id="evaluation"></div></main>

@@ -1,5 +1,5 @@
 // ResearchRoots frontend: plain JavaScript, no build step. All data comes from /api.
-const state = { agentIds: new Set(), corpus: null, list: "established", selected: null, compare: null, cy: null, status: null };
+const state = { busy: false, agentIds: new Set(), corpus: null, list: "established", selected: null, compare: null, cy: null, status: null };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (x, d = 3) => (x === null || x === undefined ? "–" : Number(x).toFixed(d));
@@ -22,20 +22,16 @@ function showCorpus(data, keepSelection = false) {
   state.corpus = data;
   if (!keepSelection) { state.selected = null; state.compare = null; }
   const p = data.provenance;
-  const source = p.mode === "live" ? "Live OpenAlex" : `Frozen snapshot · ${data.as_of}`;
+  const source = p.mode === "live" ? `OpenAlex · ${data.as_of}` : `frozen MBRL dataset · ${data.as_of}`;
   $("corpus-title").innerHTML = `${esc(data.topic)}<small>${esc(source)} · top ${Math.min(data.shown, data.corpus_size)} of ${data.corpus_size} papers</small>`;
-  $("data-badge").textContent = p.mode === "live" ? "Data: live" : "Data: snapshot";
   refreshNotice();
   renderList(); renderGraph();
   if (!keepSelection || !state.selected) $("details").innerHTML = '<p class="muted">Select a paper in the list or graph.</p>';
 }
 
 function refreshNotice() {
-  const data = state.corpus, live = data.provenance.mode === "live", count = data[state.list].length;
-  if (data.notice && (data.fallback || live)) return notice(data.notice);
-  if (count < Math.min(data.shown, data.corpus_size))
-    return notice(`Only ${count} papers are eligible for ${state.list === "emerging" ? "Emerging Roots (published in the last 5 years with at least 3 citations)" : "Established Roots"}.`);
-  notice("");
+  const data = state.corpus;
+  notice(data.notice && (data.fallback || data.provenance.mode === "live") ? data.notice : "");
 }
 
 function renderList() {
@@ -148,8 +144,7 @@ async function selectPaper(id) {
     <h2>${esc(p.title)}</h2>
     <div class="authors">${esc(authors.slice(0, 6).join(", "))}${authors.length > 6 ? ` +${authors.length - 6} authors` : ""}</div>
     <div class="facts"><span>${esc((p.publication_date || "").slice(0, 4) || "n.d.")}</span><span>${p.citation_count ?? "?"} citations</span>
-      ${p.ranks.established ? `<span class="chip">Established #${p.ranks.established}</span>` : ""}
-      ${p.ranks.emerging ? `<span class="chip">Emerging #${p.ranks.emerging}</span>` : ""}
+      ${p.ranks.established ? `<span class="chip">Rank #${p.ranks.established}</span>` : ""}
       <a href="${esc(p.id)}" target="_blank">OpenAlex</a>${p.doi ? `<a href="${esc(p.doi)}" target="_blank">DOI</a>` : ""}</div>
     <div class="abstract">${p.abstract ? esc(p.abstract) : '<span class="muted">No abstract available.</span>'}</div>
     <div class="section"><h3>AI analysis</h3><div class="btn-row">
@@ -195,29 +190,6 @@ async function runRelation(a, b) {
   state.compare = null;
 }
 
-// ---------- explore form ----------
-async function explore(ev) {
-  ev?.preventDefault();
-  const btn = ev?.submitter || document.querySelector("#explore-form .primary");
-  btn.disabled = true; btn.textContent = $("source").value === "openalex" ? "Searching…" : "Loading…";
-  try {
-    const keywords = $("keywords").value.split("\n").map((s) => s.trim()).filter(Boolean);
-    state.agentIds = new Set();
-    showCorpus(await api("/api/explore", { topic: $("topic").value, keywords, source: $("source").value }));
-    if (state.corpus.established.length) selectPaper(state.corpus.established[0].id);
-  } catch (e) { notice("Explore failed: " + e.message); }
-  btn.disabled = false; btn.textContent = "Explore";
-}
-
-async function suggestKeywords() {
-  try {
-    const d = await api("/api/keywords", { topic: $("topic").value });
-    if (d.ai_enabled === false && !d.keywords) return notice(d.message);
-    $("keywords").value = d.keywords.join("\n");
-    if (!d.ai_enabled) notice("AI is disabled, so the topic itself is used as the only keyword.");
-  } catch (e) { notice(e.message); }
-}
-
 let filterTimer;
 async function filterCorpus() {
   clearTimeout(filterTimer);
@@ -235,14 +207,12 @@ async function loadStatus() {
   const ai = s.llm.enabled;
   $("ai-badge").textContent = ai ? `AI: ${s.llm.provider} (${s.llm.model})` : "AI: off";
   $("ai-badge").className = ai ? "on" : "";
-  document.querySelector('#agent-mode option[value="compact"]').textContent = `Compact pipeline (local Ollama · ${s.llm.ollama_model})`;
-  document.querySelector('#agent-mode option[value="native"]').textContent = `Native agent (${ai ? `${s.llm.provider} · ${s.llm.model}` : "AI off"})`;
-  $("source").value = s.data.default_provider === "openalex" ? "openalex" : "snapshot";
+  document.querySelector('#agent-mode option[value="compact"]').textContent = `Compact pipeline · Ollama ${s.llm.ollama_model}`;
+  document.querySelector('#agent-mode option[value="native"]').textContent = ai ? `Native agent · ${s.llm.provider} ${s.llm.model}` : "AI off: papers and graph only";
   $("status").innerHTML = `<h2>System status</h2><table>
     <tr><th>Component</th><th>State</th></tr>
     <tr><td>Application</td><td>${esc(s.status)} · v${esc(s.version)}</td></tr>
-    <tr><td>Default data source</td><td>${esc(s.data.default_provider)}</td></tr>
-    <tr><td>Frozen snapshot</td><td>${esc(s.data.snapshot.topic)} · ${s.data.snapshot.papers} papers · as of ${esc(s.data.snapshot.as_of)}</td></tr>
+    <tr><td>Data source</td><td>live OpenAlex · fallback: frozen ${esc(s.data.snapshot.topic)} dataset (${s.data.snapshot.papers} papers, ${esc(s.data.snapshot.as_of)})</td></tr>
     <tr><td>OpenAlex API key</td><td>${s.data.openalex_key_present ? "present" : "not set (anonymous access)"}</td></tr>
     <tr><td>LLM provider</td><td>${esc(s.llm.provider)} ${ai ? "· " + esc(s.llm.model) : "· AI features disabled"} ${s.llm.error ? "· " + esc(s.llm.error) : ""}
       ${s.llm.credentials_present === false ? "· API key missing" : ""}</td></tr>
@@ -293,56 +263,68 @@ function agentHtml(a, m) {
       `<li>${paperLink(r.source_id, name(r.source_id))} → ${paperLink(r.target_id, name(r.target_id))} <span class="tag ${r.kind === "verified_citation" ? "verified" : "inferred"}">${r.kind === "verified_citation" ? "cites (verified)" : "LLM inferred"}</span>${r.kind === "verified_citation" ? "" : " " + esc(r.explanation)}</li>`).join("")}</ul>` : "";
   const limits = [...new Set(a.limitations)];
   return `<p>${esc(a.answer)}</p>${papers}${rels}<h3>Limitations</h3><ul>${limits.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
-    <p class="muted">${m ? `${m.model_calls} model calls · ${m.valid_tool_calls} tool calls · ${fmt(m.wall_seconds, 1)} s · ${esc(m.provider)} ${esc(m.model)} · ` : ""}<a data-show-graph>Show in graph</a></p>`;
+    <p class="muted">${m ? `${m.model_calls} model calls · ${m.valid_tool_calls} tool calls · ${fmt(m.wall_seconds, 1)} s · ${esc(m.provider)} ${esc(m.model)} ` : ""}</p>`;
 }
 
-function showGraphPage(id) {
-  document.querySelector('nav button[data-page="explore"]').click();
-  if (id) selectPaper(id);
+// ---------- ask flow: keywords -> OpenAlex -> ranking + graph -> agent ----------
+function showPage(name) {
+  document.querySelectorAll(".page").forEach((p) => p.classList.toggle("hidden", p.id !== "page-" + name));
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("active", x.dataset.page === name));
+  $("mini-form").classList.toggle("hidden", name === "home");
+  if (name === "evaluation") loadEvaluation();
+  if (name === "status") loadStatus();
+  if (name === "results" && state.cy) state.cy.resize();
 }
+function showPane(name) {
+  document.querySelectorAll(".list-pane .tabs button").forEach((x) => x.classList.toggle("active", x.dataset.pane === name));
+  $("answer-pane").classList.toggle("hidden", name !== "answer");
+  $("papers-pane").classList.toggle("hidden", name !== "papers");
+}
+function progress(text) { $("progress").textContent = text || ""; $("progress").classList.toggle("busy", !!text); }
 
-async function runAgent() {
-  const btn = $("agent-run"); btn.disabled = true;
-  $("agent-out").textContent = $("agent-search").checked ? "Searching OpenAlex, then running the agent… (local models can take a few minutes)" : "Running the agent… (local models can take a few minutes)";
+async function ask(question) {
+  question = question.trim();
+  if (!question || state.busy) return;
+  state.busy = true; state.agentIds = new Set(); state.corpus = null;
+  $("mini-question").value = question; $("nav-results").classList.remove("hidden");
+  showPage("results"); showPane("answer"); notice("");
+  $("corpus-title").innerHTML = esc(question);
+  $("answer-pane").innerHTML = '<p class="muted">Working on it…</p>';
+  $("details").innerHTML = '<p class="muted">Select a paper in the list or graph.</p>';
+  if (state.cy) { state.cy.destroy(); state.cy = null; } $("graph-info").textContent = "";
   try {
-    const d = await api(`/api/corpus/${state.corpus.corpus_id}/agent`, { query: $("agent-query").value, mode: $("agent-mode").value, search: $("agent-search").checked });
-    if (d.ai_enabled === false) { $("agent-out").textContent = d.message; return; }
-    if (d.corpus) { state.agentIds = new Set(d.agent_papers || []); showCorpus(Object.assign(d.corpus, { notice: d.notice })); }
-    const note = d.notice ? `<p class="muted">${esc(d.notice)}</p>` : "";
-    $("agent-out").innerHTML = note + (d.answer ? agentHtml(d.answer, d.metrics) : `<p class="fail">${esc(agentFailure(d.metrics))}</p>`);
-  } catch (e) { $("agent-out").textContent = e.message; }
-  finally { btn.disabled = false; }
+    progress("Choosing search keywords…");
+    const kw = await api("/api/keywords", { topic: question }).catch(() => ({ keywords: [question] }));
+    const keywords = kw.keywords && kw.keywords.length > 1 ? kw.keywords.slice(1) : [question];
+    progress(`Searching OpenAlex: ${keywords.join(", ")}…`);
+    showCorpus(await api("/api/explore", { topic: question, keywords, source: "openalex" }));
+    if (state.corpus.established.length) selectPaper(state.corpus.established[0].id);
+    if (!state.status?.llm.enabled && $("agent-mode").value === "native") {
+      $("answer-pane").innerHTML = '<p class="muted">AI is off (LLM_PROVIDER=none), so there is no written answer. The ranked papers and their citation graph are shown.</p>';
+      return showPane("papers");
+    }
+    progress("The agent is reading the papers… (local models can take a few minutes)");
+    const d = await api(`/api/corpus/${state.corpus.corpus_id}/agent`, { query: question, mode: $("agent-mode").value });
+    if (d.ai_enabled === false) { $("answer-pane").innerHTML = `<p class="muted">${esc(d.message)}</p>`; return showPane("papers"); }
+    if (d.corpus) { state.agentIds = new Set(d.agent_papers || []); showCorpus(Object.assign(d.corpus, { notice: state.corpus.notice, fallback: state.corpus.fallback }), true); }
+    $("answer-pane").innerHTML = d.answer ? agentHtml(d.answer, d.metrics) : `<p class="fail">${esc(agentFailure(d.metrics))}</p>`;
+    if (state.agentIds.size) selectPaper([...state.agentIds][0]);
+  } catch (e) {
+    $("answer-pane").innerHTML = `<p class="fail">${esc(e.message)}</p>`;
+  } finally { state.busy = false; progress(""); }
 }
 
 // ---------- wiring ----------
-document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
-  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("active", x === b));
-  document.querySelectorAll(".page").forEach((p) => p.classList.toggle("hidden", p.id !== "page-" + b.dataset.page));
-  if (b.dataset.page === "evaluation") loadEvaluation();
-  if (b.dataset.page === "status") loadStatus();
-  if (b.dataset.page === "explore" && state.cy) state.cy.resize();
-}));
-document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => {
-  state.list = b.dataset.list;
-  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
-  $("filter").value = ""; refreshNotice(); renderList(); renderGraph();
-  const first = state.corpus[state.list][0];
-  if (first) selectPaper(first.id);
-}));
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => showPage(b.dataset.page)));
+document.querySelectorAll(".list-pane .tabs button").forEach((b) => (b.onclick = () => showPane(b.dataset.pane)));
+$("home-link").onclick = () => { showPage("home"); $("question").focus(); };
+$("ask-form").onsubmit = (ev) => { ev.preventDefault(); ask($("question").value); };
+$("question").onkeydown = (ev) => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); ask($("question").value); } };
+$("mini-form").onsubmit = (ev) => { ev.preventDefault(); ask($("mini-question").value); };
 $("ranking").onclick = (ev) => { const li = ev.target.closest("li[data-id]"); if (li) selectPaper(li.dataset.id); };
 $("details").onclick = (ev) => { const a = ev.target.closest("a[data-id]"); if (a) selectPaper(a.dataset.id); };
-$("explore-form").onsubmit = explore;
-$("suggest").onclick = suggestKeywords;
+$("answer-pane").onclick = (ev) => { const a = ev.target.closest("a[data-id]"); if (a) selectPaper(a.dataset.id); };
 $("filter").oninput = filterCorpus;
-$("toggle-keywords").onclick = () => $("keyword-panel").classList.toggle("hidden");
-$("agent-run").onclick = runAgent;
-$("agent-out").onclick = (ev) => {
-  const a = ev.target.closest("a[data-id]"); if (a) return showGraphPage(a.dataset.id);
-  if (ev.target.closest("a[data-show-graph]")) showGraphPage([...state.agentIds][0]);
-};
 
-(async () => {
-  await loadStatus().catch((e) => notice("Status unavailable: " + e.message));
-  showCorpus(await api("/api/corpus/snapshot"));
-  selectPaper(state.corpus.established[0].id);
-})();
+loadStatus().catch((e) => notice("Status unavailable: " + e.message));
+showPage("home"); $("question").focus();

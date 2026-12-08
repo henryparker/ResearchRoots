@@ -1,13 +1,13 @@
 # ResearchRoots
 
-A free, interactive research-literature explorer. Enter a research topic, retrieve papers
-from OpenAlex, see **Established Roots** and **Emerging Roots** rankings and an interactive
-citation graph, open paper details and citation history, and (optionally) ask an LLM for an
-evidence-checked summary or a relationship analysis. Verified citations always come from
-OpenAlex data; anything the model writes is labelled as inferred.
+A free, interactive research-literature explorer. Ask a research question: the app picks
+search keywords, retrieves papers from OpenAlex, ranks them, draws their citation graph and
+lets an agent answer from the abstracts through six read-only MCP tools. Papers the agent
+cites are ringed in the graph; click any paper for details and citation history. Verified
+citations always come from OpenAlex data; anything the model writes is labelled as inferred.
 
-Runs fully offline with the frozen 200-paper model-based RL snapshot, with no API key.
-Running cost: $0. Only free tiers are used, and nothing upgrades automatically.
+If OpenAlex is unreachable, the app falls back to the frozen 200-paper model-based RL
+dataset with a visible notice. Running cost: $0. Only free tiers are used.
 
 Module layout and interfaces: [ARCHITECTURE.md](ARCHITECTURE.md).
 
