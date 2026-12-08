@@ -83,11 +83,11 @@ def surname(paper):
     return name.split()[-1] if name else "Unknown"
 
 
-def corpus_payload(c, top):
-    """Top-`top` papers of each ranking, plus the citation edges among the papers shown."""
+def corpus_payload(c, top, extra=()):
+    """Top-`top` papers of each ranking (plus `extra` papers, e.g. cited by the agent) and the edges among them."""
     established = [ranked_row(r, "established") for r in c.established[:top]]
     emerging = [ranked_row(r, "emerging") for r in c.emerging[:top]]
-    shown = {r["id"] for r in established} | {r["id"] for r in emerging}
+    shown = {r["id"] for r in established} | {r["id"] for r in emerging} | {pid for pid in extra if pid in c.papers}
     est_rank = {r["id"]: r["rank"] for r in c.established}
     emg_rank = {r["id"]: r["rank"] for r in c.emerging}
     nodes = []
@@ -241,6 +241,20 @@ async def agent(request: Request):
     if agent_lock.locked():
         return error("one agent request at a time; retry shortly", 429)
     async with agent_lock:
+        notice = None
+        if data.get("search"):
+            # Retrieval step: LLM keywords for the question, live OpenAlex search, and the result becomes the corpus.
+            try:
+                keywords = await expand_query(make_provider(cfg), query[:200])
+            except (ProviderError, AIDisabled, ValueError):
+                keywords = [query[:200]]
+            try:
+                corpus = await asyncio.to_thread(search_openalex, query[:200], keywords, cfg["max_papers"],
+                                                 cfg["openalex_api_key"], cfg["state_dir"] / "openalex_cache")
+                c = registry().add(corpus)
+                notice = f"Searched OpenAlex for: {', '.join(keywords)} ({len(corpus.papers)} papers)."
+            except RetrievalError as exc:
+                notice = f"Live search unavailable ({exc}); the agent used the corpus currently shown."
         run_id = str(uuid.uuid4())
         out = cfg["state_dir"] / "runs" / run_id
         corpus_file = registry().file_for(c)
@@ -252,7 +266,12 @@ async def agent(request: Request):
         else:
             from ..agent.native import run_agent
             result = await run_agent(query, make_provider(cfg), out, corpus_file=corpus_file)
-    return JSONResponse({"run_id": run_id, "corpus_id": c.id, "answer": result["answer"], "metrics": result["metrics"]},
+    answer = result["answer"] or {}
+    cited = [a.get("paper_id") for a in answer.get("assessments", [])]
+    cited += [pid for r in answer.get("relationships", []) for pid in (r.get("source_id"), r.get("target_id"))]
+    cited = list(dict.fromkeys(pid for pid in cited if pid in c.papers))
+    return JSONResponse({"run_id": run_id, "corpus_id": c.id, "answer": result["answer"], "metrics": result["metrics"],
+                         "notice": notice, "agent_papers": cited, "corpus": corpus_payload(c, cfg["max_papers"], cited)},
                         status_code=200 if result["answer"] else 503)
 
 

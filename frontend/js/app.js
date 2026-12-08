@@ -1,5 +1,5 @@
 // ResearchRoots frontend: plain JavaScript, no build step. All data comes from /api.
-const state = { corpus: null, list: "established", selected: null, compare: null, cy: null, status: null };
+const state = { agentIds: new Set(), corpus: null, list: "established", selected: null, compare: null, cy: null, status: null };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (x, d = 3) => (x === null || x === undefined ? "–" : Number(x).toFixed(d));
@@ -50,6 +50,7 @@ function renderList() {
 
 function renderGraph() {
   const ids = new Set(state.corpus[state.list].map((r) => r.id));
+  state.agentIds.forEach((id) => nodeOf(id) && ids.add(id));  // papers cited by the agent are always drawn
   const nodes = state.corpus.graph.nodes.filter((n) => ids.has(n.id));
   const edges = state.corpus.graph.edges.filter((e) => ids.has(e.source) && ids.has(e.target));
   const years = nodes.map((n) => +n.year).filter(Boolean);
@@ -60,12 +61,12 @@ function renderGraph() {
   // Influence = score in the current ranking -> opacity (high influence = more opaque).
   const scores = Object.fromEntries(state.corpus[state.list].map((r) => [r.id, r.score]));
   const sMax = Math.max(...Object.values(scores), 1e-9), sMin = Math.min(...Object.values(scores));
-  const influence = (id) => (scores[id] - sMin) / (sMax - sMin || 1);
+  const influence = (id) => ((scores[id] ?? sMin) - sMin) / (sMax - sMin || 1);
   if (state.cy) state.cy.destroy();
   state.cy = cytoscape({
     container: $("graph"), minZoom: 0.2, maxZoom: 3,
     elements: [
-      ...nodes.map((n) => ({ data: { id: n.id, label: n.label,
+      ...nodes.map((n) => ({ classes: state.agentIds.has(n.id) ? "cited" : "", data: { id: n.id, label: n.label,
         size: 14 + 56 * (Math.sqrt(n.citations || 0) - cMin) / cSpan,
         alpha: 0.4 + 0.6 * influence(n.id),
         color: yearColor(+n.year && y1 > y0 ? (+n.year - y0) / (y1 - y0) : 0.5) } })),
@@ -77,6 +78,7 @@ function renderGraph() {
         "text-outline-color": "#fff", "text-outline-width": 2, "text-outline-opacity": 0.85, "min-zoomed-font-size": 7,
         "border-width": 1, "border-color": "#7b8794", "border-opacity": 0.45 } },
       { selector: "node.faded", style: { opacity: 0.6 } },
+      { selector: "node.cited", style: { "border-width": 4, "border-color": "#d97706", "border-opacity": 1, "font-weight": 700 } },
       { selector: "node:selected", style: { "border-width": 4, "border-color": "#8e3b78", "border-opacity": 1, color: "#8e3b78", "font-weight": 700 } },
       { selector: "edge", style: { width: 0.8, "line-color": "#9aa5b1", opacity: 0.35, "curve-style": "straight",
         "target-arrow-shape": "triangle", "target-arrow-color": "#9aa5b1", "arrow-scale": 0.5 } },
@@ -86,7 +88,8 @@ function renderGraph() {
   layoutGraph();
   state.cy.on("tap", "node", (ev) => selectPaper(ev.target.id()));
   state.cy.on("tap", (ev) => { if (ev.target === state.cy) clearHighlight(); });
-  $("graph-info").textContent = `${nodes.length} papers · ${edges.length} citations between them`;
+  $("graph-info").textContent = `${nodes.length} papers · ${edges.length} citations between them` +
+    (state.agentIds.size ? ` · orange ring = cited by the agent (${state.agentIds.size})` : "");
   if (state.selected && ids.has(state.selected)) highlight(state.selected);
 }
 
@@ -199,6 +202,7 @@ async function explore(ev) {
   btn.disabled = true; btn.textContent = $("source").value === "openalex" ? "Searching…" : "Loading…";
   try {
     const keywords = $("keywords").value.split("\n").map((s) => s.trim()).filter(Boolean);
+    state.agentIds = new Set();
     showCorpus(await api("/api/explore", { topic: $("topic").value, keywords, source: $("source").value }));
     if (state.corpus.established.length) selectPaper(state.corpus.established[0].id);
   } catch (e) { notice("Explore failed: " + e.message); }
@@ -275,25 +279,39 @@ function agentFailure(m) {
     `\n\n${m.model_calls} model calls · ${m.valid_tool_calls}/${m.tool_calls} valid tool calls · ${fmt(m.wall_seconds, 1)} s · ${m.provider} ${m.model}`;
 }
 
-function agentText(a, m) {
-  const parts = [a.answer];
-  for (const p of a.assessments) {
-    parts.push(`\n■ ${p.title} (${p.paper_id.replace("https://openalex.org/", "")})\n  ${p.contribution_category} · uncertainty ${p.uncertainty}${p.abstained ? " · abstained" : ""}\n  ${p.contribution_summary}` +
-      p.supporting_evidence.map((e) => `\n  “${e.quote}” (${e.field})`).join(""));
-  }
-  if (a.relationships.length) parts.push("\nRelationships:\n" + a.relationships.map((r) => `  ${r.source_id.replace("https://openalex.org/", "")} → ${r.target_id.replace("https://openalex.org/", "")} [${r.kind}] ${r.explanation}`).join("\n"));
-  parts.push("\nLimitations:\n" + a.limitations.map((l) => "  - " + l).join("\n"));
-  if (m) parts.push(`\n${m.model_calls} model calls · ${m.valid_tool_calls} tool calls · ${fmt(m.wall_seconds, 1)} s · ${m.provider} ${m.model}`);
-  return parts.join("\n");
+const shortId = (id) => String(id).replace("https://openalex.org/", "");
+function paperLink(id, title) { return `<a data-id="${esc(id)}">${esc(title || titleOf(id) || shortId(id))}</a>`; }
+
+function agentHtml(a, m) {
+  const titles = Object.fromEntries(a.assessments.map((p) => [p.paper_id, p.title]));
+  const name = (id) => titles[id] || nodeOf(id)?.title || shortId(id);
+  const papers = a.assessments.map((p) => `<div class="paper"><b>${paperLink(p.paper_id, p.title)}</b>
+      <div class="muted">${esc(p.contribution_category)} · uncertainty ${esc(p.uncertainty)}${p.abstained ? " · abstained" : ""}</div>
+      <p>${esc(p.contribution_summary)}</p>
+      ${p.supporting_evidence.map((e) => `<blockquote><span class="tag verified">quote from ${esc(e.field)}</span> “${esc(e.quote)}”</blockquote>`).join("")}</div>`).join("");
+  const rels = a.relationships.length ? `<h3>Relationships</h3><ul>${a.relationships.map((r) =>
+      `<li>${paperLink(r.source_id, name(r.source_id))} → ${paperLink(r.target_id, name(r.target_id))} <span class="tag ${r.kind === "verified_citation" ? "verified" : "inferred"}">${r.kind === "verified_citation" ? "cites (verified)" : "LLM inferred"}</span>${r.kind === "verified_citation" ? "" : " " + esc(r.explanation)}</li>`).join("")}</ul>` : "";
+  const limits = [...new Set(a.limitations)];
+  return `<p>${esc(a.answer)}</p>${papers}${rels}<h3>Limitations</h3><ul>${limits.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+    <p class="muted">${m ? `${m.model_calls} model calls · ${m.valid_tool_calls} tool calls · ${fmt(m.wall_seconds, 1)} s · ${esc(m.provider)} ${esc(m.model)} · ` : ""}<a data-show-graph>Show in graph</a></p>`;
+}
+
+function showGraphPage(id) {
+  document.querySelector('nav button[data-page="explore"]').click();
+  if (id) selectPaper(id);
 }
 
 async function runAgent() {
-  const btn = $("agent-run"); btn.disabled = true; $("agent-out").textContent = "Running… (local models can take a minute)";
+  const btn = $("agent-run"); btn.disabled = true;
+  $("agent-out").textContent = $("agent-search").checked ? "Searching OpenAlex, then running the agent… (local models can take a few minutes)" : "Running the agent… (local models can take a few minutes)";
   try {
-    const d = await api(`/api/corpus/${state.corpus.corpus_id}/agent`, { query: $("agent-query").value, mode: $("agent-mode").value });
-    $("agent-out").textContent = d.ai_enabled === false ? d.message : d.answer ? agentText(d.answer, d.metrics) : agentFailure(d.metrics);
+    const d = await api(`/api/corpus/${state.corpus.corpus_id}/agent`, { query: $("agent-query").value, mode: $("agent-mode").value, search: $("agent-search").checked });
+    if (d.ai_enabled === false) { $("agent-out").textContent = d.message; return; }
+    if (d.corpus) { state.agentIds = new Set(d.agent_papers || []); showCorpus(Object.assign(d.corpus, { notice: d.notice })); }
+    const note = d.notice ? `<p class="muted">${esc(d.notice)}</p>` : "";
+    $("agent-out").innerHTML = note + (d.answer ? agentHtml(d.answer, d.metrics) : `<p class="fail">${esc(agentFailure(d.metrics))}</p>`);
   } catch (e) { $("agent-out").textContent = e.message; }
-  btn.disabled = false;
+  finally { btn.disabled = false; }
 }
 
 // ---------- wiring ----------
@@ -318,6 +336,10 @@ $("suggest").onclick = suggestKeywords;
 $("filter").oninput = filterCorpus;
 $("toggle-keywords").onclick = () => $("keyword-panel").classList.toggle("hidden");
 $("agent-run").onclick = runAgent;
+$("agent-out").onclick = (ev) => {
+  const a = ev.target.closest("a[data-id]"); if (a) return showGraphPage(a.dataset.id);
+  if (ev.target.closest("a[data-show-graph]")) showGraphPage([...state.agentIds][0]);
+};
 
 (async () => {
   await loadStatus().catch((e) => notice("Status unavailable: " + e.message));
