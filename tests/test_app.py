@@ -90,14 +90,14 @@ class ApiTests(unittest.TestCase):
         cited = live.established[-1]["id"]  # outside the top rows: must still be drawn
         answer = {"query": "q", "answer": "a", "abstained": False, "limitations": ["x", "x"], "relationships": [],
                   "assessments": [{"paper_id": cited, "title": "t"}]}
-        async def fake_agent(query, provider, out, corpus_file=None):
+        async def fake_agent(query, provider, out, corpus_file=None, max_context_chars=32000):
             self.assertEqual(load_corpus_file(corpus_file).id, live.id)
             return {"answer": answer, "metrics": {}}
         async def fake_keywords(provider, topic): return [topic, "hybrid reinforcement learning"]
         with patch.dict(os.environ, {"LLM_PROVIDER": "ollama", "MAX_PAPERS": "20"}), patch.object(routes, "search_openalex", return_value=live) as search, \
              patch.object(routes, "expand_query", fake_keywords), patch("researchroots.agent.native.run_agent", fake_agent):
             d = self.client.post("/api/corpus/snapshot/agent", json={"query": "Find papers related to hybrid RL", "search": True}).json()
-        self.assertEqual(search.call_args.args[1], ["Find papers related to hybrid RL", "hybrid reinforcement learning"])
+        self.assertEqual(search.call_args.args[1], ["hybrid reinforcement learning"])
         self.assertEqual(d["corpus_id"], live.id); self.assertEqual(d["agent_papers"], [cited])
         self.assertIn(cited, {n["id"] for n in d["corpus"]["graph"]["nodes"]})
 

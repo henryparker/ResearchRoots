@@ -138,8 +138,9 @@ class GeminiProvider(HTTPProvider):
 
 class OllamaProvider(HTTPProvider):
     name="local"
-    def __init__(self,model="qwen3:1.7b",base_url="http://127.0.0.1:11434",**kwargs):
+    def __init__(self,model="qwen3:1.7b",base_url="http://127.0.0.1:11434",num_ctx=8192,num_predict=2048,**kwargs):
         super().__init__(**kwargs);self.model=model;self.base_url=base_url.rstrip("/")
+        self.num_ctx,self.num_predict=num_ctx,num_predict  # defaults = evaluated setup
         self.artifact=None
         if urlparse(self.base_url).hostname not in ("127.0.0.1","localhost","::1","host.docker.internal","host.lima.internal"):
             raise ValueError("local provider restricted to loopback; no paid remote backend")
@@ -162,7 +163,7 @@ class OllamaProvider(HTTPProvider):
             if m["role"]=="tool":entry["tool_name"]=m["name"]
             native.append(entry)
         body={"model":self.model,"messages":native,"stream":False,"think":False,
-              "options":{"temperature":0,"seed":7,"num_ctx":8192,"num_predict":2048}}
+              "options":{"temperature":0,"seed":7,"num_ctx":self.num_ctx,"num_predict":self.num_predict}}
         repairing=bool(messages and messages[-1]["role"]=="user" and messages[-1]["content"].startswith("Repair once."))
         if repairing:
             native[-1]["content"] += " Regenerate from delivered tool data. Use full https://openalex.org/W... IDs exactly as delivered. Quote only an exact span of the named field. Leave relationships empty unless a requested edge was actually delivered. Include all required top-level fields. Keep the answer concise and cautious; scientific novelty is unverified."

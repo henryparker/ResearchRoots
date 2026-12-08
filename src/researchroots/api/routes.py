@@ -246,6 +246,7 @@ async def agent(request: Request):
             # Retrieval step: LLM keywords for the question, live OpenAlex search, and the result becomes the corpus.
             try:
                 keywords = await expand_query(make_provider(cfg), query[:200])
+                keywords = keywords[1:] or keywords  # search the LLM keywords, not the whole question sentence
             except (ProviderError, AIDisabled, ValueError):
                 keywords = [query[:200]]
             try:
@@ -265,7 +266,9 @@ async def agent(request: Request):
                                        corpus_file=corpus_file, deadline=600)
         else:
             from ..agent.native import run_agent
-            result = await run_agent(query, make_provider(cfg), out, corpus_file=corpus_file)
+            provider = make_provider(cfg)
+            budget = 64000 if cfg["llm_provider"] == "ollama" else 32000  # matches the web app's 16k-token local context
+            result = await run_agent(query, provider, out, corpus_file=corpus_file, max_context_chars=budget)
     answer = result["answer"] or {}
     cited = [a.get("paper_id") for a in answer.get("assessments", [])]
     cited += [pid for r in answer.get("relationships", []) for pid in (r.get("source_id"), r.get("target_id"))]

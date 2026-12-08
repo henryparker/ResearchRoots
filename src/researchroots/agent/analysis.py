@@ -18,7 +18,8 @@ def make_provider(cfg=None):
     if name in ("", "none"):
         return None
     if name == "ollama":
-        return OllamaProvider(model=cfg["ollama_model"], base_url=cfg["ollama_base_url"], timeout=300)
+        # Web app: larger context/output than the evaluated 1.7B setup, for multi-step answers from bigger local models.
+        return OllamaProvider(model=cfg["ollama_model"], base_url=cfg["ollama_base_url"], timeout=300, num_ctx=16384, num_predict=4096)
     if name == "groq":
         return GroqProvider(model=cfg["groq_model"], timeout=60)
     if name == "gemini":

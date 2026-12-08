@@ -120,7 +120,7 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
                     else:evidence_invalid+=1
                     log("validation_rejected",error=str(exc)[:2000])
                     if repair_used:
-                        failure="invalid_or_ungrounded_answer";break
+                        failure,failure_detail="invalid_or_ungrounded_answer",str(exc)[:300];break
                     repair_used=True
                     if final:messages.pop()  # drop the rejected final_answer turn: keeps the repair in budget and unanchored
                     messages.append({"role":"user","content":"Repair once. Output ONLY the required JSON; abstain instead of inventing evidence. Validation error: "+str(exc)[:2000]})
