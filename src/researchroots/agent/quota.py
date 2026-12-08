@@ -1,59 +1,55 @@
-"""Conservative account-evidence gate; never creates billing or extra accounts."""
+"""Simple in-process limits for Gemini's free tier (Render Free runs a single process).
+
+Limits come from env; defaults are the AI Studio free tier for gemini-3.5-flash-lite:
+GEMINI_RPM=15, GEMINI_TPM=250000, GEMINI_RPD=500. When a limit or the API's own quota is
+reached, LLM calls stop and AI features say so; retrieval, ranking and the graph keep working.
+Nothing here can enable billing.
+"""
 import asyncio
-from datetime import datetime,timezone
-import json
+from collections import deque
 import os
-from pathlib import Path
 import threading
 import time
-from ..config import ROOT
-
-
-LEDGER_LOCK=threading.Lock()  # one app process; portable (no fcntl, works on Windows)
 
 
 class QuotaBlocked(RuntimeError):pass
 
 
-class GeminiQuota:
-    def __init__(self,model):
-        self.model=model
-        self.config=Path(os.getenv("RESEARCHROOTS_GEMINI_QUOTA_FILE",ROOT/"config/gemini_quota.json"))
-        self.ledger=Path(os.getenv("RESEARCHROOTS_STATE_DIR",ROOT/"state"))/"gemini_requests.json"
+class RateLimiter:
+    def __init__(self,rpm,tpm,rpd):
+        self.rpm,self.tpm,self.rpd=rpm,tpm,rpd
+        self.minute=deque();self.day=deque();self.paused_until=0.0
+        self.lock=threading.Lock()
 
-    def status(self):
-        if not self.config.exists():raise QuotaBlocked("account-specific free-tier/quota evidence is missing; see config/gemini_quota.example.json")
-        d=json.loads(self.config.read_text())
-        if d.get("model")!=self.model or d.get("free_only_confirmed") is not True:
-            raise QuotaBlocked("model/free-only confirmation does not match")
-        try:checked=datetime.fromisoformat(d["checked_at"])
-        except (KeyError,ValueError):raise QuotaBlocked("invalid quota verification timestamp") from None
-        if checked.tzinfo is None or not 0<=(datetime.now(timezone.utc)-checked).total_seconds()<86400:
-            raise QuotaBlocked("quota evidence must be timezone-aware and checked within 24 hours")
-        for k in ("rpm","tpm","remaining_requests","reserve_requests"):
-            if not isinstance(d.get(k),int) or isinstance(d.get(k),bool) or d[k]<0:raise QuotaBlocked("invalid quota field: "+k)
-        if not d["rpm"] or not d["tpm"]:raise QuotaBlocked("zero model quota")
-        return d
+    def pause(self,seconds,reason):
+        with self.lock:self.paused_until=max(self.paused_until,time.time()+seconds);self.reason=reason
 
-    async def reserve(self,body):
-        # Ledger counts every attempted HTTP request, including retry attempts.
-        # UTF-8 bytes+512 is conservative planning, not a measured token count.
-        estimated=len(json.dumps(body,ensure_ascii=False).encode())+512
-        for _ in range(121):
-            d=self.status()
-            if estimated>d["tpm"]:raise QuotaBlocked("request exceeds conservative TPM planning bound")
-            self.ledger.parent.mkdir(parents=True,exist_ok=True)
-            with LEDGER_LOCK:
-                ledger=json.loads(self.ledger.read_text()) if self.ledger.exists() else {"verification":d["checked_at"],"requests":[]}
-                if ledger["verification"]!=d["checked_at"]:ledger={"verification":d["checked_at"],"requests":[]}
-                records=ledger["requests"]
-                if len(records)>=d["remaining_requests"]-d["reserve_requests"]:
-                    raise QuotaBlocked("demo/rehearsal reserve reached; no API request made")
-                now=time.time();recent=[r for r in records if now-r["time"]<61]
-                wait=bool(len(recent)>=d["rpm"] or sum(r["estimated_input_bound"] for r in recent)+estimated>d["tpm"])
-                if not wait:
-                    records.append({"time":now,"model":self.model,"estimated_input_bound":estimated})
-                    tmp=self.ledger.with_suffix(".tmp");tmp.write_text(json.dumps(ledger,indent=2));tmp.replace(self.ledger)
-                    return
+    async def reserve(self,tokens,max_wait=60):
+        """Record one request of about `tokens` tokens, waiting up to max_wait s for the minute window."""
+        deadline=time.time()+max_wait
+        while True:
+            with self.lock:
+                now=time.time()
+                while self.minute and now-self.minute[0][0]>=60:self.minute.popleft()
+                while self.day and now-self.day[0]>=86400:self.day.popleft()
+                if now<self.paused_until:
+                    raise QuotaBlocked(f"{self.reason}; AI calls paused for {int(self.paused_until-now)+1} s")
+                if len(self.day)>=self.rpd:raise QuotaBlocked(f"daily free-tier limit of {self.rpd} requests reached; AI calls stop until it resets")
+                if tokens>self.tpm:raise QuotaBlocked("request is larger than the per-minute token limit")
+                if len(self.minute)<self.rpm and sum(t for _,t in self.minute)+tokens<=self.tpm:
+                    self.minute.append((now,tokens));self.day.append(now);return
+            if time.time()>=deadline:raise QuotaBlocked("per-minute free-tier limit is busy; try again in a minute")
             await asyncio.sleep(1)
-        raise QuotaBlocked("rate-limit wait budget exhausted")
+
+
+_limiters={}
+_limiters_lock=threading.Lock()
+
+
+def limiter(model):
+    """One shared limiter per model for the whole process."""
+    with _limiters_lock:
+        if model not in _limiters:
+            env=lambda k,d:int(os.getenv(k) or d)
+            _limiters[model]=RateLimiter(env("GEMINI_RPM",15),env("GEMINI_TPM",250000),env("GEMINI_RPD",500))
+        return _limiters[model]

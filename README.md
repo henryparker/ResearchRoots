@@ -51,7 +51,8 @@ variables below in the host's dashboard. The app listens on `$PORT`.
 | `LLM_PROVIDER` | `none` / `ollama` / `groq` / `gemini` | `none` |
 | `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | local Ollama | `http://localhost:11434`, `qwen3:1.7b` |
 | `GROQ_API_KEY`, `GROQ_MODEL` | Groq free tier | empty, `openai/gpt-oss-20b` |
-| `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FREE_CONFIRMED` | Gemini free tier (also needs `config/gemini_quota.json`) | empty |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini free tier | empty, `gemini-3.5-flash-lite` |
+| `GEMINI_RPM`, `GEMINI_TPM`, `GEMINI_RPD` | client-side free-tier limits; AI pauses when reached | `15`, `250000`, `500` |
 | `HOST`, `PORT`, `STATE_DIR` | server binding and runtime state folder | `127.0.0.1`, `8000`, `./state` |
 
 With missing keys the app still starts. Live search falls back to the snapshot with a visible

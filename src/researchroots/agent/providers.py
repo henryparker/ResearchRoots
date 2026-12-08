@@ -89,20 +89,22 @@ class HTTPProvider:
 
 class GeminiProvider(HTTPProvider):
     name="gemini"
-    def __init__(self,model="gemini-3.5-flash-lite",free_tier_confirmed=False,**kwargs):
+    def __init__(self,model="gemini-3.5-flash-lite",**kwargs):
         super().__init__(**kwargs);self.model=model
         self.key=os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        self.confirmed=free_tier_confirmed
         if not re.fullmatch(r"[a-zA-Z0-9._-]+",model):raise ValueError("invalid model identifier")
+        from .quota import limiter
+        self.limiter=limiter(model)
 
     async def before_request(self,body):
-        from .quota import GeminiQuota,QuotaBlocked
-        try:await GeminiQuota(self.model).reserve(body)
-        except QuotaBlocked as exc:raise ProviderError("quota_unverified",str(exc)) from None
+        # Called before every HTTP attempt, retries included. Token estimate: ~4 bytes per token plus the output cap.
+        from .quota import QuotaBlocked
+        tokens=len(json.dumps(body,ensure_ascii=False).encode())//4+body.get("generationConfig",{}).get("maxOutputTokens",0)
+        try:await self.limiter.reserve(tokens)
+        except QuotaBlocked as exc:raise ProviderError("quota_exhausted",str(exc)) from None
 
     async def generate(self,messages,tools):
         if not self.key:raise ProviderError("credentials","GEMINI_API_KEY missing; no request made")
-        if not self.confirmed:raise ProviderError("free_tier_unconfirmed","confirm eligible free-only project before API calls; no request made")
         contents=[];systems=[]
         for m in messages:
             if m["role"]=="system":systems.append(m["content"]);continue
@@ -127,7 +129,12 @@ class GeminiProvider(HTTPProvider):
                 if isinstance(x,dict):return {k:clean(v) for k,v in x.items() if k not in ("title","additionalProperties","$schema")}
                 return [clean(y) for y in x] if isinstance(x,list) else x
             body["tools"]=[{"functionDeclarations":[{"name":t["name"],"description":t["description"],"parameters":clean(t["inputSchema"])} for t in tools]}]
-        payload,elapsed=await self.request(f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",body,{"x-goog-api-key":self.key})
+        try:payload,elapsed=await self.request(f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",body,{"x-goog-api-key":self.key})
+        except ProviderError as exc:
+            # Quota hit at Google, or API down: stop calling for a while instead of hammering it.
+            if exc.kind=="rate_limit":self.limiter.pause(60,"Gemini reported its quota is exhausted")
+            elif exc.kind in ("network","unavailable","timeout"):self.limiter.pause(30,"Gemini API is unavailable")
+            raise
         candidate=(payload.get("candidates") or [{}])[0].get("content",{})
         parts=candidate.get("parts",[])
         calls=[{"id":p["functionCall"].get("id",""),"name":p["functionCall"]["name"],"arguments":p["functionCall"].get("args",{})} for i,p in enumerate(parts) if "functionCall" in p]

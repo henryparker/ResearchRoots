@@ -235,6 +235,7 @@ async function loadEvaluation() {
 
 const FAILURES = {
   rate_limit: "The LLM provider's free-tier rate limit was hit. Wait a minute and try again.",
+  quota_exhausted: "The free-tier LLM quota is used up, so AI is paused. Papers, ranking and the graph still work.",
   tool_use_failed: "The model produced a malformed tool call twice. Try rephrasing the question.",
   http_error: "The LLM provider rejected the request.",
   authentication: "The API key was rejected. Check the key in .env.",

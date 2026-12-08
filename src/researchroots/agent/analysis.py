@@ -23,7 +23,7 @@ def make_provider(cfg=None):
     if name == "groq":
         return GroqProvider(model=cfg["groq_model"], timeout=60)
     if name == "gemini":
-        return GeminiProvider(model=cfg["gemini_model"], free_tier_confirmed=cfg["gemini_free_confirmed"], timeout=60)
+        return GeminiProvider(model=cfg["gemini_model"], timeout=60)
     raise ValueError(f"unknown LLM_PROVIDER '{name}' (use none, ollama, groq or gemini)")
 
 

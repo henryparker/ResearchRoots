@@ -329,7 +329,6 @@ async def status(request: Request):
         llm["credentials_present"] = bool(cfg["groq_api_key"])
     elif cfg["llm_provider"] == "gemini":
         llm["credentials_present"] = bool(cfg["gemini_api_key"])
-        llm["free_tier_confirmed"] = cfg["gemini_free_confirmed"]
     llm["ollama_model"] = cfg["ollama_model"]  # used by the compact pipeline
     if llm.get("credentials_present") is False:
         llm["enabled"] = False  # no key: the UI must not offer AI

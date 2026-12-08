@@ -50,7 +50,7 @@ def provider_for(args):
     kwargs={"timeout":args.timeout,"retries":1}
     if args.provider=="mock":primary=MockProvider()
     elif args.provider=="local":primary=OllamaProvider(model=args.model or "qwen3:1.7b",base_url=settings()["ollama_base_url"],**kwargs)
-    else:primary=GeminiProvider(model=args.model or "gemini-3.5-flash-lite",free_tier_confirmed=args.free_tier_confirmed,**kwargs)
+    else:primary=GeminiProvider(model=args.model or "gemini-3.5-flash-lite",**kwargs)
     if args.fallback=="local":
         if args.provider!="gemini":raise ValueError("local fallback is only supported for explicit Gemini primary")
         primary=FallbackProvider(primary,OllamaProvider(base_url=settings()["ollama_base_url"],**kwargs))
@@ -68,7 +68,6 @@ def main(argv=None):
     for command in ("agent","evaluate"):
         p=sub.add_parser(command);p.add_argument("--provider",choices=["gemini","local","mock"],required=True)
         p.add_argument("--model");p.add_argument("--fallback",choices=["none","local"],default="none")
-        p.add_argument("--free-tier-confirmed",action="store_true",help="ONLY after verifying a free-only eligible project; never enable billing")
         p.add_argument("--timeout",type=float,default=30);p.add_argument("--output-dir",required=True)
         if command=="agent":p.add_argument("--query",required=True)
         p.add_argument("--pipeline",choices=["native","compact"],default="native",help="compact = deterministic MCP pipeline + compact local Qwen (provider ignored)")

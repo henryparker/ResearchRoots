@@ -91,10 +91,6 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(p,"request",side_effect=AssertionError("network called")):
             with self.assertRaises(ProviderError) as caught:await p.generate([],[])
             self.assertEqual(caught.exception.kind,"credentials")
-    async def test_unconfirmed_free_tier_never_calls_network(self):
-        with patch.dict("os.environ",{"GEMINI_API_KEY":"FAKE_UNIT_TEST_KEY"},clear=True):p=GeminiProvider()
-        with self.assertRaises(ProviderError) as caught:await p.generate([],[])
-        self.assertEqual(caught.exception.kind,"free_tier_unconfirmed")
     async def test_local_endpoint_restricted(self):
         with self.assertRaises(ValueError):OllamaProvider(base_url="https://paid.invalid")
     async def test_explicit_fallback_event(self):
@@ -127,7 +123,7 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(ProviderError) as caught:await HTTPProvider(retries=0).request("https://unit.invalid",{})
         self.assertEqual(caught.exception.kind,"timeout")
     async def test_gemini_native_signature_and_usage(self):
-        with patch.dict("os.environ",{"GEMINI_API_KEY":"FAKE_UNIT_TEST_KEY"},clear=True):p=GeminiProvider(free_tier_confirmed=True)
+        with patch.dict("os.environ",{"GEMINI_API_KEY":"FAKE_UNIT_TEST_KEY"},clear=True):p=GeminiProvider()
         sent=[]
         async def request(url,body,headers):
             sent.append(body)

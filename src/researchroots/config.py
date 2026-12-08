@@ -29,7 +29,6 @@ def settings():
         "groq_model": env("GROQ_MODEL", "openai/gpt-oss-20b"),
         "gemini_api_key": env("GEMINI_API_KEY") or env("GOOGLE_API_KEY"),
         "gemini_model": env("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-        "gemini_free_confirmed": env("GEMINI_FREE_CONFIRMED") == "1",
         "max_papers": int(env("MAX_PAPERS", "50")),
         "host": env("HOST", "127.0.0.1"),
         "port": int(env("PORT", "8000")),

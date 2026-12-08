@@ -1,34 +1,43 @@
-"""Safety gates use temporary synthetic configuration, never real credentials."""
+"""Gemini free-tier limiter: synthetic limits, never real credentials or network."""
 import asyncio
-from datetime import datetime,timezone,timedelta
-import json
 import os
-from pathlib import Path
-import tempfile
 import unittest
 from unittest.mock import patch
-from researchroots.agent.quota import GeminiQuota,QuotaBlocked
+from researchroots.agent.providers import GeminiProvider, ProviderError
+from researchroots.agent.quota import QuotaBlocked, RateLimiter
+
 
 class QuotaTests(unittest.TestCase):
-    def setUp(self):
-        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
-        self.root=Path(self.temp.name);self.file=self.root/'quota.json'
-        self.env=patch.dict(os.environ,{'RESEARCHROOTS_GEMINI_QUOTA_FILE':str(self.file),'RESEARCHROOTS_STATE_DIR':str(self.root)})
-        self.env.start();self.addCleanup(self.env.stop)
-        self.data={'model':'test-model','free_only_confirmed':True,'checked_at':datetime.now(timezone.utc).isoformat(),'rpm':5,'tpm':10000,'remaining_requests':3,'reserve_requests':2}
-    def write(self):self.file.write_text(json.dumps(self.data))
-    def test_missing_evidence_blocks(self):
-        with self.assertRaises(QuotaBlocked):GeminiQuota('test-model').status()
-    def test_unconfirmed_and_stale_block(self):
-        for changes in ({'free_only_confirmed':False},{'checked_at':(datetime.now(timezone.utc)-timedelta(days=2)).isoformat()},{'model':'wrong'}):
-            original=dict(self.data);self.data.update(changes);self.write()
-            with self.assertRaises(QuotaBlocked):GeminiQuota('test-model').status()
-            self.data=original
-    def test_reserve_enforced_and_persists(self):
-        self.write();asyncio.run(GeminiQuota('test-model').reserve({'public':'test'}))
-        with self.assertRaises(QuotaBlocked):asyncio.run(GeminiQuota('test-model').reserve({'public':'test'}))
-        self.assertEqual(len(json.loads((self.root/'gemini_requests.json').read_text())['requests']),1)
-    def test_tpm_oversize_blocks_before_reserving(self):
-        self.data['tpm']=10;self.write()
-        with self.assertRaises(QuotaBlocked):asyncio.run(GeminiQuota('test-model').reserve({'public':'test'}))
-        self.assertFalse((self.root/'gemini_requests.json').exists())
+    def test_daily_limit_blocks(self):
+        lim = RateLimiter(rpm=10, tpm=1000, rpd=2)
+        asyncio.run(lim.reserve(10)); asyncio.run(lim.reserve(10))
+        with self.assertRaises(QuotaBlocked):
+            asyncio.run(lim.reserve(10))
+
+    def test_minute_limit_waits_then_gives_up(self):
+        lim = RateLimiter(rpm=1, tpm=1000, rpd=100)
+        asyncio.run(lim.reserve(10))
+        with self.assertRaises(QuotaBlocked):
+            asyncio.run(lim.reserve(10, max_wait=0))
+
+    def test_oversized_request_blocks(self):
+        with self.assertRaises(QuotaBlocked):
+            asyncio.run(RateLimiter(rpm=10, tpm=100, rpd=100).reserve(500))
+
+    def test_api_quota_error_pauses_further_calls(self):
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "FAKE_UNIT_TEST_KEY"}, clear=True):
+            p = GeminiProvider(model="unit-test-model")
+        calls = []
+        async def request(url, body, headers):
+            calls.append(1); await p.before_request(body)
+            raise ProviderError("rate_limit", "provider HTTP 429 (RESOURCE_EXHAUSTED)")
+        with patch.object(p, "request", request):
+            with self.assertRaises(ProviderError):
+                asyncio.run(p.generate([{"role": "user", "content": "q"}], []))
+        with self.assertRaises(ProviderError) as caught:
+            asyncio.run(p.before_request({"contents": []}))
+        self.assertEqual(caught.exception.kind, "quota_exhausted"); self.assertEqual(len(calls), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
