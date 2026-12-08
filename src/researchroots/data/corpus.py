@@ -18,6 +18,8 @@ from .openalex import SELECT, OpenAlexClient, RetrievalError
 ROOT = Path(os.environ.get("RESEARCHROOTS_ROOT", Path(__file__).resolve().parents[3]))
 SNAPSHOT_DIR = ROOT / "data/snapshots/mbrl_2026-12-02"
 DEFAULT_TOPIC = "model-based reinforcement learning"
+GENERIC_TERMS = {"learning", "reinforcement", "rl", "deep", "model", "models", "based", "method", "methods", "approach",
+                 "using", "neural", "network", "networks", "machine", "algorithm", "algorithms", "data", "system", "systems"}
 STOPWORDS = {"the", "a", "an", "of", "in", "for", "and", "find", "papers", "paper", "on"}
 
 
@@ -153,6 +155,16 @@ def seed_candidates(topic, keywords=None, api_key=None, cache_dir=None, client_f
     return papers, {p.id: relevance.get(p.id, 0) for p in papers}, client
 
 
+def coherent(papers):
+    """Keep candidates that belong to the same literature: each must cite, be cited by, or share
+    at least 3 references with another candidate. This drops other meanings of an ambiguous word
+    (e.g. "hybrid" in packing or vehicle control). Order is kept; unchanged if too few remain."""
+    def linked(a, b):
+        return a.id in b.referenced_works or b.id in a.referenced_works or len(set(a.referenced_works) & set(b.referenced_works)) >= 3
+    kept = [p for p in papers if sum(linked(p, q) for q in papers if q is not p) >= 1]
+    return kept if len(kept) >= 3 else papers
+
+
 def expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords=None):
     """Citation stage (Connected Papers style): pull the seeds' citing and cited papers and keep
     those most tightly linked to the seeds, so the shown graph is densely connected."""
@@ -174,13 +186,24 @@ def expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords=None
                           "per_page": 50, "select": SELECT})["results"])
     seed_ids = {s.id for s in seeds}
     seed_refs = {r for s in seeds for r in s.referenced_works}
+    words = {w for k in (keywords or [topic]) for w in re.findall(r"[a-z0-9]+", k.lower()) if w not in STOPWORDS and len(w) > 1}
+    terms = (words - GENERIC_TERMS) or words  # the distinctive words of the query ("hybrid", not "learning")
+    # Field-wide classics (e.g. DQN, PPO, Sutton & Barto) are cited by every seed; without topic words
+    # and far more cited than any seed they are background, not the topic, so they are left out.
+    hub_limit = 5 * max((s.citation_count or 0) for s in seeds) + 100
+    def on_topic(p):
+        words = set(re.findall(r"[a-z0-9]+", f"{p.title or ''} {p.abstract or ''}".lower()))
+        return len(terms & words) / max(len(terms), 1)
     def score(p):
         if p.id in seed_ids:
             return float("inf")
         links = sum(p.id in s.referenced_works for s in seeds) + sum(s.id in p.referenced_works for s in seeds)
         coupling = len(seed_refs.intersection(p.referenced_works))
-        return 3 * links + 0.3 * coupling + 0.4 * math.log1p(p.citation_count or 0) + 2 * relevance.get(p.id, 0)
-    papers = sorted(dedupe_titles(pool.values()), key=score, reverse=True)[:max_papers]
+        similarity = (3 * links + 0.3 * coupling) / (1 + 0.2 * math.log1p(p.citation_count or 0))  # specific links beat famous hubs
+        return similarity + 4 * on_topic(p) + 2 * relevance.get(p.id, 0)
+    candidates = [p for p in dedupe_titles(pool.values())
+                  if p.id in seed_ids or relevance.get(p.id) or on_topic(p) >= 0.5 or (p.citation_count or 0) <= hub_limit]
+    papers = sorted(candidates, key=score, reverse=True)[:max_papers]
     as_of = datetime.now(timezone.utc).date().isoformat()
     provenance = {"source": "live OpenAlex: keyword seeds + citation expansion", "mode": "live", "topic": topic,
                   "keywords": keywords or [topic], "seeds": [s.id for s in seeds], "as_of_utc": as_of, "offline": False,
@@ -202,7 +225,7 @@ def search_openalex(topic, keywords=None, max_papers=50, api_key=None, cache_dir
         raise RetrievalError("OpenAlex returned no papers for this topic")
     shortlist = candidates[:20]
     chosen = choose_seeds(topic, shortlist) if choose_seeds else shortlist
-    seeds = (chosen if len(chosen) >= 3 else shortlist)[:seed_count]
+    seeds = coherent((chosen if len(chosen) >= 3 else shortlist))[:seed_count]
     return expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords)
 
 

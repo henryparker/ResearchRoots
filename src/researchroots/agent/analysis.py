@@ -91,7 +91,8 @@ async def filter_relevant(provider, question, papers):
         return papers
     items = [{"i": i, "title": p.title, "abstract": (p.abstract or "")[:300]} for i, p in enumerate(papers)]
     try:
-        data, _ = await ask_json(provider, 'Which papers are directly about this research question (not merely sharing a word)? '
+        data, _ = await ask_json(provider, 'Which papers are directly about this research question? Be strict: a paper that only shares a word '
+                                 '(e.g. "hybrid" meaning something else, or another field) is NOT relevant. '
                                  'Key: "relevant" (list of the i values).', {"question": question, "papers": items})
         keep = {int(i) for i in data.get("relevant", []) if str(i).isdigit()}
     except (ProviderError, ValueError, TypeError):
