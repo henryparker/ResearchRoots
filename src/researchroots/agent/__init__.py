@@ -4,4 +4,4 @@ Other modules use `make_provider`, `summarize`, `relate`, `expand_query`, `run_a
 and `run_compact`. With LLM_PROVIDER=none every function reports that AI is disabled
 instead of producing an answer.
 """
-from .analysis import AIDisabled, expand_query, make_provider, relate, summarize
+from .analysis import AIDisabled, expand_query, filter_relevant, make_provider, relate, summarize

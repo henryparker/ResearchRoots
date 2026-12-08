@@ -117,25 +117,39 @@ class SnapEvidenceTests(unittest.TestCase):
 
 
 class LiveSearchTests(unittest.TestCase):
-    def test_paging_fills_requested_size_without_api_key(self):
-        """Synthetic OpenAlex that returns only 25 works per page: paging must reach max_papers."""
+    def test_seeds_then_citation_expansion_gives_connected_deduplicated_set(self):
+        """Synthetic OpenAlex: keyword search finds seeds; their citing/cited papers fill the set."""
         import io
         from urllib.parse import parse_qs, urlparse
         from researchroots.data import OpenAlexClient, search_openalex
-        calls = []
+        W = lambda n: f"https://openalex.org/W{n}"
+        def work(n, title, refs, cites=10):
+            return {"id": W(n), "title": title, "publication_date": "2020-01-01", "cited_by_count": cites, "referenced_works": [W(r) for r in refs]}
+        seeds = [work(i, f"Seed {i}", [100, 101, 102]) for i in range(1, 6)] + [work(6, "Seed 1", [100])]  # W6 duplicates W1's title
+        noise = [work(50 + i, f"Unrelated {i}", []) for i in range(10)]
         def opener(request, timeout):
             q = parse_qs(urlparse(request.full_url).query)
-            page, sort = int(q["page"][0]), q.get("sort", ["relevance"])[0]
-            calls.append((sort, page))
-            offset = {"relevance": 0, "cited_by_count:desc": 10, "publication_date:desc": 20}[sort]
-            works = [{"id": f"https://openalex.org/W{offset + (page - 1) * 25 + i + 1}", "title": f"SYNTHETIC {i}",
-                      "publication_date": "2020-01-01", "cited_by_count": 5, "referenced_works": []} for i in range(25)]
-            return io.BytesIO(json.dumps({"meta": {"count": 1000}, "results": works}).encode())
+            f = q.get("filter", [""])[0]
+            if f.startswith("cites:"):
+                n = int(f[len("cites:W"):])
+                results = [work(1000 + 10 * n + k, f"Citing {n}-{k}", [n, 100]) for k in range(5)]
+            elif f.startswith("openalex_id:"):
+                results = [work(int(x[1:]), f"Reference {x}", []) for x in f[len("openalex_id:"):].split("|")]
+            else:
+                results = seeds + noise
+            return io.BytesIO(json.dumps({"meta": {"count": len(results)}, "results": results}).encode())
         factory = lambda cache, **kw: OpenAlexClient(cache, opener=opener, sleep=lambda s: None, **kw)
         with tempfile.TemporaryDirectory() as tmp:
-            corpus = search_openalex("synthetic topic", max_papers=100, api_key="", cache_dir=tmp, client_factory=factory)
-        self.assertEqual(len(corpus.papers), 100)
-        self.assertTrue(any(page > 1 for _, page in calls))
+            corpus = search_openalex("synthetic topic", ["synthetic topic"], max_papers=30, api_key="", cache_dir=tmp,
+                                     client_factory=factory, choose_seeds=lambda topic, ps: [p for p in ps if p.title.startswith("Seed")])
+        titles = [p.title for p in corpus.papers.values()]
+        self.assertEqual(len(titles), len(set(titles)))
+        self.assertTrue(all(f"Seed {i}" in titles for i in range(1, 6)))
+        self.assertFalse(any(t.startswith("Unrelated") for t in titles))
+        self.assertGreaterEqual(corpus.graph.number_of_edges(), 30)
+
+    def test_glued_acronyms_are_split(self):
+        self.assertEqual(routes.clean_topic("Find papers related to hybridRL "), "Find papers related to hybrid RL")
 
 
 class CorpusSharingTests(unittest.IsolatedAsyncioTestCase):

@@ -3,9 +3,11 @@
 It is built either from the frozen MBRL snapshot (offline, reproducible) or from a
 live OpenAlex search, and always ranked with the unchanged formulas in `ranking`.
 """
+from collections import Counter
 from datetime import date, datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -106,41 +108,102 @@ def load_snapshot(snapshot=None, max_papers=200):
     return Corpus(papers, DEFAULT_TOPIC, as_of, provenance, corpus_id="snapshot")
 
 
-def paged_works(client, term, sort=None, per_page=100, max_pages=10):
-    """Page-numbered OpenAlex results (works without an API key, unlike cursor paging).
+def title_key(paper):
+    return re.sub(r"[^a-z0-9]+", " ", (paper.title or "").lower()).strip() or paper.id
 
-    A generator: `collect` stops pulling once enough papers are found, so only the
-    pages that are needed are requested.
+
+def dedupe_titles(papers):
+    """De-duplicate by ID/DOI, then by normalised title (OpenAlex often lists a preprint twice)."""
+    best = {}
+    for p in deduplicate(list(papers)):
+        k = title_key(p)
+        if k not in best or (p.citation_count or 0) > (best[k].citation_count or 0):
+            best[k] = p
+    return list(best.values())
+
+
+def short_id(work_id):
+    return work_id.rsplit("/", 1)[-1]
+
+
+def seed_candidates(topic, keywords=None, api_key=None, cache_dir=None, client_factory=OpenAlexClient, per_term=25):
+    """Keyword stage: candidate seed papers, best first, and each one's relevance in [0, 1].
+
+    Each query is searched as a phrase in title+abstract (plain words if the phrase finds
+    too little). Order = best relevance position, with a small bonus for citations.
     """
-    query = '"' + term.strip().strip('"') + '"'
-    for page in range(1, max_pages + 1):
-        params = {"search.title_and_abstract": query, "per_page": per_page, "select": SELECT, "page": page}
-        if sort:
-            params["sort"] = sort
-        body = client.fetch(params)
-        yield from body["results"]
-        total = body.get("meta", {}).get("count") or 0
-        if not body["results"] or page * per_page >= total:
-            return
-
-
-def search_openalex(topic, keywords=None, max_papers=100, api_key=None, cache_dir=None, client_factory=OpenAlexClient):
-    """Live OpenAlex search for any topic. Raises RetrievalError if OpenAlex is unavailable."""
     terms = [k.strip() for k in (keywords or [topic]) if k and k.strip()][:5] or [topic]
     client = client_factory(Path(cache_dir or ROOT / "state/openalex_cache"), api_key=api_key,
-                            max_requests=30 * len(terms), interval=0.2)
-    # Same mixed sampling as the frozen snapshot: relevance, most cited and newest, round-robin.
-    streams = [paged_works(client, term, sort) for term in terms
-               for sort in (None, "cited_by_count:desc", "publication_date:desc")]
-    papers = collect(streams, max_papers)
-    if not papers:
-        raise RetrievalError("OpenAlex returned no papers for this topic")
+                            max_requests=2 * len(terms) + 2, interval=0.2)
+    found, relevance = {}, {}
+    for term in terms:
+        for query in ('"' + term.strip('"') + '"', term):
+            results = client.fetch({"search.title_and_abstract": query, "per_page": per_term, "select": SELECT})["results"]
+            for rank, raw in enumerate(results):
+                try:
+                    p = parse_work(raw)
+                except ValueError:
+                    continue
+                found.setdefault(p.id, p)
+                relevance[p.id] = max(relevance.get(p.id, 0), 1 - rank / per_term)
+            if len(results) >= 10:
+                break
+    papers = dedupe_titles(found.values())
+    papers.sort(key=lambda p: relevance.get(p.id, 0) + 0.15 * math.log1p(p.citation_count or 0), reverse=True)
+    return papers, {p.id: relevance.get(p.id, 0) for p in papers}, client
+
+
+def expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords=None):
+    """Citation stage (Connected Papers style): pull the seeds' citing and cited papers and keep
+    those most tightly linked to the seeds, so the shown graph is densely connected."""
+    client.max_requests += len(seeds) + 3
+    pool = {p.id: p for p in seeds}
+    def add(results):
+        for raw in results:
+            try:
+                p = parse_work(raw)
+            except ValueError:
+                continue
+            pool.setdefault(p.id, p)
+    for s in seeds:
+        add(client.fetch({"filter": f"cites:{short_id(s.id)}", "sort": "cited_by_count:desc", "per_page": 50, "select": SELECT})["results"])
+    counts = Counter(r for s in seeds for r in s.referenced_works)
+    wanted = [r for r, _ in counts.most_common(100) if r not in pool]
+    for i in range(0, len(wanted), 50):
+        add(client.fetch({"filter": "openalex_id:" + "|".join(short_id(w) for w in wanted[i:i + 50]),
+                          "per_page": 50, "select": SELECT})["results"])
+    seed_ids = {s.id for s in seeds}
+    seed_refs = {r for s in seeds for r in s.referenced_works}
+    def score(p):
+        if p.id in seed_ids:
+            return float("inf")
+        links = sum(p.id in s.referenced_works for s in seeds) + sum(s.id in p.referenced_works for s in seeds)
+        coupling = len(seed_refs.intersection(p.referenced_works))
+        return 3 * links + 0.3 * coupling + 0.4 * math.log1p(p.citation_count or 0) + 2 * relevance.get(p.id, 0)
+    papers = sorted(dedupe_titles(pool.values()), key=score, reverse=True)[:max_papers]
     as_of = datetime.now(timezone.utc).date().isoformat()
-    provenance = {"source": "live OpenAlex search", "mode": "live", "topic": topic, "keywords": terms,
-                  "as_of_utc": as_of, "offline": False, "network_requests": client.requests,
-                  "cache_hits": client.cache_hits, "paper_count": len(papers), "requested_papers": max_papers,
-                  "limitation": f"{len(papers)}-paper sample from OpenAlex keyword search; rankings are relative to this sample"}
+    provenance = {"source": "live OpenAlex: keyword seeds + citation expansion", "mode": "live", "topic": topic,
+                  "keywords": keywords or [topic], "seeds": [s.id for s in seeds], "as_of_utc": as_of, "offline": False,
+                  "network_requests": client.requests, "cache_hits": client.cache_hits, "paper_count": len(papers),
+                  "requested_papers": max_papers,
+                  "limitation": f"{len(papers)} papers around {len(seeds)} seed papers; rankings are relative to this sample"}
     return Corpus(papers, topic, as_of, provenance)
+
+
+def search_openalex(topic, keywords=None, max_papers=50, api_key=None, cache_dir=None, client_factory=OpenAlexClient,
+                    choose_seeds=None, seed_count=8):
+    """Live OpenAlex retrieval: find seed papers by keyword, then grow the set along citations.
+
+    `choose_seeds(topic, candidates)` may filter the keyword candidates (e.g. an LLM relevance
+    check) and returns them in order. Raises RetrievalError if OpenAlex is unavailable.
+    """
+    candidates, relevance, client = seed_candidates(topic, keywords, api_key, cache_dir, client_factory)
+    if not candidates:
+        raise RetrievalError("OpenAlex returned no papers for this topic")
+    shortlist = candidates[:20]
+    chosen = choose_seeds(topic, shortlist) if choose_seeds else shortlist
+    seeds = (chosen if len(chosen) >= 3 else shortlist)[:seed_count]
+    return expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords)
 
 
 def load_corpus_file(path):

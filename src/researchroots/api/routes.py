@@ -2,13 +2,14 @@
 import asyncio
 from collections import OrderedDict
 import json
+import re
 import time
 import uuid
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 from .. import __version__
-from ..agent import AIDisabled, expand_query, make_provider, relate, summarize
+from ..agent import AIDisabled, expand_query, filter_relevant, make_provider, relate, summarize
 from ..agent.providers import ProviderError
 from ..config import ROOT, settings
 from ..data import RetrievalError, load_snapshot, search_openalex
@@ -55,6 +56,22 @@ def registry():
     if corpora is None:
         corpora = Corpora()
     return corpora
+
+
+def clean_topic(text):
+    """Split glued acronyms ("hybridRL" -> "hybrid RL") and squeeze whitespace."""
+    return " ".join(re.sub(r"(?<=[a-z])(?=[A-Z]{2,}\b)", " ", str(text)).split())[:200]
+
+
+def seed_judge(cfg):
+    """LLM relevance check for keyword seed candidates (runs inside the search thread); None without AI."""
+    try:
+        provider = make_provider(cfg)
+    except ValueError:
+        return None
+    if provider is None:
+        return None
+    return lambda topic, papers: asyncio.run(filter_relevant(provider, topic, papers))
 
 
 def error(message, status):
@@ -125,7 +142,7 @@ async def explore(request: Request):
     """Build a corpus for a topic: live OpenAlex if requested, snapshot otherwise or on failure."""
     try:
         data = await read_json(request)
-        topic = str(data.get("topic", "")).strip()[:200]
+        topic = clean_topic(data.get("topic", ""))
         source = data.get("source") or settings()["data_provider"]
         max_papers = min(max(int(data.get("max_papers", settings()["max_papers"])), 10), 200)
         keywords = [str(k)[:120] for k in data.get("keywords") or []][:5]
@@ -135,8 +152,10 @@ async def explore(request: Request):
     if source in ("openalex", "live") and topic:
         start = time.monotonic()
         try:
+            cfg = settings()
             corpus = await asyncio.to_thread(search_openalex, topic, keywords or None, max_papers,
-                                             settings()["openalex_api_key"], settings()["state_dir"] / "openalex_cache")
+                                             cfg["openalex_api_key"], cfg["state_dir"] / "openalex_cache",
+                                             choose_seeds=seed_judge(cfg))
             corpus.provenance["seconds"] = round(time.monotonic() - start, 2)
             payload = corpus_payload(registry().add(corpus), max_papers)
             if len(corpus.papers) < max_papers:
@@ -214,7 +233,7 @@ async def relation(request: Request):
 
 async def keywords(request: Request):
     try:
-        topic = str((await read_json(request)).get("topic", "")).strip()[:200]
+        topic = clean_topic((await read_json(request)).get("topic", ""))
     except ValueError:
         return error("invalid request", 400)
     if not topic:
@@ -250,8 +269,9 @@ async def agent(request: Request):
             except (ProviderError, AIDisabled, ValueError):
                 keywords = [query[:200]]
             try:
-                corpus = await asyncio.to_thread(search_openalex, query[:200], keywords, cfg["max_papers"],
-                                                 cfg["openalex_api_key"], cfg["state_dir"] / "openalex_cache")
+                corpus = await asyncio.to_thread(search_openalex, clean_topic(query), keywords, cfg["max_papers"],
+                                                 cfg["openalex_api_key"], cfg["state_dir"] / "openalex_cache",
+                                                 choose_seeds=seed_judge(cfg))
                 c = registry().add(corpus)
                 notice = f"Searched OpenAlex for: {', '.join(keywords)} ({len(corpus.papers)} papers)."
             except RetrievalError as exc:

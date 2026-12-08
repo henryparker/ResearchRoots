@@ -1,7 +1,8 @@
 # ResearchRoots
 
 A free, interactive research-literature explorer. Ask a research question: the app picks
-search keywords, retrieves papers from OpenAlex, ranks them, draws their citation graph and
+search queries, finds a few strong seed papers in OpenAlex, grows the set along their
+citations (like Connected Papers), ranks the papers, draws their citation graph and
 lets an agent answer from the abstracts through six read-only MCP tools. Papers the agent
 cites are ringed in the graph; click any paper for details and citation history. Verified
 citations always come from OpenAlex data; anything the model writes is labelled as inferred.

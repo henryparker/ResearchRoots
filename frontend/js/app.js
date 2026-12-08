@@ -296,7 +296,7 @@ async function ask(question) {
     step("Choosing search queries…");
     const kw = await api("/api/keywords", { topic: question }).catch(() => ({ keywords: [question] }));
     const keywords = kw.keywords && kw.keywords.length > 1 ? kw.keywords.slice(1) : [question];
-    step(`Searching OpenAlex: ${keywords.join(" · ")}`);
+    step(`Searching OpenAlex for seed papers (${keywords.join(" · ")}), then following their citations`);
     corpus = await api("/api/explore", { topic: question, keywords, source: "openalex" });
     step(`Ranking ${corpus.corpus_size} papers and building the citation graph`);
     if (!state.status?.llm.enabled && $("agent-mode").value === "native") {

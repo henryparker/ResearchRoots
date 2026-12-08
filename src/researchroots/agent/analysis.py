@@ -85,6 +85,20 @@ async def relate(provider, corpus, a, b):
                                                       "label": "llm_inferred", **meta}}
 
 
+async def filter_relevant(provider, question, papers):
+    """Papers the model judges directly about the question, in the given order; all of them if AI is off or fails."""
+    if provider is None or not papers:
+        return papers
+    items = [{"i": i, "title": p.title, "abstract": (p.abstract or "")[:300]} for i, p in enumerate(papers)]
+    try:
+        data, _ = await ask_json(provider, 'Which papers are directly about this research question (not merely sharing a word)? '
+                                 'Key: "relevant" (list of the i values).', {"question": question, "papers": items})
+        keep = {int(i) for i in data.get("relevant", []) if str(i).isdigit()}
+    except (ProviderError, ValueError, TypeError):
+        return papers
+    return [p for i, p in enumerate(papers) if i in keep]
+
+
 async def expand_query(provider, topic):
     """Up to five OpenAlex search keywords for a research topic; [topic] without AI."""
     if provider is None:
