@@ -66,9 +66,18 @@ def snap_evidence(data,observed):
         for e in a.get("supporting_evidence") or []:
             if not isinstance(e,dict):continue
             if e.get("paper_id")!=a["paper_id"]:e["paper_id"]=a["paper_id"];changes+=1
-            text=paper.get(e.get("field")) or ""
+            field=str(e.get("field") or "").strip().lower()
+            field="abstract" if field.startswith("abs") else "title" if field.startswith("tit") else e.get("field")
+            if field!=e.get("field"):e["field"]=field;changes+=1
+            text=paper.get(field) or ""
             quote=str(e.get("quote") or "")
-            if not text or " ".join(quote.lower().split()) in " ".join(text.lower().split()):continue
+            flat=lambda s:" ".join(s.lower().split())
+            if not text or flat(quote) in flat(text):continue
+            # An elided quote ("A... B...") joins pieces that are each verbatim: keep the longest piece.
+            pieces=[q.strip(" .…") for q in re.split(r"\.\.\.|…",quote)]
+            pieces=sorted((q for q in pieces if len(q)>=8 and flat(q) in flat(text)),key=len,reverse=True)
+            if pieces and pieces[0]!=quote:
+                e["quote"]=pieces[0];changes+=1;continue
             sentences=[s.strip() for s in re.split(r"(?<=[.!?])\s+",text) if len(s.strip())>=8]
             qw=words(quote)
             best=max(sentences,key=lambda s:len(qw&words(s))/max(len(qw),1),default=None)

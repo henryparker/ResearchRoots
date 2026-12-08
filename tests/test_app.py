@@ -115,6 +115,16 @@ class SnapEvidenceTests(unittest.TestCase):
         self.assertEqual(a["supporting_evidence"][0], {"paper_id": pid, "field": "abstract", "quote": "We propose a hybrid method that mixes offline and online data."})
         self.assertEqual(a["supporting_evidence"][1]["quote"], "Completely invented claim about transformers")
 
+    def test_elided_quote_keeps_its_verbatim_piece(self):
+        from researchroots.agent.native import snap_evidence
+        pid = "https://openalex.org/W1"
+        text = "Model-based RL has two main steps. First, we cover dynamics model learning, including many details. Second, we cover planning."
+        observed = {"papers": {pid: {"title": "T", "abstract": text}}, "edges": set()}
+        e = {"paper_id": pid, "field": "abstractS", "quote": "Model-based RL has two main steps. First, we cover dynamics model learning... Second, we cover planning..."}
+        snap_evidence({"assessments": [{"paper_id": pid, "supporting_evidence": [e]}]}, observed)
+        self.assertEqual(e["field"], "abstract")
+        self.assertEqual(e["quote"], "Model-based RL has two main steps. First, we cover dynamics model learning")
+
 
 class LiveSearchTests(unittest.TestCase):
     def test_seeds_then_citation_expansion_gives_connected_deduplicated_set(self):
