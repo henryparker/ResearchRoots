@@ -87,6 +87,52 @@ class HTTPProvider:
         return (str(code)[:40] if code else None),detail,generation
 
 
+GEMINI_KEYS={"type","format","description","nullable","enum","items","properties","required","minItems","maxItems",
+             "minLength","maxLength","minimum","maximum","minProperties","maxProperties","anyOf"}
+GEMINI_FORMATS={"string":{"enum","date-time"},"integer":{"int32","int64"},"number":{"float","double"}}
+
+
+def gemini_schema(schema):
+    """Translate a JSON Schema into Gemini's OpenAPI-style Schema subset.
+
+    Whitelist, not blacklist: any keyword Gemini does not accept is dropped, so a new
+    Pydantic/MCP keyword cannot cause an HTTP 400. The original schema is untouched and
+    still validates the arguments locally. $ref is expected to be inlined already.
+    """
+    if not isinstance(schema,dict):return schema
+    node=dict(schema)
+    notes=[]
+    kind=node.get("type")
+    if isinstance(kind,list):  # ["string","null"] -> type + nullable
+        real=[k for k in kind if k!="null"]
+        if len(real)<len(kind):node["nullable"]=True
+        if len(real)==1:node["type"]=real[0]
+        else:node.pop("type");node["anyOf"]=[{"type":k} for k in real]
+    if "anyOf" in node or "oneOf" in node:
+        given=node.pop("anyOf",None) or node.pop("oneOf",None) or []
+        options=[o for o in given if o!={"type":"null"}]
+        if len(options)<len(given):node["nullable"]=True
+        if len(options)==1:node={**node,**options[0],**({"nullable":True} if node.get("nullable") else {})}
+        else:node["anyOf"]=options
+    if "const" in node:
+        value=node.pop("const")
+        if isinstance(value,str):node["enum"]=[value]
+        else:notes.append(f"Must be {json.dumps(value)}.")
+    if "enum" in node and node.get("type","string")!="string" or any(not isinstance(v,str) for v in node.get("enum",[])):
+        notes.append("One of: "+", ".join(json.dumps(v) for v in node.pop("enum"))+".")
+    if "default" in node:notes.append(f"Default: {json.dumps(node['default'])}.")
+    if node.get("format") not in GEMINI_FORMATS.get(node.get("type"),()):node.pop("format",None)
+    if notes:node["description"]=" ".join(filter(None,[node.get("description"),*notes]))
+    out={k:v for k,v in node.items() if k in GEMINI_KEYS}
+    if "properties" in out:  # keys of properties are field names, not keywords
+        out["properties"]={name:gemini_schema(sub) for name,sub in out["properties"].items()}
+        out["required"]=[r for r in out.get("required",[]) if r in out["properties"]]
+        if not out["required"]:out.pop("required")
+    if "items" in out:out["items"]=gemini_schema(out["items"])
+    if "anyOf" in out:out["anyOf"]=[gemini_schema(o) for o in out["anyOf"]]
+    return out
+
+
 class GeminiProvider(HTTPProvider):
     name="gemini"
     def __init__(self,model="gemini-3.5-flash-lite",**kwargs):
@@ -123,12 +169,7 @@ class GeminiProvider(HTTPProvider):
         body={"contents":contents,"systemInstruction":{"parts":[{"text":"\n".join(systems)}]},
               "generationConfig":{"temperature":0,"maxOutputTokens":2048}}
         if tools:
-            # Gemini supports a subset of JSON Schema. Remove SDK-only labels,
-            # leaving the primitive types, enums and properties of our six tools.
-            def clean(x):
-                if isinstance(x,dict):return {k:clean(v) for k,v in x.items() if k not in ("title","additionalProperties","$schema")}
-                return [clean(y) for y in x] if isinstance(x,list) else x
-            body["tools"]=[{"functionDeclarations":[{"name":t["name"],"description":t["description"],"parameters":clean(t["inputSchema"])} for t in tools]}]
+            body["tools"]=[{"functionDeclarations":[{"name":t["name"],"description":t["description"],"parameters":gemini_schema(t["inputSchema"])} for t in tools]}]
         try:payload,elapsed=await self.request(f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",body,{"x-goog-api-key":self.key})
         except ProviderError as exc:
             # Quota hit at Google, or API down: stop calling for a while instead of hammering it.

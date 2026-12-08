@@ -12,7 +12,7 @@ from researchroots.agent.schemas import AgentAnswer,evidence_errors
 from researchroots.agent.native import run_agent
 from researchroots.data import load_snapshot
 from researchroots.agent.evaluation import frozen_suite,protocol_checks
-from researchroots.agent.providers import GeminiProvider,OllamaProvider,MockProvider,ProviderError,FallbackProvider,HTTPProvider
+from researchroots.agent.providers import gemini_schema,GeminiProvider,OllamaProvider,MockProvider,ProviderError,FallbackProvider,HTTPProvider
 
 
 class EvidenceTests(unittest.TestCase):
@@ -132,6 +132,27 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(p,"request",request):
             r=await p.generate([{"role":"assistant","content":"","native_provider":"gemini","native":native}],[])
         self.assertEqual(sent[0]["contents"][0],native);self.assertEqual(r.usage["input_tokens"],5);self.assertIsNone(r.ttft_s)
+
+    async def test_gemini_tool_schemas_use_supported_subset(self):
+        from researchroots.mcp.server import mcp
+        from researchroots.agent.native import FINAL_TOOL
+        allowed={"type","format","description","nullable","enum","items","properties","required","minItems","maxItems",
+                 "minLength","maxLength","minimum","maximum","minProperties","maxProperties","anyOf"}
+        def check(node):
+            self.assertLessEqual(set(node),allowed)
+            if "enum" in node:self.assertEqual(node["type"],"string")
+            for sub in node.get("properties",{}).values():check(sub)
+            for sub in [node["items"]] if "items" in node else []:check(sub)
+            for sub in node.get("anyOf",[]):check(sub)
+        tools=[t.inputSchema for t in await mcp.list_tools()]+[FINAL_TOOL["inputSchema"]]
+        before=json.dumps(tools)
+        for schema in tools:check(gemini_schema(schema))
+        self.assertEqual(json.dumps(tools),before)  # MCP schemas used for local validation stay as they are
+        item=gemini_schema(FINAL_TOOL["inputSchema"])["properties"]["assessments"]["items"]
+        self.assertIn("title",item["properties"])  # a field named "title" is not the "title" keyword
+        self.assertNotIn("const",item["properties"]["judgments_unverified"])
+        self.assertEqual(gemini_schema({"anyOf":[{"type":"string"},{"type":"null"}]}),{"type":"string","nullable":True})
+        self.assertEqual(gemini_schema({"type":["integer","null"]}),{"type":"integer","nullable":True})
 
 
 class ProtocolAgentTests(unittest.IsolatedAsyncioTestCase):
