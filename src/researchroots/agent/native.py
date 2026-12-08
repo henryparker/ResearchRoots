@@ -63,8 +63,16 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
             schemas={t["name"]:t["inputSchema"] for t in tools}
             log("mcp_discovery",tools=list(schemas))
             tools.append(FINAL_TOOL)
+            finalizing=False
             for step in range(1,max_steps+1):
                 chars=len(json.dumps(messages))+len(json.dumps(tools))
+                if not finalizing and (chars>0.85*max_context_chars or step>=max_steps-1):
+                    # Close research tools before the budget runs out and ask for the answer from evidence so far.
+                    finalizing=True;tools=[FINAL_TOOL]
+                    if messages[-1]["role"]!="user":  # a pending repair turn already asks for the answer
+                        messages.append({"role":"user","content":"Research budget reached: no more research tools. Call final_answer now using only evidence already delivered; abstain where it is insufficient."})
+                    log("forced_finalization",step=step,context_chars=chars)
+                    chars=len(json.dumps(messages))+len(json.dumps(tools))
                 if chars>max_context_chars:
                     failure="context_budget";break
                 model_calls+=1
@@ -84,7 +92,8 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
                             failure="tool_budget";break
                         name,args=request["name"],request["arguments"]
                         key=(name,json.dumps(args,sort_keys=True))
-                        errors=[e.message for e in Draft202012Validator(schemas[name]).iter_errors(args)] if name in schemas else ["unknown tool"]
+                        if finalizing:errors=["research tools are closed; call final_answer"]
+                        else:errors=[e.message for e in Draft202012Validator(schemas[name]).iter_errors(args)] if name in schemas else ["unknown tool"]
                         valid=not errors
                         if errors:result={"is_error":True,"data":{"error":"; ".join(errors)}}
                         elif key in seen:result={"is_error":True,"data":{"error":"identical call already made; use its earlier result"}}
@@ -113,8 +122,7 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
                     if repair_used:
                         failure="invalid_or_ungrounded_answer";break
                     repair_used=True
-                    for c in reply.calls:  # every tool call needs a tool result before the next user turn
-                        messages.append({"role":"tool","name":c["name"],"call_id":c.get("id",""),"content":json.dumps({"is_error":True,"data":{"error":"answer rejected; see repair instruction" if c is final else "not executed"}})})
+                    if final:messages.pop()  # drop the rejected final_answer turn: keeps the repair in budget and unanchored
                     messages.append({"role":"user","content":"Repair once. Output ONLY the required JSON; abstain instead of inventing evidence. Validation error: "+str(exc)[:2000]})
             if answer is None and failure is None:failure="step_budget"
     except ProviderError as exc:

@@ -166,7 +166,7 @@ class OllamaProvider(HTTPProvider):
         repairing=bool(messages and messages[-1]["role"]=="user" and messages[-1]["content"].startswith("Repair once."))
         if repairing:
             native[-1]["content"] += " Regenerate from delivered tool data. Use full https://openalex.org/W... IDs exactly as delivered. Quote only an exact span of the named field. Leave relationships empty unless a requested edge was actually delivered. Include all required top-level fields. Keep the answer concise and cautious; scientific novelty is unverified."
-            from .assessments import AgentAnswer
+            from .schemas import AgentAnswer
             body["format"]=AgentAnswer.model_json_schema()
         elif tools:body["tools"]=[{"type":"function","function":{"name":t["name"],"description":t["description"],"parameters":t["inputSchema"]}} for t in tools]
         payload,elapsed=await self.request(self.base_url+"/api/chat",body)
