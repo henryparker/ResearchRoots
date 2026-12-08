@@ -91,7 +91,7 @@ function renderGraph() {
       { selector: "node.hover", style: { "z-index": 10, "font-weight": 700 } },
       { selector: "node.quiet", style: { "text-opacity": 0 } },
       { selector: "node.faded", style: { opacity: 0.35 } },
-      { selector: "node.anchor", style: { "border-width": 5, "border-color": "#0e4f4b", "border-opacity": 1, "font-weight": 700, "font-size": 13 } },
+      { selector: "node.anchor", style: { "z-index": 9, "border-width": 5, "border-color": "#0e4f4b", "border-opacity": 1, "font-weight": 700, "font-size": 13 } },
       { selector: "node.cited", style: { "border-width": 4, "border-color": "#d97706", "border-opacity": 1, "font-weight": 700 } },
       { selector: "node:selected", style: { "border-width": 4, "border-color": "#8e3b78", "border-opacity": 1, color: "#8e3b78", "font-weight": 700 } },
       { selector: "edge", style: { width: 0.6, "line-color": "#a3b1bc", opacity: 0.12, "curve-style": "straight",
@@ -121,41 +121,45 @@ function renderGraph() {
 // Papers without citation links sit on a ring around the network.
 function layoutGraph() {
   const cy = state.cy;
-  const isolated = cy.nodes().filter((n) => n.degree(false) === 0);
+  const anchor = cy.getElementById(state.corpus.provenance.anchor || "");
+  const isolated = cy.nodes().filter((n) => n.degree(false) === 0 && n.id() !== anchor.id());
   const linked = cy.elements().not(isolated);
+  // Everything below is arranged around one centre: the anchor paper when there is one.
+  const centre = () => (anchor.length ? { ...anchor.position() } : (({ x1, x2, y1, y2 }) => ({ x: (x1 + x2) / 2, y: (y1 + y2) / 2 }))(linked.nodes().boundingBox()));
+  const around = (nodes, o, fx, fy = fx) => nodes.forEach((n) => { const p = n.position(); n.position({ x: o.x + (p.x - o.x) * fx(p), y: o.y + (p.y - o.y) * fy(p) }); });
   if (linked.nodes().length) {
     linked.layout({ name: "cose", animate: false, randomize: true, fit: false, padding: 20,
                     nodeRepulsion: (n) => 60000 + 1500 * n.data("size"), idealEdgeLength: () => 90, edgeElasticity: () => 200,
                     nodeOverlap: 40, gravity: 2, numIter: 2500, componentSpacing: 80, nodeDimensionsIncludeLabels: false }).run();
     // Force layouts pack the well-connected core and push stragglers out. Even this out radially
-    // (r -> rmax * (r/rmax)^0.6): the core opens up, outliers come closer, angles are kept.
-    const c0 = linked.nodes().boundingBox(), ox = (c0.x1 + c0.x2) / 2, oy = (c0.y1 + c0.y2) / 2;
-    const rmax = Math.max(...linked.nodes().map((n) => Math.hypot(n.position().x - ox, n.position().y - oy)), 1);
-    linked.nodes().forEach((n) => { const p = n.position(), r = Math.hypot(p.x - ox, p.y - oy) || 1, f = rmax * Math.pow(r / rmax, 0.6) / r;
-                                    n.position({ x: ox + (p.x - ox) * f, y: oy + (p.y - oy) * f }); });
+    // around the centre (r -> rmax * (r/rmax)^0.6): the core opens up, outliers come closer, angles are kept.
+    const o = centre();
+    const rmax = Math.max(...linked.nodes().map((n) => Math.hypot(n.position().x - o.x, n.position().y - o.y)), 1);
+    around(linked.nodes(), o, (p) => { const r = Math.hypot(p.x - o.x, p.y - o.y) || 1; return rmax * Math.pow(r / rmax, 0.6) / r; });
     // Fill the pane: stretch the (roughly round) layout towards the pane's aspect ratio.
-    const bb = linked.nodes().boundingBox(), cx = (bb.x1 + bb.x2) / 2, cyy = (bb.y1 + bb.y2) / 2;
+    const bb = linked.nodes().boundingBox();
     const want = (cy.width() || 1) / (cy.height() || 1), have = (bb.w || 1) / (bb.h || 1);
-    const sx = Math.min(Math.max(Math.sqrt(want / have), 0.75), 1.6), sy = 1 / sx;
-    linked.nodes().forEach((n) => { const p = n.position(); n.position({ x: cx + (p.x - cx) * sx, y: cyy + (p.y - cyy) * sy }); });
+    const sx = Math.min(Math.max(Math.sqrt(want / have), 0.75), 1.6);
+    around(linked.nodes(), o, () => sx, () => 1 / sx);
   }
-  const bb = linked.nodes().length ? linked.nodes().boundingBox() : { x1: 0, y1: 0, x2: 0, y2: 0, w: 0, h: 0 };
-  const cx = (bb.x1 + bb.x2) / 2, cyy = (bb.y1 + bb.y2) / 2;
-  const rx = Math.max(bb.w / 2, 120) + 50, ry = Math.max(bb.h / 2, 120) + 50;
+  const o = centre();
+  const reach = (axis) => Math.max(120, ...linked.nodes().map((n) => Math.abs(n.position()[axis] - o[axis])));
+  const rx = reach("x") + 50, ry = reach("y") + 50;
   isolated.forEach((node, i) => {
     const angle = i * 2.39996;                      // golden angle
     const r = 1 + 0.15 * ((i * 0.618) % 1);         // slight radial jitter, deterministic
-    node.position({ x: cx + rx * r * Math.cos(angle), y: cyy + ry * r * Math.sin(angle) });
+    node.position({ x: o.x + rx * r * Math.cos(angle), y: o.y + ry * r * Math.sin(angle) });
   });
-  // Scale positions (not the zoom) to the pane, so nodes and labels keep their on-screen size.
-  const all = cy.nodes().boundingBox(), mx = (all.x1 + all.x2) / 2, my = (all.y1 + all.y2) / 2;
-  const k = Math.min(Math.max(Math.min((cy.width() - 90) / (all.w || 1), (cy.height() - 90) / (all.h || 1)), 0.3), 1.5);
-  cy.nodes().forEach((n) => { const p = n.position(); n.position({ x: mx + (p.x - mx) * k, y: my + (p.y - my) * k }); });
-  cy.fit(undefined, 40);
+  // Scale positions (not the zoom) so the graph fits with the centre in the middle of the pane;
+  // nodes and labels keep their on-screen size.
+  const half = (axis) => Math.max(1, ...cy.nodes().map((n) => Math.abs(n.position()[axis] - o[axis]) + n.data("size") / 2));
+  const k = Math.min(Math.max(Math.min((cy.width() / 2 - 40) / half("x"), (cy.height() / 2 - 40) / half("y")), 0.3), 1.5);
+  around(cy.nodes(), o, () => k);
+  if (k > 0.3) cy.viewport({ zoom: 1, pan: { x: cy.width() / 2 - o.x, y: cy.height() / 2 - o.y } });
+  else cy.fit(undefined, 40);
   state.baseZoom = cy.zoom();
   // Expansion animation, only here (a new graph); selecting a paper never re-runs it.
-  const anchor = cy.getElementById(state.corpus.provenance.anchor || "");
-  const origin = anchor.length ? { ...anchor.position() } : { x: cx, y: cyy };
+  const origin = o;  // the anchor itself never moves
   const finals = cy.nodes().map((n) => [n, { ...n.position() }]);
   cy.edges().addClass("hidden"); cy.nodes().addClass("quiet");
   finals.forEach(([n]) => n.position({ ...origin }));
