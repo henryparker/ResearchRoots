@@ -268,7 +268,7 @@ async def agent(request: Request):
             from ..agent.native import run_agent
             provider = make_provider(cfg)
             budget = 64000 if cfg["llm_provider"] == "ollama" else 32000  # matches the web app's 16k-token local context
-            result = await run_agent(query, provider, out, corpus_file=corpus_file, max_context_chars=budget)
+            result = await run_agent(query, provider, out, corpus_file=corpus_file, max_context_chars=budget, snap=True)
     answer = result["answer"] or {}
     cited = [a.get("paper_id") for a in answer.get("assessments", [])]
     cited += [pid for r in answer.get("relationships", []) for pid in (r.get("source_id"), r.get("target_id"))]

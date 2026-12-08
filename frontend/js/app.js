@@ -306,12 +306,36 @@ async function ask(question) {
     progress("The agent is reading the papers… (local models can take a few minutes)");
     const d = await api(`/api/corpus/${state.corpus.corpus_id}/agent`, { query: question, mode: $("agent-mode").value });
     if (d.ai_enabled === false) { $("answer-pane").innerHTML = `<p class="muted">${esc(d.message)}</p>`; return showPane("papers"); }
-    if (d.corpus) { state.agentIds = new Set(d.agent_papers || []); showCorpus(Object.assign(d.corpus, { notice: state.corpus.notice, fallback: state.corpus.fallback }), true); }
+    if (d.corpus) markAgentPapers(d.corpus, d.agent_papers || []);
     $("answer-pane").innerHTML = d.answer ? agentHtml(d.answer, d.metrics) : `<p class="fail">${esc(agentFailure(d.metrics))}</p>`;
     if (state.agentIds.size) selectPaper([...state.agentIds][0]);
   } catch (e) {
     $("answer-pane").innerHTML = `<p class="fail">${esc(e.message)}</p>`;
   } finally { state.busy = false; progress(""); }
+}
+
+// Highlight the agent's papers in the graph already on screen: no re-layout. Cited papers that were
+// outside the shown top list are added next to their linked neighbours.
+function markAgentPapers(payload, ids) {
+  state.agentIds = new Set(ids);
+  const graph = state.corpus.graph, known = new Set(graph.nodes.map((n) => n.id));
+  const added = payload.graph.nodes.filter((n) => state.agentIds.has(n.id) && !known.has(n.id));
+  const addedIds = new Set(added.map((n) => n.id));
+  const edges = payload.graph.edges.filter((e) => (addedIds.has(e.source) || addedIds.has(e.target)) &&
+    (known.has(e.source) || addedIds.has(e.source)) && (known.has(e.target) || addedIds.has(e.target)));
+  graph.nodes.push(...added); graph.edges.push(...edges);
+  const cy = state.cy;
+  if (!cy) return renderGraph();
+  const bb = cy.nodes().boundingBox();
+  added.forEach((n, i) => {
+    const nbrs = edges.filter((e) => e.source === n.id || e.target === n.id).map((e) => cy.getElementById(e.source === n.id ? e.target : e.source)).filter((x) => x.length);
+    const pos = nbrs.length ? { x: nbrs.reduce((t, x) => t + x.position("x"), 0) / nbrs.length + 30, y: nbrs.reduce((t, x) => t + x.position("y"), 0) / nbrs.length + 30 }
+                            : { x: bb.x2 + 40, y: bb.y1 + 60 * (i + 1) };
+    cy.add({ group: "nodes", data: { id: n.id, label: n.label, size: 22, alpha: 0.8, color: yearColor(0.5) }, position: pos });
+  });
+  edges.forEach((e, i) => cy.add({ group: "edges", data: { id: "agent-e" + i, source: e.source, target: e.target } }));
+  ids.forEach((id) => cy.getElementById(id).addClass("cited"));
+  $("graph-info").textContent = `${cy.nodes().length} papers · ${cy.edges().length} citations between them · orange ring = cited by the agent (${ids.length})`;
 }
 
 // ---------- wiring ----------

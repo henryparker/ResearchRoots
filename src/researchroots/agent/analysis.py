@@ -89,7 +89,9 @@ async def expand_query(provider, topic):
     """Up to five OpenAlex search keywords for a research topic; [topic] without AI."""
     if provider is None:
         return [topic]
-    data, _ = await ask_json(provider, 'Give up to 5 short academic search keywords for this research topic. Key: "keywords" (list of strings).',
-                             {"topic": topic})
+    data, _ = await ask_json(provider, 'Give up to 5 OpenAlex search queries for this research question. Each query is 2-6 words and must '
+                             'combine ALL main concepts of the question (for "diffusion models for reinforcement learning": '
+                             '"diffusion policy reinforcement learning", never "diffusion models" or "reinforcement learning" alone). '
+                             'Use established technical terms and synonyms. Key: "keywords" (list of strings).', {"topic": topic})
     keywords = [str(k).strip() for k in data.get("keywords", []) if str(k).strip()]
     return ([topic] + [k for k in keywords if k.lower() != topic.lower()])[:5]

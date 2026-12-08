@@ -2,6 +2,7 @@
 import asyncio
 from datetime import datetime,timezone
 import json
+import re
 import time
 import uuid
 from pathlib import Path
@@ -41,7 +42,41 @@ def observe(payload,observed):
             observed["edges"].add((item["citing_id"],item["cited_id"]))
 
 
-async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_context_chars=32000,corpus_file=None):
+def snap_evidence(data,observed):
+    """Align a candidate answer with what the tools delivered, without adding claims.
+
+    Short IDs get the canonical OpenAlex prefix, titles and evidence IDs follow the assessed
+    paper, and a quote that is a near-copy of one delivered sentence is replaced by that exact
+    sentence. Anything with no close delivered source is left as is and still fails the check.
+    Returns the number of changes.
+    """
+    changes=0
+    canon=lambda pid:"https://openalex.org/"+pid if isinstance(pid,str) and re.fullmatch(r"W\d+",pid) else pid
+    words=lambda s:set(re.findall(r"[a-z0-9]+",s.lower()))
+    for r in data.get("relationships") or []:
+        if isinstance(r,dict):
+            for k in ("source_id","target_id"):
+                if canon(r.get(k))!=r.get(k):r[k]=canon(r[k]);changes+=1
+    for a in data.get("assessments") or []:
+        if not isinstance(a,dict):continue
+        if canon(a.get("paper_id"))!=a.get("paper_id"):a["paper_id"]=canon(a["paper_id"]);changes+=1
+        paper=observed["papers"].get(a.get("paper_id"))
+        if not paper:continue
+        if paper.get("title") and a.get("title")!=paper["title"]:a["title"]=paper["title"];changes+=1
+        for e in a.get("supporting_evidence") or []:
+            if not isinstance(e,dict):continue
+            if e.get("paper_id")!=a["paper_id"]:e["paper_id"]=a["paper_id"];changes+=1
+            text=paper.get(e.get("field")) or ""
+            quote=str(e.get("quote") or "")
+            if not text or " ".join(quote.lower().split()) in " ".join(text.lower().split()):continue
+            sentences=[s.strip() for s in re.split(r"(?<=[.!?])\s+",text) if len(s.strip())>=8]
+            qw=words(quote)
+            best=max(sentences,key=lambda s:len(qw&words(s))/max(len(qw),1),default=None)
+            if best and qw and len(qw&words(best))/len(qw)>=0.6:e["quote"]=best[:1200];changes+=1
+    return changes
+
+
+async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_context_chars=32000,corpus_file=None,snap=False):
     out=Path(output_dir)
     if out.exists() and any(out.iterdir()):raise ValueError("use a new empty output directory")
     out.mkdir(parents=True,exist_ok=True)
@@ -110,6 +145,12 @@ async def run_agent(query,provider,output_dir,max_steps=8,max_tool_calls=12,max_
                     terminal_attempts+=1
                     cleaned=json.dumps(final["arguments"]) if final else reply.text.strip()
                     if cleaned.startswith("```"):cleaned="\n".join(cleaned.splitlines()[1:-1])
+                    if snap:  # web app only; the evaluated protocol keeps exact matching
+                        try:data=json.loads(cleaned)
+                        except ValueError:data=None
+                        if isinstance(data,dict):
+                            changes=snap_evidence(data,observed)
+                            if changes:log("evidence_snapped",changes=changes);cleaned=json.dumps(data)
                     candidate=AgentAnswer.model_validate_json(cleaned)
                     errors=evidence_errors(candidate,observed)
                     if errors:raise ValueError("; ".join(errors))

@@ -90,7 +90,7 @@ class ApiTests(unittest.TestCase):
         cited = live.established[-1]["id"]  # outside the top rows: must still be drawn
         answer = {"query": "q", "answer": "a", "abstained": False, "limitations": ["x", "x"], "relationships": [],
                   "assessments": [{"paper_id": cited, "title": "t"}]}
-        async def fake_agent(query, provider, out, corpus_file=None, max_context_chars=32000):
+        async def fake_agent(query, provider, out, corpus_file=None, max_context_chars=32000, snap=False):
             self.assertEqual(load_corpus_file(corpus_file).id, live.id)
             return {"answer": answer, "metrics": {}}
         async def fake_keywords(provider, topic): return [topic, "hybrid reinforcement learning"]
@@ -100,6 +100,21 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(search.call_args.args[1], ["hybrid reinforcement learning"])
         self.assertEqual(d["corpus_id"], live.id); self.assertEqual(d["agent_papers"], [cited])
         self.assertIn(cited, {n["id"] for n in d["corpus"]["graph"]["nodes"]})
+
+class SnapEvidenceTests(unittest.TestCase):
+    def test_near_copy_quote_snaps_to_delivered_sentence_only(self):
+        from researchroots.agent.native import snap_evidence
+        pid = "https://openalex.org/W1"
+        observed = {"papers": {pid: {"title": "Real Title", "abstract": "We study planning. We propose a hybrid method that mixes offline and online data. It works."}}, "edges": set()}
+        data = {"assessments": [{"paper_id": "W1", "title": "real title", "supporting_evidence": [
+            {"paper_id": "W9", "field": "abstract", "quote": "we propose a hybrid method mixing offline and online data"},
+            {"paper_id": pid, "field": "abstract", "quote": "Completely invented claim about transformers"}]}], "relationships": []}
+        self.assertGreater(snap_evidence(data, observed), 0)
+        a = data["assessments"][0]
+        self.assertEqual((a["paper_id"], a["title"]), (pid, "Real Title"))
+        self.assertEqual(a["supporting_evidence"][0], {"paper_id": pid, "field": "abstract", "quote": "We propose a hybrid method that mixes offline and online data."})
+        self.assertEqual(a["supporting_evidence"][1]["quote"], "Completely invented claim about transformers")
+
 
 class LiveSearchTests(unittest.TestCase):
     def test_paging_fills_requested_size_without_api_key(self):
