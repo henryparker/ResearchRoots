@@ -21,6 +21,28 @@ class FakeProvider:
     async def generate(self, messages, tools): return Reply(text=self.text)
 
 
+class AuthTests(unittest.TestCase):
+    def client(self, **env):
+        base = {"LLM_PROVIDER": "none", "DATA_PROVIDER": "snapshot", "AUTH_ENABLED": "1", "AUTH_USERNAME": "unit", "AUTH_PASSWORD": "pa:ss word"}
+        self.enterContext(patch.dict(os.environ, {**base, **env}))
+        return TestClient(app)
+
+    def test_site_and_api_need_credentials_but_health_is_public(self):
+        c = self.client()
+        self.assertEqual(c.get("/health").status_code, 200)
+        for path in ("/", "/js/app.js", "/api/status"):
+            r = c.get(path)
+            self.assertEqual(r.status_code, 401); self.assertIn("Basic", r.headers["www-authenticate"])
+        self.assertEqual(c.get("/api/status", auth=("unit", "wrong")).status_code, 401)
+        self.assertEqual(c.post("/api/keywords", json={"question": "x"}, auth=("other", "pa:ss word")).status_code, 401)
+        self.assertEqual(c.get("/api/status", auth=("unit", "pa:ss word")).status_code, 200)
+        self.assertEqual(c.get("/", auth=("unit", "pa:ss word")).status_code, 200)
+
+    def test_disabled_by_default_and_fails_closed_without_credentials(self):
+        self.assertEqual(self.client(AUTH_ENABLED="0").get("/api/status").status_code, 200)
+        self.assertEqual(self.client(AUTH_PASSWORD="").get("/api/status").status_code, 503)
+
+
 class ApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

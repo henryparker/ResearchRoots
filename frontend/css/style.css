@@ -64,7 +64,7 @@ button:disabled { opacity:.6; cursor:wait; }
 #graph { flex:1; }
 .graph-foot { display:flex; white-space:nowrap; gap:12px; justify-content:space-between; align-items:center; padding:6px 14px; font-size:12px; color:var(--muted); }
 .legend { display:flex; align-items:center; gap:6px; }
-.legend .ramp { display:inline-block; width:150px; height:8px; border-radius:2px; background:linear-gradient(90deg,#d6e9e7,#0e4f4b); }
+.legend .ramp { display:inline-block; width:150px; height:8px; border-radius:2px; background:linear-gradient(90deg,#409c94,#1f766f); }
 .legend small { margin-left:10px; }
 
 .detail-pane { border-left:1px solid var(--line); overflow:auto; padding:16px 18px; }

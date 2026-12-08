@@ -14,8 +14,12 @@ async function api(path, body) {
 function notice(text) { $("notice").textContent = text || ""; $("notice").classList.toggle("hidden", !text); }
 
 // ---------- corpus, list, graph ----------
-const RAMP = [[214, 233, 231], [14, 79, 75]];  // light (old) -> dark (new), matches the CSS legend
-const yearColor = (t) => `rgb(${RAMP[0].map((a, i) => Math.round(a + (RAMP[1][i] - a) * t)).join(",")})`;
+// One teal hue for every node; year only shifts it slightly (old -> new), matching the CSS legend.
+// Strength (ranking score) is shown by opacity, not by darker colour.
+const RAMP = [[64, 156, 148], [31, 118, 111]];
+const mix = (t, k = 0) => `rgb(${RAMP[0].map((a, i) => Math.round(a + (RAMP[1][i] - a) * t + k * (255 - a))).join(",")})`;
+const yearColor = (t) => mix(t);
+const yearGlow = (t) => mix(t, 0.45);  // lighter centre of the soft radial gradient
 const nodeOf = (id) => state.corpus.graph.nodes.find((n) => n.id === id);
 
 function showCorpus(data, keepSelection = false) {
@@ -69,15 +73,18 @@ function renderGraph() {
                                        top.has(n.id) || state.agentIds.has(n.id) || n.id === anchorId ? "key" : ""].join(" "),
         data: { id: n.id, label: n.label,
         size: 16 + 30 * (Math.sqrt(n.citations || 0) - cMin) / cSpan,  // citations -> size, compressed range
-        alpha: 0.4 + 0.6 * influence(n.id),
-        color: yearColor(+n.year && y1 > y0 ? (+n.year - y0) / (y1 - y0) : 0.5) } })),
+        alpha: Math.max(0.22 + 0.78 * influence(n.id), state.agentIds.has(n.id) || n.id === anchorId ? 0.85 : 0),  // ringed papers stay solid
+        color: yearColor(+n.year && y1 > y0 ? (+n.year - y0) / (y1 - y0) : 0.5),
+        glow: yearGlow(+n.year && y1 > y0 ? (+n.year - y0) / (y1 - y0) : 0.5) } })),
       ...edges.map((e, i) => ({ data: { id: "e" + i, source: e.source, target: e.target } })),
     ],
     style: [
       { selector: "node", style: { width: "data(size)", height: "data(size)", "background-color": "data(color)", "background-opacity": "data(alpha)",
+        "background-fill": "radial-gradient", "background-gradient-stop-colors": (n) => `${n.data("glow")} ${n.data("color")}`,
+        "background-gradient-stop-positions": "0% 85%",
         label: "", "font-size": 11, color: "#1f2933", "text-valign": "bottom", "text-halign": "center", "text-margin-y": 2,
         "text-outline-color": "#fff", "text-outline-width": 2, "text-outline-opacity": 0.85, "min-zoomed-font-size": 7,
-        "border-width": 1, "border-color": "#7b8794", "border-opacity": 0.45,
+        "border-width": 1, "border-color": "data(color)", "border-opacity": "data(alpha)",
         "transition-property": "opacity, text-opacity", "transition-duration": "0.4s" } },
       // Labels: key papers (anchor, top-ranked, agent-cited) always; others on hover, selection or zoom.
       { selector: "node.key, node.hover, node:selected, node.near, node.nb", style: { label: "data(label)" } },
@@ -87,20 +94,21 @@ function renderGraph() {
       { selector: "node.anchor", style: { "border-width": 5, "border-color": "#0e4f4b", "border-opacity": 1, "font-weight": 700, "font-size": 13 } },
       { selector: "node.cited", style: { "border-width": 4, "border-color": "#d97706", "border-opacity": 1, "font-weight": 700 } },
       { selector: "node:selected", style: { "border-width": 4, "border-color": "#8e3b78", "border-opacity": 1, color: "#8e3b78", "font-weight": 700 } },
-      { selector: "edge", style: { width: 0.8, "line-color": "#8a99a6", opacity: 0.3, "curve-style": "straight",
+      { selector: "edge", style: { width: 0.6, "line-color": "#a3b1bc", opacity: 0.12, "curve-style": "straight",
         "target-arrow-shape": "triangle", "target-arrow-color": "#9aa5b1", "arrow-scale": 0.5,
         "transition-property": "opacity", "transition-duration": "0.5s" } },
       { selector: "edge.hidden", style: { opacity: 0 } },
-      { selector: "edge.dim", style: { opacity: 0.05 } },
-      { selector: "edge.hl", style: { width: 1.8, opacity: 0.9, "line-color": "#0e4f4b", "target-arrow-color": "#0e4f4b", "z-index": 5 } },
+      { selector: "edge.dim", style: { opacity: 0.04 } },
+      { selector: "edge.hov", style: { width: 1, opacity: 0.45, "line-color": "#5f7f7c", "target-arrow-color": "#5f7f7c", "z-index": 4 } },
+      { selector: "edge.hl", style: { width: 1.3, opacity: 0.7, "line-color": "#1f5f5a", "target-arrow-color": "#1f5f5a", "z-index": 5 } },
     ],
   });
   layoutGraph();
   const cy = state.cy;
   cy.on("tap", "node", (ev) => selectPaper(ev.target.id()));
   cy.on("tap", (ev) => { if (ev.target === cy) clearHighlight(); });
-  cy.on("mouseover", "node", (ev) => ev.target.addClass("hover"));
-  cy.on("mouseout", "node", (ev) => ev.target.removeClass("hover"));
+  cy.on("mouseover", "node", (ev) => { ev.target.addClass("hover"); ev.target.connectedEdges().addClass("hov"); });
+  cy.on("mouseout", "node", (ev) => { ev.target.removeClass("hover"); ev.target.connectedEdges().removeClass("hov"); });
   cy.on("zoom", () => cy.nodes().toggleClass("near", cy.zoom() > 1.6 * (state.baseZoom || 1)));
   $("graph-info").textContent = `${nodes.length} papers · ${edges.length} citations between them` +
     (anchorId ? " · dark ring = most relevant paper" : "") +

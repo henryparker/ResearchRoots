@@ -53,6 +53,7 @@ variables below in the host's dashboard. The app listens on `$PORT`.
 | `GROQ_API_KEY`, `GROQ_MODEL` | Groq free tier | empty, `openai/gpt-oss-20b` |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini free tier | empty, `gemini-3.5-flash-lite` |
 | `GEMINI_RPM`, `GEMINI_TPM`, `GEMINI_RPD` | client-side free-tier limits; AI pauses when reached | `15`, `250000`, `500` |
+| `AUTH_ENABLED`, `AUTH_USERNAME`, `AUTH_PASSWORD` | HTTP Basic password for the site and API (`/health` stays public) | `0`, empty, empty |
 | `HOST`, `PORT`, `STATE_DIR` | server binding and runtime state folder | `127.0.0.1`, `8000`, `./state` |
 
 With missing keys the app still starts. Live search falls back to the snapshot with a visible

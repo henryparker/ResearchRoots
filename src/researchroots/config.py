@@ -20,6 +20,9 @@ def env(name, default=""):
 def settings():
     """Read fresh each call so tests and restarts pick up changes."""
     return {
+        "auth_enabled": env("AUTH_ENABLED", "0").lower() in ("1", "true", "yes"),   # HTTP Basic auth for the site
+        "auth_username": env("AUTH_USERNAME"),
+        "auth_password": os.environ.get("AUTH_PASSWORD", ""),
         "data_provider": env("DATA_PROVIDER", "snapshot").lower(),   # snapshot | openalex
         "llm_provider": env("LLM_PROVIDER", "none").lower(),         # none | ollama | groq | gemini
         "openalex_api_key": env("OPENALEX_API_KEY"),
