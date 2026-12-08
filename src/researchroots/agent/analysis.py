@@ -93,11 +93,17 @@ async def filter_relevant(provider, question, papers):
     try:
         data, _ = await ask_json(provider, 'Which papers are directly about this research question? Be strict: a paper that only shares a word '
                                  '(e.g. "hybrid" meaning something else, or another field) is NOT relevant. '
-                                 'Key: "relevant" (list of the i values).', {"question": question, "papers": items})
+                                 'Keys: "relevant" (list of the i values) and "best" (the i of the single paper that best '
+                                 'matches the question, preferring the paper that defines or names the topic).',
+                                 {"question": question, "papers": items})
         keep = {int(i) for i in data.get("relevant", []) if str(i).isdigit()}
+        best = int(data["best"]) if str(data.get("best", "")).isdigit() else None
     except (ProviderError, ValueError, TypeError):
         return papers
-    return [p for i, p in enumerate(papers) if i in keep]
+    kept = [p for i, p in enumerate(papers) if i in keep or i == best]
+    if best is not None and 0 <= best < len(papers):  # the anchor paper goes first
+        kept = [papers[best]] + [p for p in kept if p is not papers[best]]
+    return kept
 
 
 async def expand_query(provider, topic):

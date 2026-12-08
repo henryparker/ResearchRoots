@@ -166,9 +166,11 @@ def coherent(papers):
 
 
 def expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords=None):
-    """Citation stage (Connected Papers style): pull the seeds' citing and cited papers and keep
-    those most tightly linked to the seeds, so the shown graph is densely connected."""
-    client.max_requests += len(seeds) + 3
+    """Citation stage (Connected Papers style). seeds[0] is the anchor, the most relevant paper:
+    all its references (parents) and its most cited citing papers (children) are fetched first and
+    rank highest; the other seeds add their neighbours, so the shown graph is densely connected."""
+    client.max_requests += len(seeds) + 5
+    anchor = seeds[0]
     pool = {p.id: p for p in seeds}
     def add(results):
         for raw in results:
@@ -178,9 +180,11 @@ def expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords=None
                 continue
             pool.setdefault(p.id, p)
     for s in seeds:
-        add(client.fetch({"filter": f"cites:{short_id(s.id)}", "sort": "cited_by_count:desc", "per_page": 50, "select": SELECT})["results"])
+        add(client.fetch({"filter": f"cites:{short_id(s.id)}", "sort": "cited_by_count:desc",
+                          "per_page": 100 if s is anchor else 50, "select": SELECT})["results"])
     counts = Counter(r for s in seeds for r in s.referenced_works)
-    wanted = [r for r, _ in counts.most_common(100) if r not in pool]
+    wanted = list(dict.fromkeys([r for r in anchor.referenced_works if r not in pool] +
+                                [r for r, _ in counts.most_common(100) if r not in pool]))[:150]
     for i in range(0, len(wanted), 50):
         add(client.fetch({"filter": "openalex_id:" + "|".join(short_id(w) for w in wanted[i:i + 50]),
                           "per_page": 50, "select": SELECT})["results"])
@@ -200,13 +204,14 @@ def expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords=None
         links = sum(p.id in s.referenced_works for s in seeds) + sum(s.id in p.referenced_works for s in seeds)
         coupling = len(seed_refs.intersection(p.referenced_works))
         similarity = (3 * links + 0.3 * coupling) / (1 + 0.2 * math.log1p(p.citation_count or 0))  # specific links beat famous hubs
-        return similarity + 4 * on_topic(p) + 2 * relevance.get(p.id, 0)
+        anchor_link = p.id in anchor.referenced_works or anchor.id in p.referenced_works  # parent or child of the anchor
+        return similarity + 6 * anchor_link + 4 * on_topic(p) + 2 * relevance.get(p.id, 0)
     candidates = [p for p in dedupe_titles(pool.values())
                   if p.id in seed_ids or relevance.get(p.id) or on_topic(p) >= 0.5 or (p.citation_count or 0) <= hub_limit]
     papers = sorted(candidates, key=score, reverse=True)[:max_papers]
     as_of = datetime.now(timezone.utc).date().isoformat()
     provenance = {"source": "live OpenAlex: keyword seeds + citation expansion", "mode": "live", "topic": topic,
-                  "keywords": keywords or [topic], "seeds": [s.id for s in seeds], "as_of_utc": as_of, "offline": False,
+                  "keywords": keywords or [topic], "anchor": anchor.id, "seeds": [s.id for s in seeds], "as_of_utc": as_of, "offline": False,
                   "network_requests": client.requests, "cache_hits": client.cache_hits, "paper_count": len(papers),
                   "requested_papers": max_papers,
                   "limitation": f"{len(papers)} papers around {len(seeds)} seed papers; rankings are relative to this sample"}
@@ -225,7 +230,12 @@ def search_openalex(topic, keywords=None, max_papers=50, api_key=None, cache_dir
         raise RetrievalError("OpenAlex returned no papers for this topic")
     shortlist = candidates[:20]
     chosen = choose_seeds(topic, shortlist) if choose_seeds else shortlist
-    seeds = coherent((chosen if len(chosen) >= 3 else shortlist))[:seed_count]
+    pool = chosen if len(chosen) >= 3 else shortlist
+    seeds = coherent(pool)[:seed_count]
+    if pool[0] not in seeds:  # the anchor (most relevant paper) is always kept, first
+        seeds = [pool[0]] + seeds[:seed_count - 1]
+    else:
+        seeds = [pool[0]] + [s for s in seeds if s is not pool[0]]
     return expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords)
 
 

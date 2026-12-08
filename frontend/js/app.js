@@ -22,7 +22,8 @@ function showCorpus(data, keepSelection = false) {
   state.corpus = data;
   if (!keepSelection) { state.selected = null; state.compare = null; }
   const p = data.provenance;
-  const source = p.mode === "live" ? `OpenAlex · ${data.as_of}` : `frozen MBRL dataset · ${data.as_of}`;
+  const anchor = p.anchor && nodeOf(p.anchor);
+  const source = (p.mode === "live" ? `OpenAlex · ${data.as_of}` : `frozen MBRL dataset · ${data.as_of}`) + (anchor ? ` · centred on ${anchor.label}` : "");
   $("corpus-title").innerHTML = `${esc(data.topic)}<small>${esc(source)} · top ${Math.min(data.shown, data.corpus_size)} of ${data.corpus_size} papers</small>`;
   refreshNotice();
   renderList(); renderGraph();
@@ -62,7 +63,7 @@ function renderGraph() {
   state.cy = cytoscape({
     container: $("graph"), minZoom: 0.2, maxZoom: 3,
     elements: [
-      ...nodes.map((n) => ({ classes: state.agentIds.has(n.id) ? "cited" : "", data: { id: n.id, label: n.label,
+      ...nodes.map((n) => ({ classes: [state.agentIds.has(n.id) ? "cited" : "", n.id === state.corpus.provenance.anchor ? "anchor" : ""].join(" "), data: { id: n.id, label: n.label,
         size: 14 + 56 * (Math.sqrt(n.citations || 0) - cMin) / cSpan,
         alpha: 0.4 + 0.6 * influence(n.id),
         color: yearColor(+n.year && y1 > y0 ? (+n.year - y0) / (y1 - y0) : 0.5) } })),
@@ -74,6 +75,7 @@ function renderGraph() {
         "text-outline-color": "#fff", "text-outline-width": 2, "text-outline-opacity": 0.85, "min-zoomed-font-size": 7,
         "border-width": 1, "border-color": "#7b8794", "border-opacity": 0.45 } },
       { selector: "node.faded", style: { opacity: 0.6 } },
+      { selector: "node.anchor", style: { "border-width": 5, "border-color": "#0e4f4b", "border-opacity": 1, "font-weight": 700, "font-size": 13 } },
       { selector: "node.cited", style: { "border-width": 4, "border-color": "#d97706", "border-opacity": 1, "font-weight": 700 } },
       { selector: "node:selected", style: { "border-width": 4, "border-color": "#8e3b78", "border-opacity": 1, color: "#8e3b78", "font-weight": 700 } },
       { selector: "edge", style: { width: 0.8, "line-color": "#9aa5b1", opacity: 0.35, "curve-style": "straight",
@@ -85,6 +87,7 @@ function renderGraph() {
   state.cy.on("tap", "node", (ev) => selectPaper(ev.target.id()));
   state.cy.on("tap", (ev) => { if (ev.target === state.cy) clearHighlight(); });
   $("graph-info").textContent = `${nodes.length} papers · ${edges.length} citations between them` +
+    (state.corpus.provenance.anchor ? " · dark ring = most relevant paper (centre)" : "") +
     (state.agentIds.size ? ` · orange ring = cited by the agent (${state.agentIds.size})` : "");
   if (state.selected && ids.has(state.selected)) highlight(state.selected);
 }
@@ -108,6 +111,8 @@ function layoutGraph() {
     node.position({ x: cx + rx * r * Math.cos(angle), y: cyy + ry * r * Math.sin(angle) });
   });
   cy.fit(undefined, 30);
+  const anchor = cy.getElementById(state.corpus.provenance.anchor || "");
+  if (anchor.length) cy.center(anchor);  // the most relevant paper sits in the middle
 }
 
 function clearHighlight() { state.cy.elements().unselect().removeClass("hl faded"); }
@@ -319,7 +324,7 @@ async function ask(question) {
       showCorpus(corpus);
       if (result) answerHtml = result.answer ? agentHtml(result.answer, result.metrics) : `<p class="fail">${esc(agentFailure(result.metrics))}</p>`;
       $("answer-pane").innerHTML = answerHtml;
-      const first = [...state.agentIds][0] || corpus.established[0]?.id;
+      const first = corpus.provenance.anchor || [...state.agentIds][0] || corpus.established[0]?.id;
       if (first) selectPaper(first);
     } else { $("answer-pane").innerHTML = answerHtml; }
     showPane("answer");
