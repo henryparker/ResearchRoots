@@ -33,9 +33,10 @@
 </main>
 
 <main id="page-results" class="page results hidden">
-  <div class="subbar"><div id="corpus-title" class="corpus-title"></div><div id="progress" class="progress"></div></div>
+  <div class="subbar"><div id="corpus-title" class="corpus-title"></div></div>
   <div id="notice" class="notice hidden"></div>
-  <div class="explore">
+  <div id="loading" class="loading hidden"><div id="loading-text" class="progress busy"></div><ol id="loading-steps" class="steps"></ol></div>
+  <div id="workspace" class="explore">
     <aside class="list-pane">
       <div class="tabs"><button data-pane="answer" class="active">Answer</button><button data-pane="papers">Ranked papers</button></div>
       <div id="answer-pane" class="agent-answer"></div>

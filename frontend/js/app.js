@@ -280,62 +280,50 @@ function showPane(name) {
   $("answer-pane").classList.toggle("hidden", name !== "answer");
   $("papers-pane").classList.toggle("hidden", name !== "papers");
 }
-function progress(text) { $("progress").textContent = text || ""; $("progress").classList.toggle("busy", !!text); }
 
 async function ask(question) {
   question = question.trim();
   if (!question || state.busy) return;
-  state.busy = true; state.agentIds = new Set(); state.corpus = null;
+  state.busy = true; state.agentIds = new Set();
   $("mini-question").value = question; $("nav-results").classList.remove("hidden");
-  showPage("results"); showPane("answer"); notice("");
+  showPage("results"); notice("");
   $("corpus-title").innerHTML = esc(question);
-  $("answer-pane").innerHTML = '<p class="muted">Working on it…</p>';
-  $("details").innerHTML = '<p class="muted">Select a paper in the list or graph.</p>';
-  if (state.cy) { state.cy.destroy(); state.cy = null; } $("graph-info").textContent = "";
+  // Nothing intermediate is drawn: progress only, then the final graph, list and answer at once.
+  $("workspace").classList.add("hidden"); $("loading").classList.remove("hidden"); $("loading-steps").innerHTML = "";
+  const step = (text) => { $("loading-text").textContent = text; $("loading-steps").insertAdjacentHTML("beforeend", `<li>${esc(text)}</li>`); };
+  let corpus = null, answerHtml = "", result = null;
   try {
-    progress("Choosing search keywords…");
+    step("Choosing search queries…");
     const kw = await api("/api/keywords", { topic: question }).catch(() => ({ keywords: [question] }));
     const keywords = kw.keywords && kw.keywords.length > 1 ? kw.keywords.slice(1) : [question];
-    progress(`Searching OpenAlex: ${keywords.join(", ")}…`);
-    showCorpus(await api("/api/explore", { topic: question, keywords, source: "openalex" }));
-    if (state.corpus.established.length) selectPaper(state.corpus.established[0].id);
+    step(`Searching OpenAlex: ${keywords.join(" · ")}`);
+    corpus = await api("/api/explore", { topic: question, keywords, source: "openalex" });
+    step(`Ranking ${corpus.corpus_size} papers and building the citation graph`);
     if (!state.status?.llm.enabled && $("agent-mode").value === "native") {
-      $("answer-pane").innerHTML = '<p class="muted">AI is off (LLM_PROVIDER=none), so there is no written answer. The ranked papers and their citation graph are shown.</p>';
-      return showPane("papers");
+      answerHtml = '<p class="muted">AI is off (LLM_PROVIDER=none), so there is no written answer. The ranked papers and their citation graph are shown.</p>';
+    } else {
+      step("The agent is reading the papers… (local models can take a few minutes)");
+      const d = await api(`/api/corpus/${corpus.corpus_id}/agent`, { query: question, mode: $("agent-mode").value });
+      if (d.ai_enabled === false) answerHtml = `<p class="muted">${esc(d.message)}</p>`;
+      else {
+        if (d.corpus) { corpus = Object.assign(d.corpus, { notice: corpus.notice, fallback: corpus.fallback }); state.agentIds = new Set(d.agent_papers || []); }
+        result = d;  // rendered after the final corpus is in place (titles come from it)
+      }
     }
-    progress("The agent is reading the papers… (local models can take a few minutes)");
-    const d = await api(`/api/corpus/${state.corpus.corpus_id}/agent`, { query: question, mode: $("agent-mode").value });
-    if (d.ai_enabled === false) { $("answer-pane").innerHTML = `<p class="muted">${esc(d.message)}</p>`; return showPane("papers"); }
-    if (d.corpus) markAgentPapers(d.corpus, d.agent_papers || []);
-    $("answer-pane").innerHTML = d.answer ? agentHtml(d.answer, d.metrics) : `<p class="fail">${esc(agentFailure(d.metrics))}</p>`;
-    if (state.agentIds.size) selectPaper([...state.agentIds][0]);
   } catch (e) {
-    $("answer-pane").innerHTML = `<p class="fail">${esc(e.message)}</p>`;
-  } finally { state.busy = false; progress(""); }
-}
-
-// Highlight the agent's papers in the graph already on screen: no re-layout. Cited papers that were
-// outside the shown top list are added next to their linked neighbours.
-function markAgentPapers(payload, ids) {
-  state.agentIds = new Set(ids);
-  const graph = state.corpus.graph, known = new Set(graph.nodes.map((n) => n.id));
-  const added = payload.graph.nodes.filter((n) => state.agentIds.has(n.id) && !known.has(n.id));
-  const addedIds = new Set(added.map((n) => n.id));
-  const edges = payload.graph.edges.filter((e) => (addedIds.has(e.source) || addedIds.has(e.target)) &&
-    (known.has(e.source) || addedIds.has(e.source)) && (known.has(e.target) || addedIds.has(e.target)));
-  graph.nodes.push(...added); graph.edges.push(...edges);
-  const cy = state.cy;
-  if (!cy) return renderGraph();
-  const bb = cy.nodes().boundingBox();
-  added.forEach((n, i) => {
-    const nbrs = edges.filter((e) => e.source === n.id || e.target === n.id).map((e) => cy.getElementById(e.source === n.id ? e.target : e.source)).filter((x) => x.length);
-    const pos = nbrs.length ? { x: nbrs.reduce((t, x) => t + x.position("x"), 0) / nbrs.length + 30, y: nbrs.reduce((t, x) => t + x.position("y"), 0) / nbrs.length + 30 }
-                            : { x: bb.x2 + 40, y: bb.y1 + 60 * (i + 1) };
-    cy.add({ group: "nodes", data: { id: n.id, label: n.label, size: 22, alpha: 0.8, color: yearColor(0.5) }, position: pos });
-  });
-  edges.forEach((e, i) => cy.add({ group: "edges", data: { id: "agent-e" + i, source: e.source, target: e.target } }));
-  ids.forEach((id) => cy.getElementById(id).addClass("cited"));
-  $("graph-info").textContent = `${cy.nodes().length} papers · ${cy.edges().length} citations between them · orange ring = cited by the agent (${ids.length})`;
+    answerHtml = `<p class="fail">${esc(e.message)}</p>`;
+  } finally {
+    state.busy = false;
+    $("loading").classList.add("hidden"); $("workspace").classList.remove("hidden");
+    if (corpus) {
+      showCorpus(corpus);
+      if (result) answerHtml = result.answer ? agentHtml(result.answer, result.metrics) : `<p class="fail">${esc(agentFailure(result.metrics))}</p>`;
+      $("answer-pane").innerHTML = answerHtml;
+      const first = [...state.agentIds][0] || corpus.established[0]?.id;
+      if (first) selectPaper(first);
+    } else { $("answer-pane").innerHTML = answerHtml; }
+    showPane("answer");
+  }
 }
 
 // ---------- wiring ----------
