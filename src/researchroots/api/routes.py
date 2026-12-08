@@ -246,7 +246,9 @@ async def agent(request: Request):
         corpus_file = registry().file_for(c)
         if mode == "compact":
             from ..agent.compact import CompactQwen, run_compact
-            result = await run_compact(query, CompactQwen(cfg["ollama_base_url"]), out, corpus_file=corpus_file)
+            # The web app uses the configured local model; larger models get a longer deadline than the evaluated 1.7B setup.
+            result = await run_compact(query, CompactQwen(cfg["ollama_base_url"], cfg["ollama_model"], timeout=240), out,
+                                       corpus_file=corpus_file, deadline=600)
         else:
             from ..agent.native import run_agent
             result = await run_agent(query, make_provider(cfg), out, corpus_file=corpus_file)
@@ -286,6 +288,7 @@ async def status(request: Request):
     elif cfg["llm_provider"] == "gemini":
         llm["credentials_present"] = bool(cfg["gemini_api_key"])
         llm["free_tier_confirmed"] = cfg["gemini_free_confirmed"]
+    llm["ollama_model"] = cfg["ollama_model"]  # used by the compact pipeline
     if llm.get("credentials_present") is False:
         llm["enabled"] = False  # no key: the UI must not offer AI
     snap = registry().snapshot

@@ -18,7 +18,7 @@ def make_provider(cfg=None):
     if name in ("", "none"):
         return None
     if name == "ollama":
-        return OllamaProvider(model=cfg["ollama_model"], base_url=cfg["ollama_base_url"], timeout=120)
+        return OllamaProvider(model=cfg["ollama_model"], base_url=cfg["ollama_base_url"], timeout=300)
     if name == "groq":
         return GroqProvider(model=cfg["groq_model"], timeout=60)
     if name == "gemini":

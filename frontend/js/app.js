@@ -231,6 +231,7 @@ async function loadStatus() {
   const ai = s.llm.enabled;
   $("ai-badge").textContent = ai ? `AI: ${s.llm.provider} (${s.llm.model})` : "AI: off";
   $("ai-badge").className = ai ? "on" : "";
+  document.querySelector('#agent-mode option[value="compact"]').textContent = `Compact pipeline (local Ollama · ${s.llm.ollama_model})`;
   document.querySelector('#agent-mode option[value="native"]').textContent = `Native agent (${ai ? `${s.llm.provider} · ${s.llm.model}` : "AI off"})`;
   $("source").value = s.data.default_provider === "openalex" ? "openalex" : "snapshot";
   $("status").innerHTML = `<h2>System status</h2><table>

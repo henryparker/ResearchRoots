@@ -32,8 +32,9 @@ class CompactAssessment(BaseModel):
 class CompactQwen(HTTPProvider):
     name='local-compact-pipeline'
     model='qwen3:1.7b'
-    def __init__(self,base_url=None):
-        super().__init__(timeout=45,retries=0)
+    def __init__(self,base_url=None,model=None,timeout=45):
+        super().__init__(timeout=timeout,retries=0)
+        if model:self.model=model
         from .providers import OllamaProvider
         self.base_url=OllamaProvider(base_url=base_url or settings()['ollama_base_url']).base_url
     async def assess(self,query,paper,sentences):
@@ -75,7 +76,7 @@ def evidence_sentences(abstract):
         if len(spans)==4:break
     return spans
 
-async def run_compact(query,provider,output_dir,corpus_file=None,**unused):
+async def run_compact(query,provider,output_dir,corpus_file=None,deadline=55,**unused):
     out=Path(output_dir)
     if out.exists() and any(out.iterdir()):raise ValueError('use a new empty output directory')
     out.mkdir(parents=True,exist_ok=True);start=time.monotonic();run_id=str(uuid.uuid4())
@@ -84,7 +85,7 @@ async def run_compact(query,provider,output_dir,corpus_file=None,**unused):
         with (out/'trace.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps({'run_id':run_id,'time':datetime.now(timezone.utc).isoformat(),'event':event,**kw},ensure_ascii=False)+'\n')
     log('start',query=query,mode='separate compact deterministic fallback',model=provider.model)
     try:
-        async with asyncio.timeout(55):
+        async with asyncio.timeout(deadline):
             async with connect(timeout=10,corpus_file=corpus_file) as session:
                 tools=await session.list_tools();schemas={t.name:t.inputSchema for t in tools.tools}
                 async def invoke(name,args):
