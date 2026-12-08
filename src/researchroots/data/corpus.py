@@ -206,9 +206,14 @@ def expand_from_seeds(topic, seeds, max_papers, relevance, client, keywords=None
         similarity = (3 * links + 0.3 * coupling) / (1 + 0.2 * math.log1p(p.citation_count or 0))  # specific links beat famous hubs
         anchor_link = p.id in anchor.referenced_works or anchor.id in p.referenced_works  # parent or child of the anchor
         return similarity + 6 * anchor_link + 4 * on_topic(p) + 2 * relevance.get(p.id, 0)
-    candidates = [p for p in dedupe_titles(pool.values())
-                  if p.id in seed_ids or relevance.get(p.id) or on_topic(p) >= 0.5 or (p.citation_count or 0) <= hub_limit]
-    papers = sorted(candidates, key=score, reverse=True)[:max_papers]
+    parents = set(anchor.referenced_works)  # what the anchor builds on: kept even if famous
+    candidates = [p for p in dedupe_titles(pool.values()) if p.id in seed_ids or p.id in parents or relevance.get(p.id)
+                  or on_topic(p) >= 0.5 or (p.citation_count or 0) <= hub_limit]
+    ranked = sorted(candidates, key=score, reverse=True)
+    # Up to 30% of the slots go to the anchor's parents (references), the rest to its children and neighbours.
+    picked = [p for p in ranked if p.id in parents][:max(1, int(0.3 * max_papers))]
+    picked_ids = {p.id for p in picked}
+    papers = sorted(picked + [p for p in ranked if p.id not in picked_ids][:max_papers - len(picked)], key=score, reverse=True)
     as_of = datetime.now(timezone.utc).date().isoformat()
     provenance = {"source": "live OpenAlex: keyword seeds + citation expansion", "mode": "live", "topic": topic,
                   "keywords": keywords or [topic], "anchor": anchor.id, "seeds": [s.id for s in seeds], "as_of_utc": as_of, "offline": False,
