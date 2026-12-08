@@ -59,63 +59,106 @@ function renderGraph() {
   const scores = Object.fromEntries(state.corpus[state.list].map((r) => [r.id, r.score]));
   const sMax = Math.max(...Object.values(scores), 1e-9), sMin = Math.min(...Object.values(scores));
   const influence = (id) => ((scores[id] ?? sMin) - sMin) / (sMax - sMin || 1);
+  const top = new Set(state.corpus[state.list].slice(0, 8).map((r) => r.id));  // labelled by default
+  const anchorId = state.corpus.provenance.anchor || "";
   if (state.cy) state.cy.destroy();
   state.cy = cytoscape({
     container: $("graph"), minZoom: 0.2, maxZoom: 3,
     elements: [
-      ...nodes.map((n) => ({ classes: [state.agentIds.has(n.id) ? "cited" : "", n.id === state.corpus.provenance.anchor ? "anchor" : ""].join(" "), data: { id: n.id, label: n.label,
-        size: 14 + 56 * (Math.sqrt(n.citations || 0) - cMin) / cSpan,
+      ...nodes.map((n) => ({ classes: [state.agentIds.has(n.id) ? "cited" : "", n.id === anchorId ? "anchor" : "",
+                                       top.has(n.id) || state.agentIds.has(n.id) || n.id === anchorId ? "key" : ""].join(" "),
+        data: { id: n.id, label: n.label,
+        size: 16 + 30 * (Math.sqrt(n.citations || 0) - cMin) / cSpan,  // citations -> size, compressed range
         alpha: 0.4 + 0.6 * influence(n.id),
         color: yearColor(+n.year && y1 > y0 ? (+n.year - y0) / (y1 - y0) : 0.5) } })),
       ...edges.map((e, i) => ({ data: { id: "e" + i, source: e.source, target: e.target } })),
     ],
     style: [
       { selector: "node", style: { width: "data(size)", height: "data(size)", "background-color": "data(color)", "background-opacity": "data(alpha)",
-        label: "data(label)", "font-size": 11, color: "#1f2933", "text-valign": "bottom", "text-halign": "center", "text-margin-y": 2,
+        label: "", "font-size": 11, color: "#1f2933", "text-valign": "bottom", "text-halign": "center", "text-margin-y": 2,
         "text-outline-color": "#fff", "text-outline-width": 2, "text-outline-opacity": 0.85, "min-zoomed-font-size": 7,
-        "border-width": 1, "border-color": "#7b8794", "border-opacity": 0.45 } },
-      { selector: "node.faded", style: { opacity: 0.6 } },
+        "border-width": 1, "border-color": "#7b8794", "border-opacity": 0.45,
+        "transition-property": "opacity, text-opacity", "transition-duration": "0.4s" } },
+      // Labels: key papers (anchor, top-ranked, agent-cited) always; others on hover, selection or zoom.
+      { selector: "node.key, node.hover, node:selected, node.near, node.nb", style: { label: "data(label)" } },
+      { selector: "node.hover", style: { "z-index": 10, "font-weight": 700 } },
+      { selector: "node.quiet", style: { "text-opacity": 0 } },
+      { selector: "node.faded", style: { opacity: 0.35 } },
       { selector: "node.anchor", style: { "border-width": 5, "border-color": "#0e4f4b", "border-opacity": 1, "font-weight": 700, "font-size": 13 } },
       { selector: "node.cited", style: { "border-width": 4, "border-color": "#d97706", "border-opacity": 1, "font-weight": 700 } },
       { selector: "node:selected", style: { "border-width": 4, "border-color": "#8e3b78", "border-opacity": 1, color: "#8e3b78", "font-weight": 700 } },
-      { selector: "edge", style: { width: 0.8, "line-color": "#9aa5b1", opacity: 0.35, "curve-style": "straight",
-        "target-arrow-shape": "triangle", "target-arrow-color": "#9aa5b1", "arrow-scale": 0.5 } },
-      { selector: "edge.hl", style: { width: 1.6, opacity: 0.9, "line-color": "#4b5563", "target-arrow-color": "#4b5563" } },
+      { selector: "edge", style: { width: 0.8, "line-color": "#8a99a6", opacity: 0.3, "curve-style": "straight",
+        "target-arrow-shape": "triangle", "target-arrow-color": "#9aa5b1", "arrow-scale": 0.5,
+        "transition-property": "opacity", "transition-duration": "0.5s" } },
+      { selector: "edge.hidden", style: { opacity: 0 } },
+      { selector: "edge.dim", style: { opacity: 0.05 } },
+      { selector: "edge.hl", style: { width: 1.8, opacity: 0.9, "line-color": "#0e4f4b", "target-arrow-color": "#0e4f4b", "z-index": 5 } },
     ],
   });
   layoutGraph();
-  state.cy.on("tap", "node", (ev) => selectPaper(ev.target.id()));
-  state.cy.on("tap", (ev) => { if (ev.target === state.cy) clearHighlight(); });
+  const cy = state.cy;
+  cy.on("tap", "node", (ev) => selectPaper(ev.target.id()));
+  cy.on("tap", (ev) => { if (ev.target === cy) clearHighlight(); });
+  cy.on("mouseover", "node", (ev) => ev.target.addClass("hover"));
+  cy.on("mouseout", "node", (ev) => ev.target.removeClass("hover"));
+  cy.on("zoom", () => cy.nodes().toggleClass("near", cy.zoom() > 1.6 * (state.baseZoom || 1)));
   $("graph-info").textContent = `${nodes.length} papers · ${edges.length} citations between them` +
-    (state.corpus.provenance.anchor ? " · dark ring = most relevant paper (centre)" : "") +
+    (anchorId ? " · dark ring = most relevant paper" : "") +
     (state.agentIds.size ? ` · orange ring = cited by the agent (${state.agentIds.size})` : "");
   if (state.selected && ids.has(state.selected)) highlight(state.selected);
 }
 
-// Connected papers: force layout. Papers without citation links: spread evenly on a ring
-// around the network (golden-angle spacing), instead of a grid row at the bottom.
+// Force layout computed off-screen, stretched to the pane's shape, then played once as an
+// expansion from the most relevant paper: nodes spring out (slight overshoot), edges and labels fade in.
+// Papers without citation links sit on a ring around the network.
 function layoutGraph() {
   const cy = state.cy;
   const isolated = cy.nodes().filter((n) => n.degree(false) === 0);
   const linked = cy.elements().not(isolated);
   if (linked.nodes().length) {
-    linked.layout({ name: "cose", animate: false, randomize: true, nodeRepulsion: () => 10000, idealEdgeLength: () => 75,
-                    nodeOverlap: 30, gravity: 1.5, numIter: 3000, padding: 20, fit: false }).run();
+    linked.layout({ name: "cose", animate: false, randomize: true, fit: false, padding: 20,
+                    nodeRepulsion: (n) => 60000 + 1500 * n.data("size"), idealEdgeLength: () => 90, edgeElasticity: () => 200,
+                    nodeOverlap: 40, gravity: 2, numIter: 2500, componentSpacing: 80, nodeDimensionsIncludeLabels: false }).run();
+    // Force layouts pack the well-connected core and push stragglers out. Even this out radially
+    // (r -> rmax * (r/rmax)^0.6): the core opens up, outliers come closer, angles are kept.
+    const c0 = linked.nodes().boundingBox(), ox = (c0.x1 + c0.x2) / 2, oy = (c0.y1 + c0.y2) / 2;
+    const rmax = Math.max(...linked.nodes().map((n) => Math.hypot(n.position().x - ox, n.position().y - oy)), 1);
+    linked.nodes().forEach((n) => { const p = n.position(), r = Math.hypot(p.x - ox, p.y - oy) || 1, f = rmax * Math.pow(r / rmax, 0.6) / r;
+                                    n.position({ x: ox + (p.x - ox) * f, y: oy + (p.y - oy) * f }); });
+    // Fill the pane: stretch the (roughly round) layout towards the pane's aspect ratio.
+    const bb = linked.nodes().boundingBox(), cx = (bb.x1 + bb.x2) / 2, cyy = (bb.y1 + bb.y2) / 2;
+    const want = (cy.width() || 1) / (cy.height() || 1), have = (bb.w || 1) / (bb.h || 1);
+    const sx = Math.min(Math.max(Math.sqrt(want / have), 0.75), 1.6), sy = 1 / sx;
+    linked.nodes().forEach((n) => { const p = n.position(); n.position({ x: cx + (p.x - cx) * sx, y: cyy + (p.y - cyy) * sy }); });
   }
   const bb = linked.nodes().length ? linked.nodes().boundingBox() : { x1: 0, y1: 0, x2: 0, y2: 0, w: 0, h: 0 };
   const cx = (bb.x1 + bb.x2) / 2, cyy = (bb.y1 + bb.y2) / 2;
-  const rx = Math.max(bb.w / 2, 120) + 35, ry = Math.max(bb.h / 2, 120) + 35;
+  const rx = Math.max(bb.w / 2, 120) + 50, ry = Math.max(bb.h / 2, 120) + 50;
   isolated.forEach((node, i) => {
     const angle = i * 2.39996;                      // golden angle
-    const r = 1 + 0.18 * ((i * 0.618) % 1);         // slight radial jitter, deterministic
+    const r = 1 + 0.15 * ((i * 0.618) % 1);         // slight radial jitter, deterministic
     node.position({ x: cx + rx * r * Math.cos(angle), y: cyy + ry * r * Math.sin(angle) });
   });
-  cy.fit(undefined, 30);
+  // Scale positions (not the zoom) to the pane, so nodes and labels keep their on-screen size.
+  const all = cy.nodes().boundingBox(), mx = (all.x1 + all.x2) / 2, my = (all.y1 + all.y2) / 2;
+  const k = Math.min(Math.max(Math.min((cy.width() - 90) / (all.w || 1), (cy.height() - 90) / (all.h || 1)), 0.3), 1.5);
+  cy.nodes().forEach((n) => { const p = n.position(); n.position({ x: mx + (p.x - mx) * k, y: my + (p.y - my) * k }); });
+  cy.fit(undefined, 40);
+  state.baseZoom = cy.zoom();
+  // Expansion animation, only here (a new graph); selecting a paper never re-runs it.
   const anchor = cy.getElementById(state.corpus.provenance.anchor || "");
-  if (anchor.length) cy.center(anchor);  // the most relevant paper sits in the middle
+  const origin = anchor.length ? { ...anchor.position() } : { x: cx, y: cyy };
+  const finals = cy.nodes().map((n) => [n, { ...n.position() }]);
+  cy.edges().addClass("hidden"); cy.nodes().addClass("quiet");
+  finals.forEach(([n]) => n.position({ ...origin }));
+  const span = Math.max(...finals.map(([, p]) => Math.hypot(p.x - origin.x, p.y - origin.y)), 1);
+  finals.forEach(([n, p]) => n.animate({ position: p },
+    { duration: 900 + 300 * Math.hypot(p.x - origin.x, p.y - origin.y) / span, easing: "cubic-bezier(0.34, 1.45, 0.64, 1)" }));
+  setTimeout(() => cy === state.cy && cy.edges().removeClass("hidden"), 650);
+  setTimeout(() => cy === state.cy && cy.nodes().removeClass("quiet"), 1050);
 }
 
-function clearHighlight() { state.cy.elements().unselect().removeClass("hl faded"); }
+function clearHighlight() { state.cy.elements().unselect().removeClass("hl faded dim nb"); }
 function highlight(id) {
   clearHighlight();
   const node = state.cy.getElementById(id);
@@ -123,7 +166,9 @@ function highlight(id) {
   node.select();
   const hood = node.closedNeighborhood();
   state.cy.nodes().not(hood).addClass("faded");
-  node.connectedEdges().addClass("hl");
+  hood.nodes().addClass("nb");  // label the papers it cites and is cited by
+  state.cy.edges().addClass("dim");
+  node.connectedEdges().removeClass("dim").addClass("hl");
 }
 
 // ---------- paper details ----------
