@@ -425,7 +425,7 @@ async def tools(request: Request):
     from ..mcp.client import connect
     start = time.monotonic()
     try:
-        async with connect(timeout=15) as session:
+        async with connect(timeout=25) as session:
             listed = await session.list_tools()
     except Exception:
         return JSONResponse({"status": "unavailable", "component": "MCP server"}, status_code=503)
@@ -436,11 +436,11 @@ async def tools(request: Request):
                                     "required": (t.inputSchema or {}).get("required", [])} for t in listed.tools]})
 
 
-async def probe(name, check):
+async def probe(name, check, limit=8):
     """Run one component check; returns {component, ok, detail, seconds}."""
     start = time.monotonic()
     try:
-        detail = await asyncio.wait_for(check(), 8)
+        detail = await asyncio.wait_for(check(), limit)
         ok = True
     except Exception as exc:
         ok, detail = False, (str(exc) or type(exc).__name__)[:200]
@@ -465,7 +465,7 @@ async def health_check(request: Request):
             raise RuntimeError("unreachable (simulated outage, failure drill)")
 
     async def mcp():
-        async with connect(timeout=8) as session:
+        async with connect(timeout=25) as session:  # starting the stdio server is slow on a small cloud instance
             n = len((await session.list_tools()).tools)
             result = await call(session, "rank_candidates", {"limit": 1})
         if result["is_error"]:
@@ -510,7 +510,7 @@ async def health_check(request: Request):
         checks.append(("LLM: Groq", groq))
     if cfg["primary_url"]:
         checks.append(("Primary cloud deployment", primary))
-    results = await asyncio.gather(*(probe(n, f) for n, f in checks))
+    results = await asyncio.gather(*(probe(n, f, 30 if f is mcp else 8) for n, f in checks))
     return JSONResponse({"active_llm": cfg["llm_provider"], "components": results,
                          "failed": [r["component"] for r in results if not r["ok"]]})
 
@@ -519,7 +519,7 @@ async def ready(request: Request):
     """Real MCP check: start the stdio server, list tools and call one."""
     from ..mcp.client import call, connect
     try:
-        async with connect(timeout=10) as session:
+        async with connect(timeout=25) as session:  # the stdio server takes ~10 s to start on Render Free
             tools = await session.list_tools()
             result = await call(session, "rank_candidates", {"limit": 1})
         return JSONResponse({"status": "ok", "tools": len(tools.tools), "tool_names": [t.name for t in tools.tools],
