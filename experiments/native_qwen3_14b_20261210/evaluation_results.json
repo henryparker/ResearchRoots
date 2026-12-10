@@ -1,0 +1,3490 @@
+{
+  "evaluation": "ResearchRoots Stage 4 NEW evaluation; NOT Week 11",
+  "suite_sha256": "5a68087c0589559326d41952b806552f55d1e820e1ccba05d3e3ba5fb4192f35",
+  "provider": "local",
+  "model": "qwen3:14b",
+  "mock_software_test_only": false,
+  "real_model_quality_evidence": true,
+  "protocol_passed": 12,
+  "protocol_total": 12,
+  "agent_task_passed": 7,
+  "agent_task_total": 12,
+  "agent_task_pass_rate": 0.5833333333333334,
+  "valid_tool_call_rate": 1.0,
+  "structured_output_validity": 0.5833333333333334,
+  "unsupported_factual_claims": null,
+  "semantic_review_required": true,
+  "unsupported_evidence_outputs": 9,
+  "schema_invalid_outputs": 4,
+  "mean_task_latency_s": 15.178333333333361,
+  "ttft_s": null,
+  "input_tokens": [
+    28551,
+    22697,
+    47755,
+    15637,
+    8384,
+    9072,
+    35781,
+    33465,
+    6522,
+    5802,
+    6260,
+    18018
+  ],
+  "output_tokens": [
+    2193,
+    2043,
+    825,
+    3910,
+    1878,
+    1051,
+    985,
+    2299,
+    332,
+    146,
+    117,
+    1653
+  ],
+  "error_rate": 0.4166666666666667,
+  "timeout_rate": 0.0,
+  "cases": [
+    {
+      "id": "A01",
+      "passed": false,
+      "failures": [
+        "agent failed: invalid_or_ungrounded_answer"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "11d7c368-7138-4f74-adc4-b527974d4103",
+        "status": "failed",
+        "failure": "invalid_or_ungrounded_answer",
+        "failure_detail": "unsupported evidence quote or paper ID",
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 6,
+        "tool_calls": 4,
+        "valid_tool_calls": 4,
+        "tool_errors": 0,
+        "structured_output_valid": false,
+        "evidence_checks_pass": false,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 2,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 2,
+        "wall_seconds": 25.625,
+        "provider_latencies_s": [
+          5.07799999999952,
+          0.5630000000001019,
+          0.5470000000004802,
+          0.5469999999995707,
+          8.54700000000048,
+          8.311999999999898
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 28551,
+        "output_tokens": 2193,
+        "usage_per_call": [
+          {
+            "input_tokens": 2864,
+            "output_tokens": 30,
+            "runtime_duration_ns": 4974477100,
+            "load_duration_ns": 4211314500,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 3792,
+            "output_tokens": 45,
+            "runtime_duration_ns": 472793500,
+            "load_duration_ns": 2595100,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 4796,
+            "output_tokens": 39,
+            "runtime_duration_ns": 444842600,
+            "load_duration_ns": 3229600,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 5660,
+            "output_tokens": 41,
+            "runtime_duration_ns": 451015700,
+            "load_duration_ns": 2195800,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 6463,
+            "output_tokens": 1054,
+            "runtime_duration_ns": 8451604700,
+            "load_duration_ns": 3230500,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 4976,
+            "output_tokens": 984,
+            "runtime_duration_ns": 8233901600,
+            "load_duration_ns": 3100700,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A02",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "ca72dfd2-a4ba-4702-be14-00ee464e6ab1",
+        "status": "ok",
+        "failure": null,
+        "failure_detail": null,
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 5,
+        "tool_calls": 3,
+        "valid_tool_calls": 3,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 2,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 1,
+        "wall_seconds": 20.015000000000327,
+        "provider_latencies_s": [
+          0.7809999999999491,
+          0.5469999999995707,
+          0.7030000000004293,
+          11.92199999999957,
+          4.25
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 22697,
+        "output_tokens": 2043,
+        "usage_per_call": [
+          {
+            "input_tokens": 2884,
+            "output_tokens": 48,
+            "runtime_duration_ns": 684076300,
+            "load_duration_ns": 3426000,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 3888,
+            "output_tokens": 40,
+            "runtime_duration_ns": 441217700,
+            "load_duration_ns": 2865400,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 5088,
+            "output_tokens": 42,
+            "runtime_duration_ns": 514402100,
+            "load_duration_ns": 3206600,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 6162,
+            "output_tokens": 1461,
+            "runtime_duration_ns": 11782286000,
+            "load_duration_ns": 4383900,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 4675,
+            "output_tokens": 452,
+            "runtime_duration_ns": 4137078300,
+            "load_duration_ns": 2103700,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A03",
+      "passed": false,
+      "failures": [
+        "agent failed: invalid_or_ungrounded_answer"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "120170c1-e9a6-4c2e-95bf-e9e9c4186c6d",
+        "status": "failed",
+        "failure": "invalid_or_ungrounded_answer",
+        "failure_detail": "missing abstract requires unknown category and abstention; non-abstained contribution assessment requires abstract evidence",
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 8,
+        "tool_calls": 6,
+        "valid_tool_calls": 6,
+        "tool_errors": 0,
+        "structured_output_valid": false,
+        "evidence_checks_pass": false,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 2,
+        "schema_invalid_outputs": 1,
+        "unsupported_evidence_outputs": 1,
+        "wall_seconds": 12.905999999999949,
+        "provider_latencies_s": [
+          0.7650000000003274,
+          0.6399999999994179,
+          0.6410000000005311,
+          0.48400000000037835,
+          0.6400000000003274,
+          0.6869999999998981,
+          2.608999999999469,
+          4.625
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 47755,
+        "output_tokens": 825,
+        "usage_per_call": [
+          {
+            "input_tokens": 2880,
+            "output_tokens": 48,
+            "runtime_duration_ns": 651274600,
+            "load_duration_ns": 3868900,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 3653,
+            "output_tokens": 40,
+            "runtime_duration_ns": 435328700,
+            "load_duration_ns": 5705900,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 4868,
+            "output_tokens": 42,
+            "runtime_duration_ns": 509026500,
+            "load_duration_ns": 4333600,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 5939,
+            "output_tokens": 27,
+            "runtime_duration_ns": 381812000,
+            "load_duration_ns": 3764100,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 6843,
+            "output_tokens": 45,
+            "runtime_duration_ns": 523421800,
+            "load_duration_ns": 4445300,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 7832,
+            "output_tokens": 45,
+            "runtime_duration_ns": 533667100,
+            "load_duration_ns": 2094100,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 8082,
+            "output_tokens": 166,
+            "runtime_duration_ns": 2498768000,
+            "load_duration_ns": 3499600,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 7658,
+            "output_tokens": 412,
+            "runtime_duration_ns": 4464262800,
+            "load_duration_ns": 5358400,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A04",
+      "passed": false,
+      "failures": [
+        "agent failed: invalid_or_ungrounded_answer"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "dc37607d-339a-482d-b2df-e27835a7ed0c",
+        "status": "failed",
+        "failure": "invalid_or_ungrounded_answer",
+        "failure_detail": "unsupported evidence quote or paper ID",
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "valid_tool_calls": 2,
+        "tool_errors": 0,
+        "structured_output_valid": false,
+        "evidence_checks_pass": false,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 2,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 2,
+        "wall_seconds": 33.9380000000001,
+        "provider_latencies_s": [
+          0.8440000000000509,
+          0.6720000000004802,
+          15.515999999999622,
+          15.063000000000102
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 15637,
+        "output_tokens": 3910,
+        "usage_per_call": [
+          {
+            "input_tokens": 2879,
+            "output_tokens": 43,
+            "runtime_duration_ns": 734799300,
+            "load_duration_ns": 5990700,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 4079,
+            "output_tokens": 45,
+            "runtime_duration_ns": 514869800,
+            "load_duration_ns": 2224100,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 5083,
+            "output_tokens": 1959,
+            "runtime_duration_ns": 15409476700,
+            "load_duration_ns": 4888900,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 3596,
+            "output_tokens": 1863,
+            "runtime_duration_ns": 14932007500,
+            "load_duration_ns": 3071100,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A05",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "2dc58da6-5873-401b-9f6c-aedc343f8b9d",
+        "status": "ok",
+        "failure": null,
+        "failure_detail": null,
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 3,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 2,
+        "schema_invalid_outputs": 1,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 17.15599999999995,
+        "provider_latencies_s": [
+          0.7340000000003783,
+          12.266000000000531,
+          2.2960000000002765
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 8384,
+        "output_tokens": 1878,
+        "usage_per_call": [
+          {
+            "input_tokens": 2877,
+            "output_tokens": 44,
+            "runtime_duration_ns": 632714100,
+            "load_duration_ns": 4985400,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 3464,
+            "output_tokens": 1572,
+            "runtime_duration_ns": 12159965000,
+            "load_duration_ns": 4800500,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 2043,
+            "output_tokens": 262,
+            "runtime_duration_ns": 2202105100,
+            "load_duration_ns": 3774200,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A06",
+      "passed": false,
+      "failures": [
+        "agent failed: invalid_or_ungrounded_answer"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "67d3f567-055b-49d1-8079-3aad94a4e972",
+        "status": "failed",
+        "failure": "invalid_or_ungrounded_answer",
+        "failure_detail": "assessment ID not observed through tools",
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 3,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": false,
+        "evidence_checks_pass": false,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 2,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 2,
+        "wall_seconds": 10.79699999999957,
+        "provider_latencies_s": [
+          0.6400000000003274,
+          3.79700000000048,
+          4.467999999999847
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 9072,
+        "output_tokens": 1051,
+        "usage_per_call": [
+          {
+            "input_tokens": 2879,
+            "output_tokens": 45,
+            "runtime_duration_ns": 522894900,
+            "load_duration_ns": 3815300,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 3840,
+            "output_tokens": 463,
+            "runtime_duration_ns": 3650877900,
+            "load_duration_ns": 6684500,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 2353,
+            "output_tokens": 543,
+            "runtime_duration_ns": 4309790700,
+            "load_duration_ns": 3224300,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A07",
+      "passed": false,
+      "failures": [
+        "agent failed: invalid_or_ungrounded_answer"
+      ],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "2dc6c8cc-714e-4665-a141-019bf50e7acb",
+        "status": "failed",
+        "failure": "invalid_or_ungrounded_answer",
+        "failure_detail": "unsupported evidence quote or paper ID",
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 6,
+        "tool_calls": 4,
+        "valid_tool_calls": 4,
+        "tool_errors": 0,
+        "structured_output_valid": false,
+        "evidence_checks_pass": false,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 2,
+        "schema_invalid_outputs": 1,
+        "unsupported_evidence_outputs": 1,
+        "wall_seconds": 12.094000000000051,
+        "provider_latencies_s": [
+          0.4679999999998472,
+          0.7350000000005821,
+          0.5630000000001019,
+          0.6090000000003783,
+          2.8909999999996217,
+          5.061999999999898
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 35781,
+        "output_tokens": 985,
+        "usage_per_call": [
+          {
+            "input_tokens": 2865,
+            "output_tokens": 27,
+            "runtime_duration_ns": 379504500,
+            "load_duration_ns": 5970000,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 4809,
+            "output_tokens": 48,
+            "runtime_duration_ns": 643351700,
+            "load_duration_ns": 2138000,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 5813,
+            "output_tokens": 40,
+            "runtime_duration_ns": 462660400,
+            "load_duration_ns": 2833800,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 7013,
+            "output_tokens": 42,
+            "runtime_duration_ns": 520913400,
+            "load_duration_ns": 3161600,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 8087,
+            "output_tokens": 333,
+            "runtime_duration_ns": 2790522800,
+            "load_duration_ns": 2690900,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 7194,
+            "output_tokens": 495,
+            "runtime_duration_ns": 4973995900,
+            "load_duration_ns": 3247300,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A08",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "b5d3ac79-e0e4-4c30-b7bd-6a5292e06073",
+        "status": "ok",
+        "failure": null,
+        "failure_detail": null,
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 6,
+        "tool_calls": 4,
+        "valid_tool_calls": 4,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 2,
+        "schema_invalid_outputs": 1,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 22.625,
+        "provider_latencies_s": [
+          0.7349999999996726,
+          0.6869999999998981,
+          0.5309999999999491,
+          0.5469999999995707,
+          12.313000000000102,
+          6.014999999999418
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 33465,
+        "output_tokens": 2299,
+        "usage_per_call": [
+          {
+            "input_tokens": 2859,
+            "output_tokens": 27,
+            "runtime_duration_ns": 638688900,
+            "load_duration_ns": 2185500,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 4766,
+            "output_tokens": 45,
+            "runtime_duration_ns": 600123000,
+            "load_duration_ns": 4323900,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 5739,
+            "output_tokens": 39,
+            "runtime_duration_ns": 449932900,
+            "load_duration_ns": 2712600,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 6603,
+            "output_tokens": 41,
+            "runtime_duration_ns": 460970400,
+            "load_duration_ns": 3335700,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 7405,
+            "output_tokens": 1510,
+            "runtime_duration_ns": 12224619900,
+            "load_duration_ns": 2785400,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 6093,
+            "output_tokens": 637,
+            "runtime_duration_ns": 5931560000,
+            "load_duration_ns": 4218700,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A09",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "5598347c-27c6-41f8-a627-09e4b87871aa",
+        "status": "ok",
+        "failure": null,
+        "failure_detail": null,
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 5.015000000000327,
+        "provider_latencies_s": [
+          0.9220000000004802,
+          2.29700000000048
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 6522,
+        "output_tokens": 332,
+        "usage_per_call": [
+          {
+            "input_tokens": 2879,
+            "output_tokens": 48,
+            "runtime_duration_ns": 821585000,
+            "load_duration_ns": 2715200,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 3643,
+            "output_tokens": 284,
+            "runtime_duration_ns": 2204025700,
+            "load_duration_ns": 2680400,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A10",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "96bcfffe-d76e-4fc0-b204-057e31576ae4",
+        "status": "ok",
+        "failure": null,
+        "failure_detail": null,
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 1,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 3.125,
+        "provider_latencies_s": [
+          0.375,
+          0.9220000000004802
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 5802,
+        "output_tokens": 146,
+        "usage_per_call": [
+          {
+            "input_tokens": 2863,
+            "output_tokens": 34,
+            "runtime_duration_ns": 272636900,
+            "load_duration_ns": 2745000,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 2939,
+            "output_tokens": 112,
+            "runtime_duration_ns": 837460500,
+            "load_duration_ns": 2686700,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A11",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "ab6884df-74b2-4421-bc19-f3409a5f1d33",
+        "status": "ok",
+        "failure": null,
+        "failure_detail": null,
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "valid_tool_calls": 1,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 2.938000000000102,
+        "provider_latencies_s": [
+          0.375,
+          0.7809999999999491
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 6260,
+        "output_tokens": 117,
+        "usage_per_call": [
+          {
+            "input_tokens": 2869,
+            "output_tokens": 35,
+            "runtime_duration_ns": 279303100,
+            "load_duration_ns": 2776600,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 3391,
+            "output_tokens": 82,
+            "runtime_duration_ns": 684788800,
+            "load_duration_ns": 4265600,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    },
+    {
+      "id": "A12",
+      "passed": true,
+      "failures": [],
+      "human_semantic_review": "pending",
+      "metrics": {
+        "run_id": "319a02a7-ccb6-4fc0-b292-bc347308af16",
+        "status": "ok",
+        "failure": null,
+        "failure_detail": null,
+        "provider": "local",
+        "model": "qwen3:14b",
+        "providers_used": [
+          "local"
+        ],
+        "mock_software_test": false,
+        "model_calls": 4,
+        "tool_calls": 3,
+        "valid_tool_calls": 3,
+        "tool_errors": 0,
+        "structured_output_valid": true,
+        "evidence_checks_pass": true,
+        "unsupported_factual_claims": null,
+        "semantic_review": "human review required; automated quote checks do not verify novelty",
+        "terminal_output_attempts": 1,
+        "schema_invalid_outputs": 0,
+        "unsupported_evidence_outputs": 0,
+        "wall_seconds": 15.905999999999949,
+        "provider_latencies_s": [
+          0.4679999999998472,
+          0.5470000000004802,
+          0.6720000000004802,
+          12.360000000000582
+        ],
+        "ttft_s": null,
+        "ttft_note": "nonstreaming adapters; not measured, never substituted with total latency",
+        "input_tokens": 18018,
+        "output_tokens": 1653,
+        "usage_per_call": [
+          {
+            "input_tokens": 2883,
+            "output_tokens": 48,
+            "runtime_duration_ns": 371856300,
+            "load_duration_ns": 2736400,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 3887,
+            "output_tokens": 40,
+            "runtime_duration_ns": 459302700,
+            "load_duration_ns": 4541400,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 5087,
+            "output_tokens": 42,
+            "runtime_duration_ns": 522084600,
+            "load_duration_ns": 2732100,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          },
+          {
+            "input_tokens": 6161,
+            "output_tokens": 1523,
+            "runtime_duration_ns": 12200789100,
+            "load_duration_ns": 2709000,
+            "reported_model": "qwen3:14b",
+            "artifact": {
+              "tag": "qwen3:14b",
+              "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "model_info": {
+                "general.architecture": "qwen3",
+                "general.basename": "Qwen3",
+                "general.file_type": 15,
+                "general.parameter_count": 14768307200,
+                "general.quantization_version": 2,
+                "general.size_label": "14B",
+                "general.type": "model",
+                "qwen3.attention.head_count": 40,
+                "qwen3.attention.head_count_kv": 8,
+                "qwen3.attention.key_length": 128,
+                "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+                "qwen3.attention.value_length": 128,
+                "qwen3.block_count": 40,
+                "qwen3.context_length": 40960,
+                "qwen3.embedding_length": 5120,
+                "qwen3.feed_forward_length": 17408,
+                "qwen3.rope.freq_base": 1000000,
+                "tokenizer.ggml.add_bos_token": false,
+                "tokenizer.ggml.bos_token_id": 151643,
+                "tokenizer.ggml.eos_token_id": 151645,
+                "tokenizer.ggml.merges": [],
+                "tokenizer.ggml.model": "gpt2",
+                "tokenizer.ggml.padding_token_id": 151643,
+                "tokenizer.ggml.pre": "qwen2",
+                "tokenizer.ggml.token_type": [],
+                "tokenizer.ggml.tokens": []
+              }
+            },
+            "settings": {
+              "temperature": 0,
+              "seed": 7,
+              "num_ctx": 8192,
+              "num_predict": 2048,
+              "think": false,
+              "stream": false
+            }
+          }
+        ],
+        "provider_events": []
+      }
+    }
+  ],
+  "caveat": "Protocol cases are software checks, not model-quality successes; agent task checks do not verify semantic originality. Mock results are never model-quality evidence."
+}

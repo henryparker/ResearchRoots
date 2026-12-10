@@ -17,6 +17,7 @@ from ..data import RetrievalError, load_snapshot, search_openalex
 EVALUATIONS = {  # existing, genuine experiment results shown on the Evaluation page
     "native_qwen3_1.7b": "experiments/stage41_qwen_frozen/evaluation_results.json",
     "compact_qwen3_1.7b": "experiments/sprint_compact_frozen_v2/evaluation_results.json",
+    "native_qwen3_14b (backup model)": "experiments/native_qwen3_14b_20261210/evaluation_results.json",
 }
 
 
