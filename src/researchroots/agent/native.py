@@ -53,10 +53,24 @@ def snap_evidence(data,observed):
     changes=0
     canon=lambda pid:"https://openalex.org/"+pid if isinstance(pid,str) and re.fullmatch(r"W\d+",pid) else pid
     words=lambda s:set(re.findall(r"[a-z0-9]+",s.lower()))
+    kept=[]
     for r in data.get("relationships") or []:
-        if isinstance(r,dict):
-            for k in ("source_id","target_id"):
-                if canon(r.get(k))!=r.get(k):r[k]=canon(r[k]);changes+=1
+        if not isinstance(r,dict):kept.append(r);continue
+        for k in ("source_id","target_id"):
+            if canon(r.get(k))!=r.get(k):r[k]=canon(r[k]);changes+=1
+        pair=(r.get("source_id"),r.get("target_id"))
+        if r.get("kind")=="verified_citation" and pair not in observed["edges"]:
+            if pair[::-1] in observed["edges"]:  # delivered edge, written in the wrong direction
+                r["source_id"],r["target_id"]=pair[::-1];changes+=1
+            else:changes+=1;continue  # never delivered by a tool: drop the claim, do not keep it
+        elif r.get("kind")!="verified_citation" and not all(pid in observed["papers"] for pid in pair):
+            changes+=1;continue
+        kept.append(r)
+    if len(kept)<len(data.get("relationships") or []):
+        dropped=len(data["relationships"])-len(kept)
+        data["relationships"]=kept
+        if isinstance(data.get("limitations"),list):
+            data["limitations"].append(f"{dropped} relationship claim(s) removed: not delivered by the citation tools.")
     for a in data.get("assessments") or []:
         if not isinstance(a,dict):continue
         if canon(a.get("paper_id"))!=a.get("paper_id"):a["paper_id"]=canon(a["paper_id"]);changes+=1

@@ -40,6 +40,9 @@ class HTTPProvider:
         self.events=[]
 
     async def request(self,url,body,headers=None,method="POST"):
+        from ..config import settings
+        if getattr(self,"name",None) in settings()["simulate_down"]:  # failure drill switched on from the Status page
+            raise ProviderError("network",f"{self.name} unreachable (simulated outage, failure drill)")
         for attempt in range(self.retries+1):
             hook=getattr(self,"before_request",None)
             if hook:await hook(body)
@@ -210,7 +213,7 @@ class OllamaProvider(HTTPProvider):
             if m.get("calls"):entry["tool_calls"]=[{"function":{"name":c["name"],"arguments":c["arguments"]}} for c in m["calls"]]
             if m["role"]=="tool":entry["tool_name"]=m["name"]
             native.append(entry)
-        body={"model":self.model,"messages":native,"stream":False,"think":False,
+        body={"model":self.model,"messages":native,"stream":False,"think":False,"keep_alive":"2h",  # stay loaded for a failover
               "options":{"temperature":0,"seed":7,"num_ctx":self.num_ctx,"num_predict":self.num_predict}}
         repairing=bool(messages and messages[-1]["role"]=="user" and messages[-1]["content"].startswith("Repair once."))
         if repairing:

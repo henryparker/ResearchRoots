@@ -95,3 +95,20 @@ button:disabled { opacity:.6; cursor:wait; }
 .output { white-space:pre-wrap; background:#0f172a; color:#e2e8f0; padding:10px; border-radius:6px; max-height:60vh; overflow:auto; }
 table { border-collapse:collapse; width:100%; font-size:13px; } th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
 @media (max-width:1200px) { .explore { grid-template-columns:320px 1fr; } .detail-pane { grid-column:1 / -1; border-left:0; border-top:1px solid var(--line); } #graph { min-height:520px; } }
+
+/* demo evidence: model switch, tool list, health check, execution trace */
+.composer-row #llm-select { margin-right:auto; }
+.tag.fail-tag { background:#fee2e2; color:#7f1d1d; }
+.sheet .fail { color:#9b1c1c; }
+.sheet tr.down td { background:#fef2f2; }
+.sheet h3 button { font-size:13px; margin-left:8px; }
+table.tools td:first-child { white-space:nowrap; }
+label.drill { margin-right:14px; white-space:nowrap; cursor:pointer; }
+details.drills { margin-top:18px; color:var(--muted); }
+details.trace { margin-top:14px; border:1px solid var(--line); border-radius:6px; padding:6px 10px; background:#fafbfc; }
+details.trace > summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.trace ol { padding-left:18px; margin:8px 0 2px; }
+details.trace li { margin:4px 0; font-size:13px; }
+details.trace li.tr-meta { color:var(--muted); }
+details.trace summary code, details.trace li code { font-size:12px; }
+.tr-io pre { white-space:pre-wrap; word-break:break-word; background:#0f172a; color:#e2e8f0; padding:8px; border-radius:6px; max-height:260px; overflow:auto; font-size:11.5px; margin:4px 0 8px; }

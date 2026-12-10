@@ -270,16 +270,59 @@ async function loadStatus() {
   $("ai-badge").textContent = ai ? `AI: ${s.llm.provider} (${s.llm.model})` : "AI: off";
   $("ai-badge").className = ai ? "on" : "";
   document.querySelector('#agent-mode option[value="compact"]').textContent = `Compact pipeline · Ollama ${s.llm.ollama_model}`;
-  document.querySelector('#agent-mode option[value="native"]').textContent = ai ? `Native agent · ${s.llm.provider} ${s.llm.model}` : "AI off: papers and graph only";
-  $("status").innerHTML = `<h2>System status</h2><table>
+  document.querySelector('#agent-mode option[value="native"]').textContent = ai ? "Native agent" : "AI off: papers and graph only";
+  const llmSelect = $("llm-select");
+  llmSelect.innerHTML = s.providers.map((p) => `<option value="${esc(p.id)}" ${p.active ? "selected" : ""}>${esc(p.id)} · ${esc(p.model)}</option>`).join("");
+  llmSelect.classList.toggle("hidden", !s.providers.length);
+  const providerRows = s.providers.map((p) => `<label class="drill"><input type="radio" name="llm" value="${esc(p.id)}" ${p.active ? "checked" : ""}> ${esc(p.id)} · ${esc(p.model)}</label>`).join(" ");
+  const drillRows = s.providers.map((p) => { const name = { gemini: "gemini", ollama: "local", groq: "groq" }[p.id];
+    return `<label class="drill"><input type="checkbox" data-drill="${name}" ${s.simulated_outages.includes(name) ? "checked" : ""}> ${esc(p.id)} down</label>`; }).join(" ");
+  $("status").innerHTML = `<h2>System status</h2>
+    <h3>Component health <button id="btn-health">Run health check</button></h3><div id="health-out" class="muted">Checks each component separately (MCP server, OpenAlex, each LLM${s.primary_url ? ", primary cloud" : ""}) so a failure names the component.</div>
+    <h3>Active model <small class="muted">switches every AI feature at once, no restart</small></h3><p id="llm-switch">${providerRows || '<span class="muted">No LLM configured.</span>'}</p>
+    <h3>Available MCP tools <small id="tools-meta" class="muted">loading from the MCP server…</small></h3><div id="tools-out"></div>
+    <h3>Configuration</h3><table>
     <tr><th>Component</th><th>State</th></tr>
     <tr><td>Application</td><td>${esc(s.status)} · v${esc(s.version)}</td></tr>
     <tr><td>Data source</td><td>live OpenAlex · fallback: frozen ${esc(s.data.snapshot.topic)} dataset (${s.data.snapshot.papers} papers, ${esc(s.data.snapshot.as_of)})</td></tr>
     <tr><td>OpenAlex API key</td><td>${s.data.openalex_key_present ? "present" : "not set (anonymous access)"}</td></tr>
     <tr><td>LLM provider</td><td>${esc(s.llm.provider)} ${ai ? "· " + esc(s.llm.model) : "· AI features disabled"} ${s.llm.error ? "· " + esc(s.llm.error) : ""}
       ${s.llm.credentials_present === false ? "· API key missing" : ""}</td></tr>
-    <tr><td>MCP</td><td>${esc(s.mcp.transport)} · ${s.mcp.tools} tools · <button id="btn-ready">Run MCP check</button> <span id="ready-out"></span></td></tr></table>`;
+    <tr><td>MCP</td><td>${esc(s.mcp.transport)} · ${s.mcp.tools} tools · <button id="btn-ready">Run MCP check</button> <span id="ready-out"></span></td></tr></table>
+    <details class="drills"><summary>Failure drill (rehearsal)</summary><p class="muted">Makes a model behave as unreachable until unticked. In memory only.</p><p>${drillRows}</p></details>`;
   $("btn-ready").onclick = async () => { $("ready-out").textContent = "checking…"; const r = await fetch("/ready").then((x) => x.json()); $("ready-out").textContent = `${r.status}${r.tools ? ` · ${r.tools} tools` : ""}`; };
+  $("btn-health").onclick = runHealth;
+  document.querySelectorAll('#llm-switch input[name="llm"]').forEach((r) => (r.onchange = () => switchModel(r.value)));
+  document.querySelectorAll("[data-drill]").forEach((c) => (c.onchange = async () => {
+    await api("/api/drill", { component: c.dataset.drill, down: c.checked }).catch((e) => notice(e.message));
+    runHealth();
+  }));
+  loadTools();
+}
+
+async function switchModel(id) {
+  try { await api("/api/provider", { provider: id }); } catch (e) { notice(e.message); }
+  await loadStatus();
+}
+
+async function loadTools() {
+  try {
+    const d = await api("/api/tools");
+    $("tools-meta").textContent = `${d.count} tools · live list_tools() over ${d.transport} · ${fmt(d.seconds, 2)} s`;
+    $("tools-out").innerHTML = `<table class="tools"><tr><th>Tool</th><th>Description</th><th>Parameters</th></tr>${d.tools.map((t) =>
+      `<tr><td><code>${esc(t.name)}</code></td><td>${esc(t.description)}</td><td>${t.parameters.map((p) => `<code>${esc(p)}${t.required.includes(p) ? "*" : ""}</code>`).join(" ")}</td></tr>`).join("")}</table>
+      <small class="muted">* required · JSON: <a href="/api/tools" target="_blank">/api/tools</a></small>`;
+  } catch (e) { $("tools-meta").textContent = "MCP server unavailable: " + e.message; }
+}
+
+async function runHealth() {
+  const out = $("health-out"); out.textContent = "checking…";
+  try {
+    const d = await fetch("/api/health-check").then((x) => x.json());
+    out.innerHTML = `<table><tr><th>Component</th><th>State</th><th>Detail</th><th>Time</th></tr>${d.components.map((c) =>
+      `<tr class="${c.ok ? "" : "down"}"><td>${esc(c.component)}</td><td><span class="tag ${c.ok ? "verified" : "fail-tag"}">${c.ok ? "OK" : "DOWN"}</span></td><td>${esc(c.detail)}</td><td>${fmt(c.seconds, 2)} s</td></tr>`).join("")}</table>
+      <p>${d.failed.length ? `<b class="fail">Failed: ${esc(d.failed.join(", "))}</b>` : "All components OK."} Active model: <b>${esc(d.active_llm)}</b></p>`;
+  } catch (e) { out.innerHTML = `<p class="fail">This deployment did not answer the health check (${esc(e.message)}).</p>`; }
 }
 
 async function loadEvaluation() {
@@ -329,6 +372,24 @@ function agentHtml(a, m) {
     <p class="muted">${m ? `${m.model_calls} model calls · ${m.valid_tool_calls} tool calls · ${fmt(m.wall_seconds, 1)} s · ${esc(m.provider)} ${esc(m.model)} ` : ""}</p>`;
 }
 
+// Execution trace: the agent's own trace.jsonl as returned by the API (tools called, arguments, outputs).
+function traceHtml(steps, elapsed) {
+  if (!steps || !steps.length) return "";
+  const tools = steps.filter((s) => s.kind === "tool");
+  let n = 0;
+  const rows = steps.map((s) => {
+    if (s.kind === "discovery") return `<li class="tr-meta">MCP list_tools → ${s.tools.map((t) => `<code>${esc(t)}</code>`).join(" ")}</li>`;
+    if (s.kind === "model") return `<li class="tr-meta">Model call ${s.step} · ${esc(s.provider || "")}${s.latency_s != null ? ` · ${fmt(s.latency_s, 1)} s` : ""}` +
+      `${s.input_tokens != null ? ` · ${s.input_tokens} in / ${s.output_tokens ?? "?"} out${s.thinking_tokens ? ` / ${s.thinking_tokens} thinking` : ""} tokens` : ""}` +
+      ` → ${s.calls.length ? "requests " + s.calls.map((c) => `<code>${esc(c)}</code>`).join(", ") : "final answer"}</li>`;
+    if (s.kind === "tool") return `<li><details><summary><b>Tool ${++n}: <code>${esc(s.name)}</code></b>${s.is_error ? ' <span class="tag fail-tag">error</span>' : ""}</summary>
+      <div class="tr-io"><b>Input</b><pre>${esc(JSON.stringify(s.arguments, null, 1))}</pre>
+      <b>Output</b> <small class="muted">${s.output.chars} chars</small><pre>${esc(s.output.text)}</pre></div></details></li>`;
+    return `<li class="tr-meta">${esc(s.event.replace(/_/g, " "))}${s.detail ? `: ${esc(s.detail)}` : ""}</li>`;
+  }).join("");
+  return `<details class="trace"><summary>Execution trace · ${tools.length} tool call${tools.length === 1 ? "" : "s"}${elapsed != null ? ` · ${fmt(elapsed / 1000, 1)} s end to end` : ""}</summary><ol>${rows}</ol></details>`;
+}
+
 // ---------- ask flow: keywords -> OpenAlex -> ranking + graph -> agent ----------
 function showPage(name) {
   document.querySelectorAll(".page").forEach((p) => p.classList.toggle("hidden", p.id !== "page-" + name));
@@ -355,6 +416,7 @@ async function ask(question) {
   $("workspace").classList.add("hidden"); $("loading").classList.remove("hidden"); $("loading-steps").innerHTML = "";
   const step = (text) => { $("loading-text").textContent = text; $("loading-steps").insertAdjacentHTML("beforeend", `<li>${esc(text)}</li>`); };
   let corpus = null, answerHtml = "", result = null;
+  const started = performance.now();  // end-to-end time, from Ask to the answer on screen
   try {
     step("Choosing search queries…");
     const kw = await api("/api/keywords", { topic: question }).catch(() => ({ keywords: [question] }));
@@ -380,7 +442,8 @@ async function ask(question) {
     $("loading").classList.add("hidden"); $("workspace").classList.remove("hidden");
     if (corpus) {
       showCorpus(corpus);
-      if (result) answerHtml = result.answer ? agentHtml(result.answer, result.metrics) : `<p class="fail">${esc(agentFailure(result.metrics))}</p>`;
+      if (result) answerHtml = (result.answer ? agentHtml(result.answer, result.metrics) : `<p class="fail">${esc(agentFailure(result.metrics))}</p>`) +
+        traceHtml(result.trace, performance.now() - started);
       $("answer-pane").innerHTML = answerHtml;
       const first = corpus.provenance.anchor || [...state.agentIds][0] || corpus.established[0]?.id;
       if (first) selectPaper(first);
@@ -400,6 +463,7 @@ $("ranking").onclick = (ev) => { const li = ev.target.closest("li[data-id]"); if
 $("details").onclick = (ev) => { const a = ev.target.closest("a[data-id]"); if (a) selectPaper(a.dataset.id); };
 $("answer-pane").onclick = (ev) => { const a = ev.target.closest("a[data-id]"); if (a) selectPaper(a.dataset.id); };
 $("filter").oninput = filterCorpus;
+$("llm-select").onchange = (ev) => switchModel(ev.target.value);
 
 loadStatus().catch((e) => notice("Status unavailable: " + e.message));
 showPage("home"); $("question").focus();

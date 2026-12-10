@@ -11,7 +11,7 @@ from starlette.routing import Route
 from .. import __version__
 from ..agent import AIDisabled, expand_query, filter_relevant, make_provider, relate, summarize
 from ..agent.providers import ProviderError
-from ..config import ROOT, settings
+from ..config import ROOT, RUNTIME, settings
 from ..data import RetrievalError, load_snapshot, search_openalex
 
 EVALUATIONS = {  # existing, genuine experiment results shown on the Evaluation page
@@ -294,8 +294,43 @@ async def agent(request: Request):
     cited += [pid for r in answer.get("relationships", []) for pid in (r.get("source_id"), r.get("target_id"))]
     cited = list(dict.fromkeys(pid for pid in cited if pid in c.papers))
     return JSONResponse({"run_id": run_id, "corpus_id": c.id, "answer": result["answer"], "metrics": result["metrics"],
-                         "notice": notice, "agent_papers": cited, "corpus": corpus_payload(c, cfg["max_papers"], cited)},
+                         "notice": notice, "agent_papers": cited, "corpus": corpus_payload(c, cfg["max_papers"], cited),
+                         "trace": execution_trace(out / "trace.jsonl")},
                         status_code=200 if result["answer"] else 503)
+
+
+def clip(value, limit):
+    """Pretty JSON (or text) cut to `limit` characters, with the full length."""
+    text = value if isinstance(value, str) else json.dumps(value, indent=1, ensure_ascii=False)
+    return {"text": text[:limit] + ("\n… (truncated)" if len(text) > limit else ""), "chars": len(text)}
+
+
+def execution_trace(path, limit=3000):
+    """The agent's own trace.jsonl, reduced to what the page shows: which MCP tools were called,
+    with what arguments, and what they returned. Holds no credentials (the agent never logs them)."""
+    steps = []
+    try:
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    except (OSError, ValueError):
+        return steps
+    for r in rows:
+        e = r.get("event")
+        if e == "mcp_discovery":
+            steps.append({"kind": "discovery", "tools": r.get("tools", [])})
+        elif e == "model_reply":
+            u = r.get("usage") or {}
+            steps.append({"kind": "model", "step": r.get("step"), "provider": r.get("provider"),
+                          "latency_s": r.get("latency_s"), "calls": [c.get("name") for c in r.get("calls") or []],
+                          "input_tokens": u.get("input_tokens"), "output_tokens": u.get("output_tokens"),
+                          "thinking_tokens": u.get("thinking_tokens")})
+        elif e == "tool_result":
+            res = r.get("result") or r.get("response") or {}  # native / compact pipeline
+            steps.append({"kind": "tool", "step": r.get("step"), "name": r.get("name"), "arguments": r.get("arguments"),
+                          "is_error": bool(res.get("is_error")), "output": clip(res.get("data"), limit)})
+        elif e in ("validation_rejected", "provider_error", "forced_finalization", "evidence_snapped", "accepted_structured_answer"):
+            detail = r.get("error") or r.get("message") or r.get("kind") or r.get("changes") or ""
+            steps.append({"kind": "event", "event": e, "detail": clip(detail, 600)["text"] if detail != "" else ""})
+    return steps
 
 
 async def evaluation(request: Request):
@@ -337,7 +372,147 @@ async def status(request: Request):
                          "data": {"default_provider": cfg["data_provider"], "openalex_key_present": bool(cfg["openalex_api_key"]),
                                   "snapshot": {"topic": snap.topic, "papers": len(snap.papers), "as_of": snap.as_of},
                                   "live_corpora_cached": len(registry().items), "max_papers": cfg["max_papers"]},
-                         "llm": llm, "mcp": {"transport": "stdio", "tools": 6}})
+                         "llm": llm, "mcp": {"transport": "stdio", "tools": 6},
+                         "providers": provider_choices(cfg), "simulated_outages": sorted(cfg["simulate_down"]),
+                         "primary_url": cfg["primary_url"] or None})
+
+
+# LLM providers the page can switch between at run time. "name" is the provider's own name,
+# used for simulated outages; the id is the LLM_PROVIDER value.
+PROVIDERS = {"gemini": "gemini", "ollama": "local", "groq": "groq"}
+
+
+def provider_choices(cfg):
+    """Providers this deployment can use: cloud ones need a key; Ollama needs a reachable local server (checked by health)."""
+    out = []
+    for pid in PROVIDERS:
+        model = cfg[f"{pid}_model"]
+        usable = bool(cfg[f"{pid}_api_key"]) if pid in ("gemini", "groq") else bool(cfg["ollama_enabled"])
+        if usable:
+            out.append({"id": pid, "model": model, "active": cfg["llm_provider"] == pid})
+    return out
+
+
+async def switch_provider(request: Request):
+    """Switch the LLM used by every AI feature without a restart (failure recovery)."""
+    try:
+        pid = str((await read_json(request)).get("provider", ""))
+    except ValueError:
+        return error("invalid request", 400)
+    if pid not in [p["id"] for p in provider_choices(settings())]:
+        return error(f"provider '{pid}' is not configured on this deployment", 400)
+    RUNTIME["llm_provider"] = pid
+    return JSONResponse({"llm_provider": pid})
+
+
+async def drill(request: Request):
+    """Failure drill: make one component behave as if it were down (or restore it). In memory only."""
+    try:
+        data = await read_json(request)
+        component, down = str(data.get("component", "")), bool(data.get("down"))
+    except ValueError:
+        return error("invalid request", 400)
+    if component not in PROVIDERS.values():
+        return error("component must be gemini, local or groq", 400)
+    current = set(settings()["simulate_down"])
+    current = current | {component} if down else current - {component}
+    RUNTIME["simulate_down"] = current
+    return JSONResponse({"simulated_outages": sorted(current)})
+
+
+async def tools(request: Request):
+    """The tool list exactly as the MCP server reports it (initialize + list_tools over stdio)."""
+    from ..mcp.client import connect
+    start = time.monotonic()
+    try:
+        async with connect(timeout=15) as session:
+            listed = await session.list_tools()
+    except Exception:
+        return JSONResponse({"status": "unavailable", "component": "MCP server"}, status_code=503)
+    return JSONResponse({"status": "ok", "transport": "stdio (official MCP Python SDK)", "seconds": round(time.monotonic() - start, 2),
+                         "count": len(listed.tools),
+                         "tools": [{"name": t.name, "description": t.description or "",
+                                    "parameters": sorted((t.inputSchema or {}).get("properties", {})),
+                                    "required": (t.inputSchema or {}).get("required", [])} for t in listed.tools]})
+
+
+async def probe(name, check):
+    """Run one component check; returns {component, ok, detail, seconds}."""
+    start = time.monotonic()
+    try:
+        detail = await asyncio.wait_for(check(), 8)
+        ok = True
+    except Exception as exc:
+        ok, detail = False, (str(exc) or type(exc).__name__)[:200]
+    return {"component": name, "ok": ok, "detail": detail, "seconds": round(time.monotonic() - start, 2)}
+
+
+async def health_check(request: Request):
+    """Check every component separately so a failure names the component that failed."""
+    import httpx
+    from ..mcp.client import call, connect
+    cfg = settings()
+
+    async def get(url, headers=None):
+        async with httpx.AsyncClient(timeout=6) as client:
+            r = await client.get(url, headers=headers)
+        if r.status_code >= 400:
+            raise RuntimeError(f"HTTP {r.status_code}")
+        return r
+
+    def simulated(name):
+        if name in cfg["simulate_down"]:
+            raise RuntimeError("unreachable (simulated outage, failure drill)")
+
+    async def mcp():
+        async with connect(timeout=8) as session:
+            n = len((await session.list_tools()).tools)
+            result = await call(session, "rank_candidates", {"limit": 1})
+        if result["is_error"]:
+            raise RuntimeError("tool call failed")
+        return f"{n} tools listed, rank_candidates answered"
+
+    async def openalex():
+        params = "?per_page=1" + (f"&api_key={cfg['openalex_api_key']}" if cfg["openalex_api_key"] else "")
+        await get("https://api.openalex.org/works" + params)
+        return "api.openalex.org reachable"
+
+    async def gemini():
+        simulated("gemini")
+        if not cfg["gemini_api_key"]:
+            raise RuntimeError("GEMINI_API_KEY not set")
+        await get(f"https://generativelanguage.googleapis.com/v1beta/models/{cfg['gemini_model']}", {"x-goog-api-key": cfg["gemini_api_key"]})
+        return f"{cfg['gemini_model']} available (metadata call, no tokens used)"
+
+    async def ollama():
+        simulated("local")
+        tags = (await get(cfg["ollama_base_url"].rstrip("/") + "/api/tags")).json()
+        names = [m.get("name") for m in tags.get("models", [])]
+        if cfg["ollama_model"] not in names:
+            raise RuntimeError(f"{cfg['ollama_model']} not installed")
+        return f"{cfg['ollama_model']} installed"
+
+    async def groq():
+        simulated("groq")
+        await get("https://api.groq.com/openai/v1/models", {"Authorization": "Bearer " + cfg["groq_api_key"]})
+        return f"{cfg['groq_model']} reachable"
+
+    async def primary():
+        await get(cfg["primary_url"] + "/health")
+        return cfg["primary_url"] + " answers /health"
+
+    checks = [("MCP tool server", mcp), ("OpenAlex data API", openalex)]
+    if cfg["gemini_api_key"] or cfg["llm_provider"] == "gemini":
+        checks.append(("LLM: Gemini", gemini))
+    if cfg["ollama_enabled"] or cfg["llm_provider"] == "ollama":
+        checks.append(("LLM: Ollama (local)", ollama))
+    if cfg["groq_api_key"]:
+        checks.append(("LLM: Groq", groq))
+    if cfg["primary_url"]:
+        checks.append(("Primary cloud deployment", primary))
+    results = await asyncio.gather(*(probe(n, f) for n, f in checks))
+    return JSONResponse({"active_llm": cfg["llm_provider"], "components": results,
+                         "failed": [r["component"] for r in results if not r["ok"]]})
 
 
 async def ready(request: Request):
@@ -347,7 +522,8 @@ async def ready(request: Request):
         async with connect(timeout=10) as session:
             tools = await session.list_tools()
             result = await call(session, "rank_candidates", {"limit": 1})
-        return JSONResponse({"status": "ok", "tools": len(tools.tools), "engine_ready": not result["is_error"]})
+        return JSONResponse({"status": "ok", "tools": len(tools.tools), "tool_names": [t.name for t in tools.tools],
+                             "engine_ready": not result["is_error"]})
     except Exception:
         return JSONResponse({"status": "unavailable", "component": "MCP"}, status_code=503)
 
@@ -360,6 +536,8 @@ async def health(request: Request):
 routes = [
     Route("/health", health), Route("/ready", ready),
     Route("/api/status", status), Route("/api/evaluation", evaluation),
+    Route("/api/tools", tools), Route("/api/health-check", health_check),
+    Route("/api/provider", switch_provider, methods=["POST"]), Route("/api/drill", drill, methods=["POST"]),
     Route("/api/explore", explore, methods=["POST"]), Route("/api/keywords", keywords, methods=["POST"]),
     Route("/api/corpus/{corpus_id}", get_corpus),
     Route("/api/corpus/{corpus_id}/search", search),
