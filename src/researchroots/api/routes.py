@@ -258,6 +258,8 @@ async def agent(request: Request):
     cfg = settings()
     if cfg["llm_provider"] in ("", "none"):
         return JSONResponse({"ai_enabled": False, "message": "AI features are disabled (LLM_PROVIDER=none)."})
+    if mode == "compact" and not cfg["ollama_enabled"]:
+        return error("the compact pipeline needs a local Ollama server, which this deployment does not have; use the native agent", 400)
     if agent_lock.locked():
         return error("one agent request at a time; retry shortly", 429)
     async with agent_lock:
@@ -328,8 +330,10 @@ def execution_trace(path, limit=3000):
             res = r.get("result") or r.get("response") or {}  # native / compact pipeline
             steps.append({"kind": "tool", "step": r.get("step"), "name": r.get("name"), "arguments": r.get("arguments"),
                           "is_error": bool(res.get("is_error")), "output": clip(res.get("data"), limit)})
-        elif e in ("validation_rejected", "provider_error", "forced_finalization", "evidence_snapped", "accepted_structured_answer"):
-            detail = r.get("error") or r.get("message") or r.get("kind") or r.get("changes") or ""
+        elif e in ("validation_rejected", "provider_error", "forced_finalization", "evidence_snapped", "accepted_structured_answer",
+                   "rejected", "execution_error", "timeout"):  # the last three: failures, so a failed run still explains itself
+            causes = "; ".join(f"{c.get('type')}: {c.get('message')}" for c in r.get("root_causes") or [])
+            detail = r.get("error") or r.get("message") or causes or r.get("kind") or r.get("exception_type") or r.get("scope") or r.get("changes") or ""
             steps.append({"kind": "event", "event": e, "detail": clip(detail, 600)["text"] if detail != "" else ""})
     return steps
 

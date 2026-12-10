@@ -269,7 +269,13 @@ async function loadStatus() {
   const ai = s.llm.enabled;
   $("ai-badge").textContent = ai ? `AI: ${s.llm.provider} (${s.llm.model})` : "AI: off";
   $("ai-badge").className = ai ? "on" : "";
-  document.querySelector('#agent-mode option[value="compact"]').textContent = `Compact pipeline · Ollama ${s.llm.ollama_model}`;
+  // The compact pipeline needs a local Ollama server: only offer it where this deployment has one.
+  const hasOllama = s.providers.some((p) => p.id === "ollama");
+  const compact = document.querySelector('#agent-mode option[value="compact"]');
+  compact.textContent = `Compact pipeline · Ollama ${s.llm.ollama_model}`;
+  compact.hidden = compact.disabled = !hasOllama;
+  if (!hasOllama) $("agent-mode").value = "native";
+  $("agent-mode").classList.toggle("hidden", !hasOllama);
   document.querySelector('#agent-mode option[value="native"]').textContent = ai ? "Native agent" : "AI off: papers and graph only";
   const llmSelect = $("llm-select");
   llmSelect.innerHTML = s.providers.map((p) => `<option value="${esc(p.id)}" ${p.active ? "selected" : ""}>${esc(p.id)} · ${esc(p.model)}</option>`).join("");

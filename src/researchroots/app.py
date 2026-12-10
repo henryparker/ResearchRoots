@@ -36,7 +36,22 @@ class BasicAuth:
         await PlainTextResponse("Authentication required.", 401, headers={"WWW-Authenticate": 'Basic realm="ResearchRoots", charset="UTF-8"'})(scope, receive, send)
 
 
-app = BasicAuth(Starlette(routes=routes + [Mount("/", StaticFiles(directory=ROOT / "frontend", html=True), name="frontend")]))
+class Revalidate:
+    """Cache-Control: no-cache on every response: browsers may keep files but must check for a newer
+    version first (cheap with ETags), so a redeploy is never hidden behind a stale app.js."""
+    def __init__(self, app): self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        async def send_with_header(message):
+            if message["type"] == "http.response.start":
+                message["headers"] = [*message.get("headers", []), (b"cache-control", b"no-cache")]
+            await send(message)
+        await self.app(scope, receive, send_with_header)
+
+
+app = BasicAuth(Revalidate(Starlette(routes=routes + [Mount("/", StaticFiles(directory=ROOT / "frontend", html=True), name="frontend")])))
 
 
 def main():
